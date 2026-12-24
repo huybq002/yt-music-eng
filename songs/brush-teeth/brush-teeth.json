@@ -1,4 +1,6 @@
 {
+ "audio": "brush-teeth.mp3",
+ "lrc": "brush-teeth.lrc",
  "title": "Brush Your Teeth with Baby Buffalo",
  "lang": "en",
  "bpm": 112,
@@ -6,33 +8,37 @@
  "logo": "Baby Buffalo",
  "thumbnail": {"text": "BRUSH\nTEETH!", "bg": "phong_tam", "cast": ["nghe"], "act": "chai_tron", "cam": "can", "hold": "ban_chai", "bot": 0.7, "fx": ["bong_bong"], "bon": false, "why": "Rõ chủ đề ngay: bàn chải, bọt, hai chữ đúng từ khóa. Hợp với tiêu đề 1."},
  "thumbnail_more": [{"text": "OH NO!", "bg": "phong_ngu", "cast": ["nghe"], "act": "ngap", "cam": "can", "face": "ngac_nhien", "trung": 5, "trung_o": "mieng", "why": "Rắc rối: vi khuẩn đường vây quanh miệng Nghé, người xem muốn biết chuyện gì xảy ra. Hợp với tiêu đề 2."}, {"text": "SHINY\nSMILE!", "bg": "san_khau", "cast": ["ong"], "act": "khoe_rang", "cam": "can", "fx": ["phao_giay"], "why": "Ông cười khoe răng trên sân khấu, màu cam khác hẳn mẫu 1. Hợp với tiêu đề 3."}],
- "publish": {"main_keyword": "brush your teeth song", "titles": ["Brush Your Teeth Song 🪥 Brush, Brush, Brush! | Healthy Habits for Kids | Baby Buffalo", "Oh No, Sugar Bugs! 🍪 Brush Your Teeth Song for Kids | Baby Buffalo", "Shiny Smile! ✨ Brush Your Teeth Song for Toddlers | Baby Buffalo"], "hook": "Sing along to the Brush Your Teeth Song with Baby Buffalo! Brush, brush, brush, and smile so bright! 🪥", "summary": "Baby Buffalo had a sweet cookie and wants a bedtime story. Wait! Mommy shows how to brush first, and then Baby Buffalo teaches Grandpa. Soon the whole family is brushing, smiling and saying goodnight. An easy toothbrushing song for toddlers, preschoolers and kindergarten kids, with words on screen to sing along.", "learn": ["Brush your teeth before you sleep, and again in the morning", "Brush the top teeth, the bottom teeth, round and round, and way in the back", "Spit the toothpaste out", "Numbers 1 to 5, one for each step"], "cta": "Parents: brush twice a day with fluoride toothpaste for about two minutes, help until around age 7, and have your child spit, not rinse. Play the song while you go over every tooth together. Subscribe to sing more healthy habit songs with the Baby Buffalo family! 💛", "chapters": {"mo": "Cookie time", "dk": "Brush, brush, brush!", "ong": "Grandpa's turn", "dk2": "Show Grandpa how", "vui": "Morning and night", "dk3": "The whole family brushes"}, "tags": ["brush your teeth song", "brush your teeth", "toothbrush song", "tooth brushing song", "brush your teeth song for kids", "brushing teeth song for toddlers", "how to brush your teeth for kids", "healthy habits song", "healthy habits for kids", "good habits song", "bedtime routine song", "dental health for kids", "brush brush brush", "sugar bugs song", "preschool songs", "kindergarten songs", "toddler songs", "kids songs", "nursery rhymes", "baby buffalo"], "hashtags": ["BrushYourTeeth", "KidsSongs", "NurseryRhymes"], "shorts": ["SHORTS"]},
+ "publish": {"main_keyword": "brush your teeth song", "titles": ["Brush Your Teeth Song 🪥 Brush, Brush, Brush! | Healthy Habits for Kids | Baby Buffalo", "Oh No, Sugar Bugs! 🍪 Brush Your Teeth Song for Kids | Baby Buffalo", "Shiny Smile! ✨ Brush Your Teeth Song for Toddlers | Baby Buffalo"], "hook": "Sing along to the Brush Your Teeth Song with Baby Buffalo! Brush, brush, brush, and smile so bright! 🪥", "summary": "Baby Buffalo had a sweet cookie and wants a bedtime story. Wait! Mommy shows how to brush first, and then Baby Buffalo teaches Grandpa. Soon the whole family is brushing, smiling and saying goodnight. An easy toothbrushing song for toddlers, preschoolers and kindergarten kids, with words on screen to sing along.", "learn": ["Brush your teeth before you sleep, and again in the morning", "Brush the top teeth, the bottom teeth, round and round, and way in the back", "Spit the toothpaste out", "Numbers 1 to 5, one for each step", "A Your Turn break to brush along with Baby Buffalo"], "cta": "Parents: brush twice a day with fluoride toothpaste for about two minutes, help until around age 7, and have your child spit, not rinse. Play the song while you go over every tooth together. Subscribe to sing more healthy habit songs with the Baby Buffalo family! 💛", "chapters": {"mo": "Cookie time", "dk": "Brush, brush, brush!", "ong": "Grandpa's turn", "dk2": "Show Grandpa how", "vui": "Morning and night", "dk3": "The whole family brushes"}, "tags": ["brush your teeth song", "brush your teeth", "toothbrush song", "tooth brushing song", "brush your teeth song for kids", "brushing teeth song for toddlers", "how to brush your teeth for kids", "healthy habits song", "healthy habits for kids", "good habits song", "bedtime routine song", "dental health for kids", "brush brush brush", "sugar bugs song", "preschool songs", "kindergarten songs", "toddler songs", "kids songs", "nursery rhymes", "baby buffalo"], "hashtags": ["BrushYourTeeth", "KidsSongs", "NurseryRhymes"], "shorts": ["SHORTS"]},
+ "short_intro": true,
+ "sfx": true,
  "sections": [
   {"id": "mo", "kind": "intro", "bg": "phong_bep", "card": "Brush Your Teeth\nwith Baby Buffalo", "lines": [
-   {"text": "", "cast": ["nghe"], "act": "vay", "cam": "toan", "hold": "banh"}]},
+   {"text": "", "cast": ["nghe"], "act": "an", "cam": "mat", "hold": "banh", "fx": ["vun_banh"], "card_low": true}]},
   {"id": "nghe", "bg": "phong_bep", "lines": [
    {"text": "Baby Buffalo has a cookie snack", "cast": ["nghe"], "act": "an", "cam": "trung", "hold": "banh"},
    {"text": "Yum, yum, yum, so sweet to eat!", "cast": ["nghe"], "act": "an", "cam": "can", "hold": "banh"},
    {"text": "Yawn, yawn, now it's time for bed", "cast": ["nghe"], "act": "ngap", "cam": "trung", "bg": "phong_ngu", "trung": 3, "trung_o": "mieng"},
    {"text": "Read me a story, Mommy, please!", "cast": ["nghe"], "act": "doc_sach", "cam": "trung", "bg": "phong_ngu", "hold": "sach", "trung": 5, "trung_o": "mieng"},
-   {"text": "Wait, wait, wait, my little one!", "cast": ["nghe", "me"], "act": ["nhin_tay", "khoan"], "cam": "toan", "bg": "phong_ngu", "vao": "me", "hat": ["me"], "trung": 5, "trung_o": "mieng"},
+   {"text": "Wait, wait, wait, my little one!", "cast": ["nghe", "me"], "act": ["lo_lang", "khoan"], "cam": "toan", "bg": "phong_ngu", "vao": "me", "hat": ["me"], "trung": 5, "trung_o": "mieng", "face": {"nghe": "lo"}},
    {"text": "Brush your teeth before you sleep", "cast": ["nghe", "me"], "act": ["khoe_rang", "chi"], "cam": "trung", "bg": "phong_ngu", "hat": ["me"], "trung": 5, "trung_o": "mieng"}]},
   {"id": "dk", "kind": "dk", "bg": "phong_tam", "lines": [
-   {"text": "Brush, brush, brush, the teeth on top", "cast": ["nghe", "me"], "act": "chai_tren", "cam": "trung", "hold": {"nghe": "ban_chai", "me": "ban_chai"}, "bot": {"nghe": [0, 0.6], "me": [0, 0.6]}, "trung": 5, "trung_o": "mieng", "fx": ["bong_bong"], "buoc": 1},
-   {"text": "Brush, brush, brush, the teeth below", "cast": ["nghe"], "act": "chai_duoi", "cam": "can", "hold": "ban_chai", "bot": 0.8, "trung": 4, "trung_o": "mieng", "buoc": 2},
-   {"text": "Brush, brush, brush, go round and round", "cast": ["nghe", "me"], "act": "chai_tron", "cam": "trung", "hold": {"nghe": "ban_chai", "me": "ban_chai"}, "bot": 1, "trung": 2, "trung_o": "mieng", "fx": ["bong_bong"], "buoc": 3},
-   {"text": "Brush, brush, brush, way in the back", "cast": ["nghe"], "act": "chai_sau", "cam": "can", "hold": "ban_chai", "bot": 1, "trung": 4, "trung_o": "mieng", "trung_troi": true, "buoc": 4},
+   {"text": "Brush, brush, brush, the teeth on top", "cast": ["nghe"], "act": "chai_tren", "cam": "mat", "hold": "ban_chai", "bot": [0, 0.5], "trung": 2, "trung_o": "mieng", "fx": ["bong_bong"], "buoc": 1, "bon": false},
+   {"text": "Brush, brush, brush, the teeth below", "cast": ["me"], "act": "chai_duoi", "cam": "mat", "hold": "ban_chai", "bot": 0.7, "trung": 2, "trung_o": "mieng", "buoc": 2, "bon": false, "fx": []},
+   {"text": "Brush, brush, brush, go round and round", "cast": ["nghe"], "act": "chai_tron", "cam": "mat", "hold": "ban_chai", "bot": 0.7, "trung": 2, "trung_o": "mieng", "fx": ["bong_bong"], "buoc": 3, "bon": false},
+   {"text": "Brush, brush, brush, way in the back", "cast": ["me"], "act": "chai_sau", "cam": "mat", "hold": "ban_chai", "bot": 0.7, "trung": 2, "trung_o": "mieng", "trung_troi": true, "buoc": 4, "bon": false, "fx": []},
    {"text": "Spit it out, and smile so bright!", "cast": ["nghe", "me"], "act": ["nho", "khoe_rang"], "cam": "trung", "hold": {"nghe": "ban_chai"}, "bot": {"nghe": [0.8, 0]}, "nuoc": true, "fx": ["bong_bong"], "buoc": 5}]},
+  {"id": "turn", "kind": "dk", "bg": "phong_tam", "lines": [
+   {"text": "", "break": true, "beats": 8, "cast": ["nghe"], "act": "chai_tren", "seq": ["chai_tren", "chai_duoi", "chai_tron", "chai_sau"], "cam": "can", "hold": "ban_chai", "bon": false, "bot": 0.7, "your_turn": "Your turn!", "fx": ["bong_bong"]}]},
   {"id": "ong", "bg": "phong_bep", "lines": [
    {"text": "Grandpa had a cookie too", "cast": ["ong"], "act": "an", "cam": "trung", "hold": "banh"},
    {"text": "Yawn, yawn, yawn, he's off to bed", "cast": ["ong"], "act": "ngap", "cam": "trung", "bg": "phong_ngu", "trung": 4, "trung_o": "mieng"},
-   {"text": "Wait, wait, wait, Grandpa, please!", "cast": ["ong", "nghe"], "act": ["nhin_tay", "khoan"], "cam": "toan", "bg": "phong_ngu", "vao": "nghe", "hat": ["nghe"], "trung": 4, "trung_o": "mieng"},
+   {"text": "Wait, wait, wait, Grandpa, please!", "cast": ["ong", "nghe"], "act": ["lo_lang", "khoan"], "cam": "toan", "bg": "phong_ngu", "vao": "nghe", "hat": ["nghe"], "trung": 4, "trung_o": "mieng", "face": {"ong": "lo"}},
    {"text": "Let me show you how to brush", "cast": ["ong", "nghe"], "act": ["khoe_rang", "khoe_rang"], "cam": "trung", "bg": "phong_ngu", "hat": ["nghe"], "hold": {"nghe": "ban_chai"}, "trung": 4, "trung_o": "mieng"}]},
   {"id": "dk2", "kind": "dk", "bg": "phong_tam", "lines": [
-   {"text": "Brush, brush, brush, the teeth on top", "cast": ["ong", "nghe"], "act": "chai_tren", "cam": "trung", "hold": {"ong": "ban_chai", "nghe": "ban_chai"}, "bot": {"ong": [0, 0.6], "nghe": [0, 0.6]}, "trung": 5, "trung_o": "mieng", "fx": ["bong_bong"], "buoc": 1},
-   {"text": "Brush, brush, brush, the teeth below", "cast": ["ong"], "act": "chai_duoi", "cam": "can", "hold": "ban_chai", "bot": 0.8, "trung": 4, "trung_o": "mieng", "buoc": 2},
-   {"text": "Brush, brush, brush, go round and round", "cast": ["ong", "nghe"], "act": "chai_tron", "cam": "trung", "hold": {"ong": "ban_chai", "nghe": "ban_chai"}, "bot": 1, "trung": 2, "trung_o": "mieng", "fx": ["bong_bong"], "buoc": 3},
-   {"text": "Brush, brush, brush, way in the back", "cast": ["ong"], "act": "chai_sau", "cam": "can", "hold": "ban_chai", "bot": 1, "trung": 4, "trung_o": "mieng", "trung_troi": true, "buoc": 4},
+   {"text": "Brush, brush, brush, the teeth on top", "cast": ["ong"], "act": "chai_tren", "cam": "mat", "hold": "ban_chai", "bot": [0, 0.5], "trung": 2, "trung_o": "mieng", "fx": ["bong_bong"], "buoc": 1, "bon": false},
+   {"text": "Brush, brush, brush, the teeth below", "cast": ["nghe"], "act": "chai_duoi", "cam": "mat", "hold": "ban_chai", "bot": 0.7, "trung": 2, "trung_o": "mieng", "buoc": 2, "bon": false, "fx": []},
+   {"text": "Brush, brush, brush, go round and round", "cast": ["ong"], "act": "chai_tron", "cam": "mat", "hold": "ban_chai", "bot": 0.7, "trung": 2, "trung_o": "mieng", "fx": ["bong_bong"], "buoc": 3, "bon": false},
+   {"text": "Brush, brush, brush, way in the back", "cast": ["nghe"], "act": "chai_sau", "cam": "mat", "hold": "ban_chai", "bot": 0.7, "trung": 2, "trung_o": "mieng", "trung_troi": true, "buoc": 4, "bon": false, "fx": []},
    {"text": "Spit it out, and smile so bright!", "cast": ["ong", "nghe"], "act": ["nho", "khoe_rang"], "cam": "trung", "hold": {"ong": "ban_chai"}, "bot": {"ong": [0.8, 0]}, "nuoc": true, "fx": ["bong_bong"], "buoc": 5}]},
   {"id": "vui", "bg": "san_khau", "lines": [
    {"text": "Shiny teeth for everyone", "cast": ["ba", "nghe", "bo"], "act": "khoe_rang", "cam": "toan"},
@@ -40,9 +46,9 @@
    {"text": "Night time too, we brush, brush, brush", "cast": ["nghe", "bo"], "act": "chai_tren", "cam": "trung", "bg": "phong_ngu", "hold": {"nghe": "ban_chai", "bo": "ban_chai"}, "bot": 0.5},
    {"text": "Now it's time for a story!", "cast": ["me", "nghe"], "act": ["doc_sach", "om"], "cam": "trung", "bg": "phong_ngu", "hold": {"me": "sach"}, "hat": ["me"]}]},
   {"id": "dk3", "kind": "dk", "bg": "san_khau", "lines": [
-   {"text": "Brush, brush, brush, the teeth on top", "cast": ["bo", "nghe", "me"], "act": "chai_tren", "cam": "toan", "hold": {"bo": "ban_chai", "nghe": "ban_chai", "me": "ban_chai"}, "bot": 0.6, "buoc": 1},
+   {"text": "Brush, brush, brush, the teeth on top", "cast": ["nghe"], "act": "chai_tren", "cam": "mat", "hold": "ban_chai", "bot": 0.6, "buoc": 1},
    {"text": "Brush, brush, brush, the teeth below", "cast": ["ba", "nghe", "ong"], "act": "chai_duoi", "cam": "toan", "hold": {"ba": "ban_chai", "nghe": "ban_chai", "ong": "ban_chai"}, "bot": 0.8, "buoc": 2},
-   {"text": "Brush, brush, brush, go round and round", "cast": ["bo", "nghe", "me"], "act": "chai_tron", "cam": "trung", "hold": {"bo": "ban_chai", "nghe": "ban_chai", "me": "ban_chai"}, "bot": 0.8, "buoc": 3},
+   {"text": "Brush, brush, brush, go round and round", "cast": ["me"], "act": "chai_tron", "cam": "mat", "hold": "ban_chai", "bot": 0.8, "buoc": 3},
    {"text": "Brush, brush, brush, way in the back", "cast": ["nghe"], "act": "chai_sau", "cam": "can", "hold": "ban_chai", "bot": 1, "buoc": 4}]},
   {"id": "ket", "kind": "outro", "bg": "san_khau", "lines": [
    {"text": "Shiny, shiny, hip hip hooray!", "cast": ["ong", "me", "nghe", "bo", "ba"], "act": "nhay_cao", "cam": "toan", "fx": ["phao_giay"]},

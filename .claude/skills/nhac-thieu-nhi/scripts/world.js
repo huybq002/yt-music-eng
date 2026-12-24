@@ -10,7 +10,11 @@ export function makeGerm(i) {
   const c = ['#9ddc4f', '#c58bf2', '#ffb056'][i % 3], m = mat(c), g = grp(ball(m, [0, 0, 0], .2)), dirs = [...Array(13).keys()];
   dirs.forEach(k => { const y = 1 - 2 * (k + .5) / 13, r = Math.sqrt(1 - y * y), a = k * 2.4; if (r * cos(a) > .55) return; const v = [r * sin(a), y, r * cos(a)]; g.add(ball(m, v.map(x => x * .215), .05), ball(m, v.map(x => x * .26), .036)); });
   [-1, 1].forEach(q => { const w = ball(mat('#ffffff', .2), [q * .075, .04, .165], [.06, .07, .035]); const e = ball(INK, [q * .068, .035, .196], [.03, .038, .014]); g.add(w, e); });
-  g.add(arc(INK, .05, .011, PI, [0, -.04, .2], PI)); return g;
+  // mặt tinh nghịch: mày cau, miệng nhếch có răng khểnh; khi bị xua đi thì hốt hoảng há miệng
+  const brows = [-1, 1].map(q => { const o = pill(INK, [q * .075, .125, .19], .012, .07, [0, 0, PI / 2 + q * .45]); g.add(o); return o; });
+  const sneer = grp(arc(INK, .055, .012, PI * .8, [0, -.1, .192], PI * .1), ball(mat('#ffffff', .2), [.035, -.062, .2], [.014, .024, .012])), oh = ball(INK, [0, -.065, .185], [.035, .05, .02]); g.add(sneer, oh); oh.visible = false;
+  g.panic = on => { sneer.visible = !on; oh.visible = on; brows.forEach((o, k) => { o.rotation.z = PI / 2 + (k ? 1 : -1) * (on ? -.4 : .45); o.position.y = on ? .14 : .125; }); };
+  return g;
 }
 
 // ---------- đạo cụ ----------

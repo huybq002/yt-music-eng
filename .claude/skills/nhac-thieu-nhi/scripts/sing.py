@@ -128,6 +128,7 @@ if __name__ == "__main__":
     ap.add_argument("--instrumental", action="store_true")
     a = ap.parse_args()
     f, song, lines = load(a.song)
+    lines = [l for l in lines if not l.get("break")]      # khoảng nghỉ cho bé làm theo được chèn sau, ở audio.py
     if lines[0]["text"]:
         die("câu đầu phải là câu không lời (mở đầu)")
     folder = build_dir(f) / "takes"

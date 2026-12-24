@@ -48,6 +48,7 @@ const germs = [...Array(6).keys()].map(i => { const g = makeGerm(i); g.visible =
 const bubs = [...Array(26).keys()].map(i => { const o = bubble([0, 0, 0], .07 + .16 * rnd(i) ** 2); scene.add(o); return o; });
 const conf = [...Array(46).keys()].map(i => { const c = mat(['#ffd23f', '#ff6f8d', '#5cc4ff', '#7fdc7a', '#c58bf2'][i % 5], .45), o = i % 3 ? ball(c, [0, 0, 0], [.07, .1, .02]) : star(c, [0, 0, 0], .11); o.castShadow = false; scene.add(o); return o; });
 
+const vun = grp(...[...Array(16).keys()].map(i => ball(mat(i % 3 ? '#e9ab5c' : '#6b3f27', .7), [0, 0, 0], .04))); vun.visible = false; scene.add(vun);
 const val = (v, who, u, d = 0) => { if (v && typeof v === 'object' && !Array.isArray(v)) v = v[who]; if (v == null) return d; return Array.isArray(v) ? lerp(v[0], v[1], ease(u)) : v; };   // số | [đầu, cuối] | {nhân vật: ...}
 function layout(L) {
   const n = L.cast.length, gap = n > 3 ? 1.95 : n === 3 ? 2.15 : 2.3;
@@ -63,17 +64,17 @@ function pose3d(L, t, b) {
   set.tick(b, L); scene.background = sky(L.bg, set.sky);
   const w = L.words.find(w => t >= w[1] - .03 && t < w[2]), sing = w ? viseme(w[0], max(0, min(.999, (t - w[1]) / max(.12, w[2] - w[1])))) : null, singers = L.hat || (L.kind === 'dk' || L.kind === 'outro' ? L.cast : [L.cast[0]]);
   L.cast.forEach((who, i) => {
-    const c = getChar(who), acts = L.act; c.root.visible = true; let x = xs[i], act = acts[i % acts.length], y = set.y || 0, turn = L.turn?.[who] ?? (L.cast.length === 2 && !(L.bg === 'phong_tam' && L.bon !== false && !i) ? -Math.sign(x || -xs[1]) * .3 : -x * .05);
+    const c = getChar(who), acts = L.seq ? [L.seq[Math.floor(max(0, b0) / 2) % L.seq.length]] : L.act; c.root.visible = true; let x = xs[i], act = acts[i % acts.length], y = set.y || 0, turn = L.turn?.[who] ?? (L.cast.length === 2 && !(L.bg === 'phong_tam' && L.bon !== false && !i) ? -Math.sign(x || -xs[1]) * .3 : -x * .05);
     if (L.vao === who) { const e = min(1, b0 / 3); if (e < 1) { x += (x >= 0 ? 1 : -1) * 4.2 * (1 - ease(e)); y += .16 * abs(sin(b0 * PI * 1.5)); turn = (x >= 0 ? -1 : 1) * .9 * (1 - e * .6); act = 'vay'; } }
     c.root.position.set(x, y, L.z?.[who] ?? (L.cast.length > 3 && i % 2 ? -.5 : !i && c.k.s > 1 && L.bg === 'phong_tam' && L.bon !== false ? -.16 : 0));
-    poseChar(c, act, b, u, { mouth: singers.includes(who) ? sing : null, alt: L.cast.length > 2 ? i % 2 : 0, dirt: val(L.dirt, who, u), foam: val(L.foam, who, u), bot: val(L.bot, who, u), face: typeof L.face === 'string' ? L.face : L.face?.[who], turn, cry: L.khoc === who });
+    poseChar(c, act, b, u, { mouth: singers.includes(who) ? sing : null, alt: L.cast.length > 2 ? i % 2 : 0, dirt: val(L.dirt, who, u), foam: val(L.foam, who, u), bot: val(L.bot, who, u), face: typeof L.face === 'string' ? L.face : L.face?.[who], turn, cry: L.khoc === who, gaze: L.your_turn ? [0, 0] : undefined });
     const hp = typeof L.hold === 'string' ? (i ? null : L.hold) : L.hold?.[who];
     if (hp) {
       if (!PROP[hp]) throw new Error(`không có đạo cụ: ${hp}`);
       const k = who + hp, o = held[k] = held[k] || scene.add(PROP[hp](CAST[who])) && scene.children.at(-1), h = c.arms[1].hand; o.visible = true; c.root.updateMatrixWorld(true);
       if (hp === 'sach') { const a = c.arms[0].hand.getWorldPosition(new THREE.Vector3()); h.getWorldPosition(o.position).add(a).multiplyScalar(.5); o.position.y += .1; o.position.z += .08; o.scale.setScalar(.95 * c.k.s); o.rotation.set(-.25, 0, .02 * sin(b * PI / 2)); }
       else if (hp === 'ban_chai') {
-        const hand = h.getWorldPosition(new THREE.Vector3()); o.scale.setScalar(c.k.s);
+        const hand = h.getWorldPosition(new THREE.Vector3()); o.scale.setScalar(c.k.s * 1.2);
         if (c.brush) { c.mouthPt.getWorldPosition(o.position).add(new THREE.Vector3(c.brush[0] * c.k.s, c.brush[1] * c.k.s, .1 * c.k.s)); o.quaternion.setFromUnitVectors(new THREE.Vector3(1, 0, 0), hand.sub(o.position).normalize()); }
         else { o.position.copy(hand).add(new THREE.Vector3(0, .5 * c.k.s, .12)); o.rotation.set(0, 0, -PI / 2); }
       } else if (hp === 'khan') { const a = c.arms[0].hand.getWorldPosition(new THREE.Vector3()); h.getWorldPosition(o.position).add(a).multiplyScalar(.5); o.position.y -= .02; o.position.z += .1; o.scale.setScalar(.95 * c.k.s); o.rotation.set(-.15, .15 * sin(b * TAU), .12 * sin(b * TAU)); }
@@ -84,12 +85,13 @@ function pose3d(L, t, b) {
   const n = L.trung || 0, c0 = chars[L.cast[0]]; c0.root.updateMatrixWorld(true);
   const atMouth = L.trung_o === 'mieng', mo = atMouth ? c0.mouthPt.getWorldPosition(new THREE.Vector3()) : null;   // vi trùng đường quanh miệng
   germs.forEach((g, i) => {
-    g.visible = i < n; if (!g.visible) return;
-    const h = atMouth ? mo.clone().add(new THREE.Vector3((i % 2 ? .36 : -.36) * c0.k.s, (-.08 + .2 * (i >> 1)) * c0.k.s, 0)) : c0.arms[i % 2].hand.getWorldPosition(new THREE.Vector3()), a = i * 2.3 + b * .4, hop = .1 * abs(sin(b * PI + i));
+    g.visible = i < n; if (!g.visible) return; g.panic(!!L.trung_troi);
+    const h = atMouth ? mo.clone().add(new THREE.Vector3((i % 2 ? .46 : -.46) * c0.k.s, (-.02 + .22 * (i >> 1)) * c0.k.s, 0)) : c0.arms[i % 2].hand.getWorldPosition(new THREE.Vector3()), a = i * 2.3 + b * .4, hop = .1 * abs(sin(b * PI + i));
     if (L.trung_troi) { const v = max(0, u * 1.7 - i * .1); g.position.set(h.x + (i % 2 ? 1 : -1) * (.3 + v * 1.8), h.y + .1 + v * 1.1 - v * v * 1.7, h.z + .1 + .1 * i % .3); g.scale.setScalar(max(.01, 1 - max(0, v - .7) * 1.6) * .85); g.rotation.z = v * 5 * (i % 2 ? -1 : 1); g.visible = v < 1.3; }
     else { g.position.set(h.x + (i % 2 ? 1 : -1) * (.24 + .13 * (i >> 1)) * c0.k.s, h.y + .22 * sin(a) + hop, h.z + .22 + .05 * cos(a)); g.scale.setScalar(.75 * ease(b0 * 1.5 - i * .3) + .001); g.rotation.set(0, 0, .25 * sin(b * PI + i)); }
   });
   const fx = L.fx || [];
+  if (fx.includes('vun_banh')) { c0.mouthPt.getWorldPosition(vun.position); vun.visible = true; vun.children.forEach((o, i) => { const v = (b / 2 + rnd(i) * .15) % 1, a = rnd(i + 5) * TAU; o.position.set(cos(a) * (.2 + .9 * v), sin(a) * .5 * v - 1.1 * v * v, .12 + .2 * rnd(i + 9)); o.scale.setScalar((.03 + .03 * rnd(i + 2)) * max(.05, 1 - v)); }); } else vun.visible = false;   // vụn bánh bắn ra
   bubs.forEach((o, i) => { o.visible = fx.includes('bong_bong'); const v = (b * (.045 + .04 * rnd(i + 40)) + rnd(i)) % 1; o.position.set(-4.6 + 9.2 * rnd(i + 7) + .25 * sin(b * .7 + i), .3 + 5 * v, -1.2 + 2.6 * rnd(i + 19)); });
   conf.forEach((o, i) => { o.visible = fx.includes('phao_giay'); const v = (b * (.05 + .035 * rnd(i + 3)) + rnd(i + 60)) % 1; o.position.set(-5.6 + 11.2 * rnd(i + 11) + .3 * sin(b + i), 6 - 6.2 * v, -2 + 3.6 * rnd(i + 29)); o.rotation.set(b * (.6 + rnd(i)), b * .8 + i, i); });
   // máy quay
@@ -98,7 +100,7 @@ function pose3d(L, t, b) {
   const C = { toan: [max(9.6, (span + 3.5) / .93), 1.42 * k.s, 1.0], trung: [max(7.1 * k.s, one ? 0 : (span + 2.7) / .93), 1.42 * k.s, .6], can: [5.6 * k.s, 1.62 * k.s, .3], tay: [4.6 * k.s, 1.4 * k.s, .8 * k.s], mat: [4 * k.s, 1.72 * k.s, .1] }[L.cam];
   if (!C) throw new Error(`không có cam: ${L.cam}`);
   // năm kiểu máy thay phiên nhau: tiến vào, lùi ra, lượn trái, lượn phải, hạ từ trên cao; cộng nhịp thở rất nhẹ
-  const [d0, ly0, up] = C, e = ease(u), kind = L.i % 5, close = L.cam === 'tay' || L.cam === 'mat' ? .5 : 1, ly = ly0 + (L.card ? .95 : 0), y0 = set.y || 0, q = (e - .5) * close;
+  const [d0, ly0, up] = C, e = ease(u), kind = L.i % 5, close = L.cam === 'tay' || L.cam === 'mat' ? .5 : 1, ly = ly0 + (L.card && !L.card_low ? .95 : 0), y0 = set.y || 0, q = (e - .5) * close;
   const d = d0 * (1 + [-.09, .08, -.03, -.03, -.05][kind] * q), ang = [.015, -.015, .17, -.17, .03][kind] * q + .006 * sin(b * PI / 8), h = up + [0, .1, 0, 0, -.7][kind] * q + .02 * sin(b * PI / 4);
   cam.position.set(cx + sin(ang) * d, ly + h + y0, cos(ang) * d); cam.lookAt(cx, ly - .045 * d0 + y0, 0); cam.rotateZ(.004 * sin(b * PI / 4));
   sun.target.position.set(cx, 1, 0); sun.position.set(cx + 4.5, 9, 7);
@@ -126,7 +128,12 @@ function overlay(T, L, t, b) {
     g.beginPath(); g.arc(0, 0, 88, 0, TAU); g.fillStyle = '#fff'; g.fill(); g.beginPath(); g.arc(0, 0, 74, 0, TAU); g.fillStyle = ['#ff6f8d', '#ff9f43', '#3dbb6c', '#3aa0f2', '#9b6bf0', '#ff6f8d'][(L.buoc - 1) % 6]; g.fill();
     g.textAlign = 'center'; text(String(L.buoc), 0, 38, 112, '#fff'); g.restore();
   }
-  if (L.card) { const e = t - L.start, a = ease(e / .5) * ease((L.end - t) / .35), ws = L.card.split('\n'); ws.forEach((s, k) => { g.save(); g.translate(W / 2, 205 + k * 150 - 30 * (1 - a) + 6 * sin(b * PI / 2 + k)); g.scale(.6 + .4 * a, .6 + .4 * a); g.globalAlpha = a; g.textAlign = 'center'; g.shadowColor = 'rgba(59,42,107,.35)'; g.shadowOffsetY = 10; text(s, 0, 0, k ? 118 : 150, '#fff', '#fff', 62); g.shadowColor = 'transparent'; text(s, 0, 0, k ? 118 : 150, k ? '#ff6f8d' : '#ffb400', k ? '#8a1f4d' : '#8a3d00', 26); g.fillStyle = k ? '#ff7f9d' : '#ffc929'; g.fillText(s, 0, 0); g.restore(); }); }
+  if (L.card) { const e = t - L.start, a = ease(e / .5) * ease((L.end - t) / .35), ws = L.card.split('\n'); ws.forEach((s, k) => { g.save(); g.translate(W / 2, (L.card_low ? 850 : 205) + k * (L.card_low ? 130 : 150) - 30 * (1 - a) + 6 * sin(b * PI / 2 + k)); g.scale(.6 + .4 * a, .6 + .4 * a); g.globalAlpha = a; g.textAlign = 'center'; g.shadowColor = 'rgba(59,42,107,.35)'; g.shadowOffsetY = 10; text(s, 0, 0, k ? 118 : 150, '#fff', '#fff', 62); g.shadowColor = 'transparent'; text(s, 0, 0, k ? 118 : 150, k ? '#ff6f8d' : '#ffb400', k ? '#8a1f4d' : '#8a3d00', 26); g.fillStyle = k ? '#ff7f9d' : '#ffc929'; g.fillText(s, 0, 0); g.restore(); }); }
+  if (L.your_turn) { // tới lượt bé: chữ to nảy theo nhịp, hàng chấm đếm phách
+    const e = ease((t - L.start) / .3), s = e * (1 + .05 * sin(b * PI)), N = L.beats || 8, k = Math.floor(max(0, (t - L.start) / (L.end - L.start)) * N);
+    g.save(); g.translate(W / 2, 150); g.scale(s + .001, s + .001); g.textAlign = 'center'; text(L.your_turn, 0, 40, 150, '#ffd23f', '#3b2a6b', 34); g.restore();
+    for (let i = 0; i < N; i++) { g.beginPath(); g.arc(W / 2 + (i - (N - 1) / 2) * 90, 990, i <= k ? 30 : 22, 0, TAU); g.fillStyle = i <= k ? '#ff6f8d' : '#ffffff'; g.fill(); g.lineWidth = 8; g.strokeStyle = '#3b2a6b'; g.stroke(); }
+  }
   subtitle(L, t);
 }
 function iris(q, c) { // chuyển cảnh: vòng tròn khép/mở; q = 0 kín, 1 mở hết

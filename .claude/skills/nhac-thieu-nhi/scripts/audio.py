@@ -129,6 +129,132 @@ def backing(song, lines, bpm, starts, total):
     return buf[:int(total * SR)]
 
 
+# ---------- tiếng động ----------
+def sfx_sound(kind, rng):
+    """Một tiếng động ngắn, tự tổng hợp nên không vướng bản quyền."""
+    def t(d):
+        return np.arange(int(d * SR)) / SR
+
+    def noise(n, lo, hi):
+        z = np.fft.rfft(rng.standard_normal(n))
+        f = np.fft.rfftfreq(n, 1 / SR)
+        y = np.fft.irfft(z * ((f > lo) & (f < hi)), n)
+        return y / (np.abs(y).max() or 1)
+    if kind == "crunch":                                   # cắn bánh: mấy tiếng rạo rạo
+        x = t(.32)
+        return noise(len(x), 900, 6000) * sum(np.exp(-60 * np.maximum(0, x - a)) * (x >= a) for a in (0, .08, .17)) * .9
+    if kind == "brush":                                    # xoẹt của bàn chải
+        x = t(.16)
+        return noise(len(x), 2500, 7500) * np.sin(math.pi * x / .16) ** 2 * .45
+    if kind == "water":
+        x = t(1.4)
+        return noise(len(x), 500, 4500) * np.minimum(1, x * 8) * np.minimum(1, (1.4 - x) * 3) * (.75 + .25 * np.sin(2 * math.pi * 11 * x)) * .4
+    if kind == "pop":                                      # bong bóng nổ
+        x = t(.11)
+        return np.sin(2 * math.pi * (380 * x + 3800 * x * x)) * np.exp(-28 * x)
+    if kind == "splat":
+        x = t(.3)
+        return (noise(len(x), 60, 900) + np.sin(2 * math.pi * 90 * x)) * np.exp(-14 * x) * .7
+    if kind == "ting":
+        x = t(.6)
+        return (np.sin(2 * math.pi * 1568 * x) + .5 * np.sin(2 * math.pi * 2352 * x)) * np.exp(-7 * x) * np.minimum(1, x * 400) * .6
+    if kind == "sparkle":
+        x = t(.9)
+        return sum(np.sin(2 * math.pi * f * x) * np.exp(-9 * np.maximum(0, x - a)) * (x >= a) for a, f in ((0, 1319), (.09, 1568), (.18, 2093), (.27, 2637))) * .28
+    die(f"không có tiếng động '{kind}'")
+
+
+def sfx_events(lines, times, bpm):
+    """(giây, loại, độ to) suy ra từ cảnh; thêm riêng cho một câu bằng "sfx": [["splat", phách], ...]."""
+    b, out = 60 / bpm, []
+    for ln, (a, z, _) in zip(lines, times):
+        acts = " ".join(ln["act"] + ln.get("seq", []))
+        n = int((z - a) / b)
+        if "chai_" in acts:
+            out += [(a + i * b, "brush", 1.0 if ln.get("break") else .7) for i in range(n)]
+        if ln.get("nuoc"):
+            out.append((a + .2, "water", .8))
+        if ln.get("trung_troi"):
+            out += [(a + b * (1 + .75 * i), "pop", .9) for i in range(4)]
+        if ln.get("buoc") or ln.get("break"):
+            out.append((a + .02, "ting", .8))
+        if "an" in ln["act"]:
+            out += [(a + .1, "crunch", 1.0), (a + .1 + 2 * b, "crunch", .8)]
+        if "phao_giay" in ln.get("fx", []):
+            out.append((a + .05, "sparkle", .9))
+        out += [(a + k * b, name, 1.0) for name, k in ln.get("sfx", [])]
+    return out
+
+
+def add_sfx(mix, lines, times, bpm):
+    rng = np.random.default_rng(7)
+    bus = np.zeros(len(mix))
+    for at, kind, g in sfx_events(lines, times, bpm):
+        y = sfx_sound(kind, rng) * g
+        i = int(at * SR)
+        y = y[:max(0, len(bus) - i)]
+        bus[i:i + len(y)] += y
+    level = .42 * np.percentile(np.abs(mix), 99.5)          # tiếng động nằm dưới giọng hát
+    print(f"Tiếng động: {len(sfx_events(lines, times, bpm))} lần, to nhất bằng {level * np.abs(bus).max() / (np.abs(mix).max() or 1):.0%} đỉnh nhạc")
+    return mix + bus[:, None] * level
+
+
+# ---------- sắp lại bài hát: rút mở đầu, chèn khoảng cho bé làm theo ----------
+def arrange(song, lines, x, rows_at, bpm, off):
+    """x: tiếng stereo gốc; rows_at: (đầu, cuối, chữ) của các câu hát theo giờ gốc. Trả (tiếng mới, mốc của mọi câu)."""
+    b = 60 / bpm
+    first = next((ws[0][1] for _, _, ws in rows_at if ws), 0)
+    cut = max(0, int((first - 2) // (4 * b))) * 4 * b if song.get("short_intro") else 0   # cắt nguyên ô nhịp, hát vào sau 2 giây trở lên
+    pieces, times, pos, added, sung = [], [], cut, 0.0, iter(rows_at)
+    fade, sang = int(.012 * SR), 0.0          # sang: giây (gốc) chữ cuối cùng đã hát
+
+    def take(a, z):
+        y = x[int(round(a * SR)):int(round(z * SR))].copy()
+        if len(y) > 2 * fade:
+            ramp = np.linspace(0, 1, fade)[:, None]
+            y[:fade] *= ramp
+            y[-fade:] *= ramp[::-1]
+        return y
+    pending = None
+    for ln in lines:
+        if ln.get("break"):
+            pending = pending or []
+            pending.append(ln)
+            continue
+        a, z, ws = next(sung)
+        if pending:
+            p = off + math.floor((a - off) / b) * b          # chèn đúng phách, sau chữ cuối của câu trước
+            p = p if p >= sang - .35 else a
+            start = p - cut + added
+            if times:
+                times[-1] = (times[-1][0], start, times[-1][2])
+            pieces.append(take(pos, p))
+            pos = p
+            for br in pending:
+                n = br["beats"] * b
+                m = max(0, math.floor((first - .1 - off - n) / b))   # mượn đoạn nhạc dạo ngay trước câu hát đầu
+                seg = take(off + m * b, off + m * b + n)
+                pieces.append(seg)
+                times.append((start, start + len(seg) / SR, []))
+                start += len(seg) / SR
+                added += len(seg) / SR
+            pending = None
+            a_new = start
+        else:
+            a_new = max(0, a - cut + added)
+        sang = ws[-1][2] if ws else sang
+        times.append((a_new, z - cut + added, [[w, round(s - cut + added, 3), round(e - cut + added, 3)] for w, s, e in ws]))
+    pieces.append(take(pos, len(x) / SR))
+    return np.concatenate(pieces), times
+
+
+def read_stereo(path):
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-ac", "2", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True)
+    if raw.returncode:
+        die(raw.stderr.decode()[:300])
+    return np.frombuffer(raw.stdout, np.float32).reshape(-1, 2).copy()
+
+
 # ---------- giọng đọc theo nhịp ----------
 async def _tts(text, voice, rate, pitch, mp3):
     import certifi
@@ -243,6 +369,7 @@ def from_file(song, lines, f):
         die('dùng bài hát có sẵn thì cần "lrc": file mốc giờ từng câu [mm:ss.xx]')
     x = read_audio(src)
     rows = read_lrc(f.parent / song["lrc"])
+    every, lines = lines, [l for l in lines if not l.get("break")]
     if len(rows) != len(lines):
         die(f"lrc có {len(rows)} dòng nhưng song.json có {len(lines)} câu (đã tính đoạn lặp và câu không lời)")
     total = len(x) / SR
@@ -264,7 +391,13 @@ def from_file(song, lines, f):
             continue
         sung = min(z - .1, a + max(2.0, .75 * len(ln["text"].split()) * 60 / bpm))
         out.append((a, z, spread(ln["text"], a, sung) if ln["text"] else []))
-    return bpm, off, total, out, x
+    if not (song.get("short_intro") or song.get("sfx") or len(every) != len(lines)):
+        return bpm, off, total, out, x
+    y, out = arrange(song, every, read_stereo(src), out, bpm, off)
+    out[-1] = (out[-1][0], len(y) / SR, out[-1][2])
+    if song.get("sfx"):
+        y = add_sfx(y, every, out, bpm)
+    return bpm, off, len(y) / SR, out, y
 
 
 def main(path):
@@ -274,9 +407,9 @@ def main(path):
     raw = build / "raw.wav"
     peak = float(np.abs(mix).max()) or 1
     with wave.open(str(raw), "wb") as w:
-        w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
+        w.setnchannels(mix.ndim); w.setsampwidth(2); w.setframerate(SR)
         w.writeframes((mix / peak * 32000).astype("<i2").tobytes())
-    src = str(f.parent / song["audio"]) if song.get("audio") else str(raw)   # giữ stereo của bài hát gốc
+    src = str(f.parent / song["audio"]) if song.get("audio") and mix.ndim == 1 else str(raw)   # giữ stereo của bài hát gốc
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", src, "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", str(SR), "-ac", "2",
                     str(build / "mix.wav")], check=True)
     for ln, (a, z, ws) in zip(lines, times):

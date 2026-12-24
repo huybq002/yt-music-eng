@@ -36,6 +36,15 @@ Dừng cho người dùng duyệt sau bước 1 và bước 4: sửa lời và �
 6. **Dựng.** `node scripts/render.cjs <bài>.json` → `out/<bài>.mp4` (chạy nền; máy 4 nhân không có card đồ họa mất khoảng 22 phút cho bài 2 phút 17; máy có card: đặt `GPU=1`). File gốc khoảng 137 MB (tải lên YouTube dùng file này); GitHub chặn trên 100 MB nên bản đưa lên repo nén lại: `ffmpeg -i vao.mp4 -c:v libx264 -crf 25 -preset medium -c:a copy -movflags +faststart ra.mp4`.
 7. **Kiểm tra.** `python scripts/qa.py <bài>.json`. Sửa hết `LỖI`, xem contact sheet. Bạn không nghe được âm thanh, nên
    nhờ người dùng nghe thử và đừng khẳng định nhạc đã hay.
+**Góc nhìn của bé (bắt buộc, người dùng đã duyệt).** Trước khi dựng, đóng vai bé 2 tuổi xem ảnh stills và kiểm đủ 6 điểm:
+1. Mở đầu vào ngay: mặt to, có việc xảy ra trong giây đầu, hát sau khoảng 3 giây (`"short_intro": true`, thẻ tên `"card_low": true`).
+2. Thấy rõ bộ phận đang dạy: mỗi bước một cận cảnh (`cam: "mat"` hoặc `"tay"`), bỏ vật che (`"bon": false`).
+3. "Kẻ xấu" tinh nghịch mà không dễ thương như bạn: vi trùng cau mày, bị xua thì hốt hoảng.
+4. Có tiếng động: `"sfx": true` (tự suy từ cảnh), thêm riêng bằng `"sfx": [["splat", 0]]` trong câu.
+5. Mặt đúng cảm xúc câu hát: câu lo dùng `face: "lo"`, động tác `lo_lang` để tay không che miệng.
+6. Một lần "Your turn!" sau điệp khúc đầu: câu `{"text": "", "break": true, "beats": 8, "your_turn": "Your turn!", "seq": [...]}`
+   (mượn đoạn nhạc dạo, không cần hát lại).
+
 8. **Tài liệu đăng (bắt buộc, quy tắc của người dùng).** Mỗi video dựng xong phải kèm tiêu đề, mô tả, tag, 3 thumbnail để video dễ lan rộng: đọc
    `references/dang-video.md`, viết khối `publish`, chạy `publish.py`, gửi `out/<bài>_youtube.md` cùng video. Không chờ được nhắc.
 

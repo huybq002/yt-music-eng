@@ -202,6 +202,7 @@ export const ACT = {
   nho: b => ({ R: [.62, .9, .55, 0, PI, .5, .9], L: LREST, lean: .22 + .04 * bn(b), nod: .28, mouth: { w: .2, o: .3, cv: 0, rd: 1 }, face: 'hien' }),
   khoe_rang: b => ({ R: [.66, 1.3 + .03 * sin(b * TAU), .66, 0, .1, -.3], y: .06 * bn(b), roll: .06 * sin(b * PI), mouth: TEETH, face: 'vui' }),
   ngap: b => ({ R: [.17, 1.22, .95, -.2, PI, .9], L: [-.95, 1.62, .3, 0, 0, .5], nod: -.1, roll: .07 * sin(b * PI / 4), mouth: { w: .45, o: .75 + .2 * bn(b / 2), cv: 0, rd: 1 }, face: 'ngu' }),
+  lo_lang: b => ({ R: [.78, .98 + .02 * sin(b * PI), .55, -.2, -.3, -.55], y: .02 * bn(b / 2), roll: .05 * sin(b * PI / 2), nod: .06, face: 'lo' }),
   doc_sach: b => ({ R: [.34, .98, .82, -.4, -PI / 2, 0, .4], y: .02 * bn(b), roll: .03 * sin(b * PI / 2), nod: .1, face: 'cuoi' }),
 };
 // nét mặt: [mắt, cỡ mắt, lông mày cao, lông mày nghiêng, miệng khép, mí sụp]
@@ -252,7 +253,7 @@ export function poseChar(c, act, b, u, o = {}) {
   });
   c.brows.forEach((g, i) => { g.position.y = c.browY + f[2] * 1.1 + (eye === 'hi' ? .03 : 0) + .012 * sin(b * PI); g.rotation.z = (i ? -1 : 1) * f[3]; });
   let m = { w: .6, o: 0, cv: f[4] === 'sad' ? -.8 : .85, rd: 0 };
-  if (o.mouth) m = { ...o.mouth, cv: f[4] === 'sad' ? -.1 : .7 }; else if (p.chew) m = { w: .25, o: .1 + .22 * bn(b * 2), cv: .3, rd: 0 }; else if (f[4] === 'open') m = { w: .85, o: .5, cv: .9, rd: 0 }; else if (f[4] === 'o') m = { w: .3, o: .45, cv: 0, rd: 1 };
+  if (o.mouth) m = { ...o.mouth, cv: f[4] === 'sad' ? -.75 : f[4] === 'o' ? -.1 : .7 }; else if (p.chew) m = { w: .25, o: .1 + .22 * bn(b * 2), cv: .3, rd: 0 }; else if (f[4] === 'open') m = { w: .85, o: .5, cv: .9, rd: 0 }; else if (f[4] === 'o') m = { w: .3, o: .45, cv: 0, rd: 1 };
   if (p.mouth) m = p.mouth; c.brush = p.brush || null; c.mfoam.count = Math.round(c.mfoam.foamN * Math.max(0, Math.min(1, o.bot || 0)));
   c.setMouth(m); c.jaw.scale.y = 1 + .13 * m.o;
   c.tears.forEach(t => { t.visible = !!o.cry; const v = (b * .5 + (t.q > 0 ? .5 : 0)) % 1; t.position.set(t.q * (c.ex + .07 + .06 * v), -.05 - .35 * v, c.tearZ); });
