@@ -14,14 +14,12 @@ const sun = new THREE.DirectionalLight('#fff0d8', 2.1); sun.position.set(4.5, 9,
 Object.assign(sun.shadow.camera, { left: -7, right: 7, top: 7, bottom: -5, near: 1, far: 26 }); scene.add(sun, sun.target);
 const rim = new THREE.DirectionalLight('#cfe4ff', 1.1); rim.position.set(-5, 6, -6); scene.add(rim);
 
-// ---------- hậu kỳ: bóng khe (AO), nền xa mờ, quầng sáng nhẹ, tối góc ----------
+// ---------- hậu kỳ: bóng khe (AO), tối góc. Nền để nét, không làm mờ hậu cảnh ----------
 const RW = Math.round(W * R3), RH = Math.round(H * R3), RT = (w, h, o = {}) => new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, ...o });
-const main = RT(RW, RH, { samples: 4, depthTexture: new THREE.DepthTexture(RW, RH, THREE.UnsignedIntType) }), q4 = [0, 1].map(() => RT(RW >> 2, RH >> 2)), ao2 = RT(RW >> 1, RH >> 1), quadS = new THREE.Scene(), quadC = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2)); quad.frustumCulled = false; quadS.add(quad);
-const U = { tC: { value: main.texture }, tD: { value: main.depthTexture }, tB: { value: null }, tA: { value: ao2.texture }, nf: { value: new THREE.Vector2(.5, 60) }, far0: { value: 9 }, px: { value: new THREE.Vector2() }, dir: { value: new THREE.Vector2() }, ps: { value: new THREE.Vector2() } };
-const HEAD = 'varying vec2 v;uniform sampler2D tC,tD,tB,tA;uniform vec2 nf,px,dir,ps;uniform float far0;float lin(vec2 p){float z=texture2D(tD,p).x*2.-1.;return 2.*nf.x*nf.y/(nf.y+nf.x-z*(nf.y-nf.x));}float coc(float z){return smoothstep(far0,far0+4.5,z);}\n';
+const main = RT(RW, RH, { samples: 4, depthTexture: new THREE.DepthTexture(RW, RH, THREE.UnsignedIntType) }), ao2 = RT(RW >> 1, RH >> 1), quadS = new THREE.Scene(), quadC = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2)); quad.frustumCulled = false; quadS.add(quad);
+const U = { tC: { value: main.texture }, tD: { value: main.depthTexture }, tA: { value: ao2.texture }, nf: { value: new THREE.Vector2(.5, 60) }, px: { value: new THREE.Vector2() }, ps: { value: new THREE.Vector2() } };
+const HEAD = 'varying vec2 v;uniform sampler2D tC,tD,tA;uniform vec2 nf,px,ps;float lin(vec2 p){float z=texture2D(tD,p).x*2.-1.;return 2.*nf.x*nf.y/(nf.y+nf.x-z*(nf.y-nf.x));}\n';
 const pass = f => new THREE.ShaderMaterial({ uniforms: U, depthTest: false, depthWrite: false, vertexShader: 'varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}', fragmentShader: HEAD + f });
-const P_DOWN = pass('void main(){vec4 s=vec4(0.);for(int i=0;i<4;i++){vec2 p=v+px*(vec2(i%2,i/2)*2.-1.);float w=coc(lin(p))+.0001;s+=vec4(min(texture2D(tC,p).rgb,4.)*w,w);}gl_FragColor=s*.25;}');
-const P_BLUR = pass('void main(){vec4 s=texture2D(tB,v)*.204;s+=(texture2D(tB,v+dir*1.4)+texture2D(tB,v-dir*1.4))*.304;s+=(texture2D(tB,v+dir*3.3)+texture2D(tB,v-dir*3.3))*.094;gl_FragColor=s;}');
 // AO: dựng lại điểm và pháp tuyến từ độ sâu, dò 10 điểm quanh theo hình xoắn
 const P_AO = pass(`vec3 pos(vec2 p){float z=lin(p);return vec3((p*2.-1.)*ps*z,-z);}
   void main(){vec3 P=pos(v);if(-P.z>22.){gl_FragColor=vec4(1.);return;}vec3 r=pos(v+vec2(px.x,0.))-P,l=P-pos(v-vec2(px.x,0.)),t=pos(v+vec2(0.,px.y))-P,b=P-pos(v-vec2(0.,px.y));
@@ -29,15 +27,12 @@ const P_AO = pass(`vec3 pos(vec2 p){float z=lin(p);return vec3((p*2.-1.)*ps*z,-z
   for(int i=0;i<10;i++){float k=(float(i)+.5)/10.;a+=2.4;vec2 q=v+vec2(cos(a),sin(a))*k*R/(ps*2.*-P.z);vec3 d=pos(q)-P;float D=length(d);o+=max(0.,dot(N,d/(D+.001))-.12)*smoothstep(R*1.6,R*.4,D);}
   gl_FragColor=vec4(vec3(clamp(1.-o*.155,0.,1.)),1.);}`);
 const P_OUT = pass(`vec3 neutral(vec3 c){float s=.76,d=.15;float x=min(c.r,min(c.g,c.b));float o=x<.08?x-6.25*x*x:.04;c-=o;float p=max(c.r,max(c.g,c.b));if(p<s)return c;float e=1.-s;float n=1.-e*e/(p+e-s);c*=n/p;float g=1.-1./(d*(p-n)+1.);return mix(c,vec3(n),g);}
-  void main(){vec3 c=texture2D(tC,v).rgb;float z=lin(v),a=0.;for(int i=0;i<4;i++)for(int j=0;j<4;j++)a+=texture2D(tA,v+(vec2(i,j)-1.5)*px).r;a/=16.;c*=mix(vec3(.62,.4,.5),vec3(1.),a);
-  vec4 b=texture2D(tB,v);vec3 bl=b.rgb/max(b.a,.0002);float zn=z;for(int i=0;i<4;i++){vec2 d=vec2(i<2?float(i)*2.-1.:0.,i<2?0.:float(i)*2.-5.)*px*.5;zn=min(zn,lin(v+d));}c=mix(c,bl,mix(coc(zn),coc(z),.4)*smoothstep(0.,.05,b.a)*.94);c+=max(bl-.86,0.)*b.a*.16;
+  void main(){vec3 c=texture2D(tC,v).rgb;float a=0.;for(int i=0;i<4;i++)for(int j=0;j<4;j++)a+=texture2D(tA,v+(vec2(i,j)-1.5)*px).r;a/=16.;c*=mix(vec3(.62,.4,.5),vec3(1.),a);
   vec2 e=(v-.5)*vec2(1.1,1.);c*=1.03-.3*dot(e,e);c=neutral(c*1.05);float l=dot(c,vec3(.3,.59,.11));c=mix(vec3(l),c,1.09);gl_FragColor=vec4(pow(clamp(c,0.,1.),vec3(1./2.2)),1.);}`);
 const go = (m, t) => { quad.material = m; gl.setRenderTarget(t); gl.render(quadS, quadC); };
-function draw(dist) {
-  U.nf.value.set(cam.near, cam.far); U.far0.value = dist + 1.5; const h = Math.tan(cam.fov * PI / 360); U.ps.value.set(h * cam.aspect, h);
-  gl.setRenderTarget(main); gl.render(scene, cam); U.px.value.set(1 / RW, 1 / RH); go(P_DOWN, q4[0]);
-  for (const k of [1, 1.9]) { U.tB.value = q4[0].texture; U.dir.value.set(k * 4 / RW, 0); go(P_BLUR, q4[1]); U.tB.value = q4[1].texture; U.dir.value.set(0, k * 4 / RH); go(P_BLUR, q4[0]); }
-  U.px.value.set(2 / RW, 2 / RH); go(P_AO, ao2); U.tB.value = q4[0].texture; go(P_OUT, null);
+function draw() {
+  U.nf.value.set(cam.near, cam.far); const h = Math.tan(cam.fov * PI / 360); U.ps.value.set(h * cam.aspect, h);
+  gl.setRenderTarget(main); gl.render(scene, cam); U.px.value.set(2 / RW, 2 / RH); go(P_AO, ao2); U.px.value.set(1 / RW, 1 / RH); go(P_OUT, null);
 }
 
 const sets = {}, chars = {}, held = {}, skies = {};
@@ -157,14 +152,14 @@ function prep(T) { if (ready === T) return; ready = T; T.lines.forEach((L, i) =>
 window.frame = (T, t, q = .93) => {
   prep(T); const i = max(0, T.lines.findLastIndex(L => t >= L.start)), L = T.lines[i], next = T.lines[i + 1], b = (t - T.offset) * T.bpm / 60;
   try { pose3d(L, t, b); } catch (e) { throw new Error(`đoạn '${L.section}', câu '${L.text}': ${e.message}`); }
-  draw(cam.position.z); g.imageSmoothingQuality = 'high'; g.drawImage(gl.domElement, 0, 0, W, H); overlay(T, L, t, b);
+  draw(); g.imageSmoothingQuality = 'high'; g.drawImage(gl.domElement, 0, 0, W, H); overlay(T, L, t, b);
   const D = .3, o = L.wipe && t - L.start < D ? (t - L.start) / D : 1, z = next?.wipe && L.end - t < D ? (L.end - t) / D : 1;
   iris(min(o, z), PAL[(z < 1 ? next : L).kind] || '#ffd23f'); return cv.toDataURL('image/jpeg', q);
 };
 window.thumb = T => { // nhân vật to bên phải, chữ to bên trái
   const c = { bg: 'phong_tam', cast: ['nghe'], act: ['nhin_tay'], cam: 'can', text: '', ...T.thumbnail }; c.act = [c.act].flat();
   const L = { words: [], kind: 'doan', start: 0, end: 4, i: 0, b0: 0, section: 'thumbnail', ...c }; pose3d(L, 2, c.beat ?? 2.3);
-  cam.setViewOffset(W, H, c.dx ?? -330, c.dy ?? -70, W, H); draw(cam.position.z); cam.clearViewOffset(); g.drawImage(gl.domElement, 0, 0, W, H);
+  cam.setViewOffset(W, H, c.dx ?? -330, c.dy ?? -70, W, H); draw(); cam.clearViewOffset(); g.drawImage(gl.domElement, 0, 0, W, H);
   g.textAlign = 'left'; g.textBaseline = 'alphabetic'; const ws = c.text.split('\n'); ws.forEach((s, k) => { let z = 300; g.font = F(z); z = min(z, z * 900 / g.measureText(s).width); const y = H / 2 + 100 + (k - (ws.length - 1) / 2) * 300; text(s, 80, y, z, '#fff', '#fff', z * .42); text(s, 80, y, z, k % 2 ? '#ff5f86' : '#ffc929', '#3b2a6b', z * .2); });
   return cv.toDataURL('image/jpeg', .95);
 };

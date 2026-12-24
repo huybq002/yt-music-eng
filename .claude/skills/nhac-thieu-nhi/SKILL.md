@@ -104,4 +104,4 @@ CAST.em = { ...CAST.nghe, skin: '#ffd23f', dark: '#e8b820', light: '#fff6cf', s:
 - Từ 3 nền trở lên. Hình minh họa đúng từng câu, xem ảnh tắt tiếng vẫn hiểu chuyện. Câu dưới 10 tiếng.
 
 ## Nói thật với người dùng
-Hình là 3D kiểu đồ chơi (da trơn mịn, vải có hoa văn, nền xa mờ), chưa bằng phim 3D của các hãng lớn: vải và tóc chỉ đung đưa, không mô phỏng thật; diễn xuất theo công thức; không có người đóng. Điểm mạnh là đồng nhất, rẻ, ra bài đều. Không hứa lượt xem hay doanh thu.
+Hình là 3D kiểu đồ chơi (da trơn mịn, vải có hoa văn, nền để nét), chưa bằng phim 3D của các hãng lớn: vải và tóc chỉ đung đưa, không mô phỏng thật; diễn xuất theo công thức; không có người đóng. Điểm mạnh là đồng nhất, rẻ, ra bài đều. Không hứa lượt xem hay doanh thu.
