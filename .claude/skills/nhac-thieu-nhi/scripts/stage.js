@@ -51,6 +51,31 @@ const heart = (() => { const h = new THREE.Shape(); h.moveTo(0, -1); h.bezierCur
 const tims = [...Array(9).keys()].map(i => { const o = new THREE.Mesh(heart, mat(i % 2 ? '#ff5f86' : '#ff8fb8', .35)); o.visible = false; scene.add(o); return o; });
 const saos = [...Array(4).keys()].map(i => { const o = star(mat(i % 2 ? '#ffd23f' : '#ffec80', .4), [0, 0, 0], .17); o.visible = false; scene.add(o); return o; });
 for (const o of saos) o.traverse(m => m.castShadow = false);   // sao bay quanh đầu không in bóng lên mặt
+// đồ chơi đi theo tay: vat: [{do, o}] cầm hai tay (tay: 0|1 thì một tay), {do, tu, den, at: [u0, u1], cao} chuyền cho bạn, {do, o, nay: true} nảy xuống đất
+const toys = {}, tower = [...Array(8).keys()].map(i => { const o = PROP.khoi(i); o.visible = false; scene.add(o); return o; });
+for (const o of tower) o.traverse(m => m.castShadow = false);   // khối đang rơi không in bóng lên mặt
+function handAt(who, tay, co) {
+  const c = chars[who]; if (!c) throw new Error(`vat: '${who}' không có trong cast`);
+  const a = c.arms[0].hand.getWorldPosition(new THREE.Vector3()), z = c.arms[1].hand.getWorldPosition(new THREE.Vector3());
+  if (tay === 0 || tay === 1) return (tay ? z : a).add(new THREE.Vector3(0, .17 * c.k.s * co, .08));
+  return a.add(z).multiplyScalar(.5).add(new THREE.Vector3(0, .03, .08));
+}
+function playthings(L, t, b) {
+  for (const k in toys) toys[k].visible = false;
+  const u = (t - L.start) / (L.end - L.start);
+  (L.vat || []).forEach((v, i) => {
+    if (!PROP[v.do]) throw new Error(`không có đồ chơi: ${v.do}`);
+    const co = v.co ?? (v.do === 'bong' ? 1.15 : 1.1), k = v.do + i, o = toys[k] = toys[k] || (scene.add(PROP[v.do]()), scene.children.at(-1)); o.visible = true; o.scale.setScalar(co); o.rotation.set(0, 0, 0);
+    if (v.tu) {
+      const [p, q] = v.at || [.2, .75], e = ease((u - p) / (q - p)), A = handAt(v.tu, v.tay, co), B = handAt(v.den, v.tay_den ?? v.tay, co);
+      o.position.lerpVectors(A, B, e); o.position.y += sin(e * PI) * (v.cao ?? .7); o.position.z += sin(e * PI) * .25; o.rotation.z = -e * TAU * (B.x > A.x ? 1 : -1);
+    } else if (v.nay) { const h = handAt(v.o, v.tay, co), r = .26 * co; o.position.set(h.x, lerp(r, h.y - .02, abs(Math.cos(b * PI))), h.z + .12); o.rotation.z = b * 1.6; }
+    else o.position.copy(handAt(v.o, v.tay, co));
+  });
+  // tháp khối: thap: n hoặc [đầu, cuối]; khối mới rơi từ trên xuống
+  const n = L.thap == null ? 0 : Array.isArray(L.thap) ? lerp(L.thap[0], L.thap[1], max(0, min(1, u * 1.25))) : L.thap;
+  tower.forEach((o, i) => { o.visible = i < Math.ceil(n - 1e-6); if (!o.visible) return; const e = i + 1 > n ? ease(n - i) : 1; o.position.set((L.thap_x ?? 0) + (i % 2 ? .025 : -.02), .2 + i * .37 + (1 - e) * 1.1, L.thap_z ?? 1.15); o.rotation.set(0, (i % 3 - 1) * .14, 0); });
+}
 const val = (v, who, u, d = 0) => { if (v && typeof v === 'object' && !Array.isArray(v)) v = v[who]; if (v == null) return d; return Array.isArray(v) ? lerp(v[0], v[1], ease(u)) : v; };   // số | [đầu, cuối] | {nhân vật: ...}
 function layout(L) {
   const n = L.cast.length, gap = n > 3 ? 1.95 : n === 3 ? 2.15 : 2.3;
@@ -83,6 +108,8 @@ function pose3d(L, t, b) {
       else { if (hp === 'chuoi_boc') h.getWorldPosition(o.position).add(new THREE.Vector3(0, .13 * c.k.s, .1)); else o.position.copy(h.localToWorld(new THREE.Vector3(0, .13, .12))); if (hp === 'banh') o.position.z += .06; o.scale.setScalar(.95 * c.k.s); o.rotation.set(hp === 'chuoi_boc' ? -.25 : 0, 0, hp === 'chuoi_boc' ? 0 : .5 + .1 * sin(b * PI)); }
     }
   });
+  if (L.vat || L.thap != null) for (const who of L.cast) chars[who].root.updateMatrixWorld(true);
+  playthings(L, t, b);
   // vi trùng bám quanh tay nhân vật đầu, hoặc trôi đi theo nước
   const n = L.trung || 0, c0 = chars[L.cast[0]]; c0.root.updateMatrixWorld(true);
   const atMouth = L.trung_o === 'mieng', mo = atMouth ? c0.mouthPt.getWorldPosition(new THREE.Vector3()) : null;   // vi trùng đường quanh miệng

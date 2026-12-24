@@ -1,0 +1,57 @@
+{
+ "audio": "sharing.mp3",
+ "lrc": "sharing.lrc",
+ "title": "Sharing Is Caring Song with Baby Buffalo",
+ "lang": "en",
+ "bpm": 112,
+ "key": "C",
+ "logo": "Baby Buffalo",
+ "short_intro": true,
+ "sfx": true,
+ "thumbnail": {"text": "SHARE!", "dx": -410, "bg": "dong_que", "cast": ["nghe", "lulu"], "act": ["dua", "xin"], "cam": "trung", "face": "cuoi", "vat": [{"do": "bong", "tu": "nghe", "den": "lulu", "at": [0.2, 0.8], "cao": 0.4, "co": 1.35}], "why": "Từ khóa một chữ, bóng đỏ đang bay từ bạn này sang bạn kia nên nhìn là hiểu chuyện chia sẻ. Hợp với tiêu đề 1."},
+ "thumbnail_more": [{"text": "IT'S\nMINE!", "bg": "phong_choi", "cast": ["nghe"], "act": "om_do", "cam": "can", "vat": [{"do": "bong", "o": "nghe", "co": 1.35}], "why": "Mặt giận ôm khư khư quả bóng, tình huống bé nào cũng gặp. Hợp với tiêu đề 2."}, {"text": "ONE FOR\nYOU!", "bg": "phong_bep", "cast": ["nghe"], "act": "xin", "cam": "can", "face": "cuoi", "ban": false, "vat": [{"do": "tao", "o": "nghe", "tay": 0, "co": 1.3}, {"do": "tao", "o": "nghe", "tay": 1, "co": 1.3}], "why": "Hai quả táo đỏ to, gợi câu hát chia mỗi người một quả. Hợp với tiêu đề 3."}],
+ "publish": {"main_keyword": "sharing is caring song", "titles": ["Sharing Is Caring Song 🤝 Take Turns and Share! | Good Manners for Kids | Baby Buffalo", "No, It's Mine! 🔴 Sharing Is Caring Song for Kids | Baby Buffalo", "One for You, One for Me 🍎 Sharing Is Caring Song for Toddlers | Baby Buffalo"], "hook": "Sing the Sharing Is Caring Song with Baby Buffalo! Share, take turns and be a good friend. 🤝", "summary": "Baby Buffalo has a big red ball and doesn't want to share it. When new friend Lulu feels sad, Mommy shows them how to take turns. Then the friends share apples, build a tall block tower and dance with the whole family. A gentle sharing song for toddlers, preschoolers and kindergarten kids, with words on screen to sing along.", "learn": ["Taking turns with a toy", "One for you and one for me when sharing a snack", "Noticing when a friend feels sad", "Saying thank you", "A Your Turn break to practise offering with both hands"], "cta": "Parents: after the song, pick one toy and practise together. Say \"my turn\", count to ten, then \"your turn\". Praise the waiting as much as the sharing. Subscribe to sing more with the Baby Buffalo family! 💛", "chapters": {"mo": "Baby Buffalo's red ball", "dk": "Share, share, take turns", "tao": "One apple for you", "khoi": "Building blocks together", "dk3": "The whole family shares"}, "tags": ["sharing is caring song", "sharing is caring", "sharing song for kids", "sharing song for toddlers", "take turns song", "taking turns for kids", "good manners song", "friendship song for kids", "social skills for toddlers", "kindness song for kids", "good habits song", "preschool songs", "kindergarten songs", "toddler songs", "kids songs", "nursery rhymes", "sing along songs for kids", "family songs for kids", "baby buffalo"], "hashtags": ["SharingIsCaring", "KidsSongs", "NurseryRhymes"], "shorts": ["0:37 đến 0:58, điệp khúc chuyền bóng và đoạn Your turn. Chữ mở đầu: \"Share, share, take turns!\"", "0:13 đến 0:37, Nghé không cho Lulu chơi và mẹ tới giúp. Chữ mở đầu: \"No, it's mine!\"", "1:39 đến 1:52, ba người xếp tháp khối. Chữ mở đầu: \"You put one, I put one\""]},
+ "sections": [
+  {"id": "mo", "kind": "intro", "bg": "dong_que", "card": "Sharing Is Caring\nwith Baby Buffalo", "lines": [
+   {"cast": ["nghe"], "act": "nay_bong", "cam": "can", "card_low": true, "vat": [{"do": "bong", "o": "nghe", "tay": 1, "nay": true}], "sfx": [["boing", 0.5], ["boing", 1.5], ["boing", 2.5], ["boing", 3.5]]}]},
+  {"id": "bong", "bg": "dong_que", "lines": [
+   {"text": "I have a big red ball", "cast": ["nghe"], "act": "cam_do", "cam": "can", "vat": [{"do": "bong", "o": "nghe"}], "face": "cuoi"},
+   {"text": "Bounce it, bounce it, big red ball", "cast": ["nghe"], "act": "nay_bong", "cam": "toan", "vat": [{"do": "bong", "o": "nghe", "tay": 1, "nay": true}], "sfx": [["boing", 0.5], ["boing", 1.5], ["boing", 2.5], ["boing", 3.5], ["boing", 4.5], ["boing", 5.5], ["boing", 6.5], ["boing", 7.5]]},
+   {"text": "Here comes Lulu, my new friend", "cast": ["nghe", "lulu"], "act": ["cam_do", "vay"], "cam": "toan", "vao": "lulu", "vat": [{"do": "bong", "o": "nghe"}]},
+   {"text": "Can I play? Can I play too?", "cast": ["nghe", "lulu"], "act": ["cam_do", "xin"], "cam": "trung", "vat": [{"do": "bong", "o": "nghe"}], "hat": ["lulu"], "face": {"nghe": "ngac_nhien"}},
+   {"text": "No, no, no! It's mine, all mine!", "cast": ["nghe", "lulu"], "act": ["om_do", "xin"], "cam": "trung", "vat": [{"do": "bong", "o": "nghe"}], "turn": {"nghe": -0.75}, "face": {"lulu": "lo"}},
+   {"text": "Lulu feels so sad and blue", "cast": ["lulu"], "act": "buon", "cam": "can", "khoc": "lulu", "face": "buon"},
+   {"text": "Mommy says, Oh, little one", "cast": ["nghe", "lulu", "me"], "act": ["cam_do", "buon", "chi"], "cam": "toan", "vao": "me", "vat": [{"do": "bong", "o": "nghe"}], "hat": ["me"], "khoc": "lulu", "face": {"nghe": "lo", "lulu": "buon"}},
+   {"text": "Let's take turns and share the fun", "cast": ["nghe", "lulu", "me"], "act": ["cam_do", "xin", "vo_tay"], "cam": "toan", "vat": [{"do": "bong", "o": "nghe"}], "hat": ["me"], "face": {"nghe": "hien", "lulu": "hien"}}]},
+  {"id": "dk", "kind": "dk", "bg": "dong_que", "lines": [
+   {"text": "Share, share, you can share", "cast": ["nghe", "lulu"], "act": ["dua", "xin"], "cam": "trung", "vat": [{"do": "bong", "tu": "nghe", "den": "lulu", "at": [0.3, 0.75], "cao": 0.22}], "sfx": [["ting", 6.0]]},
+   {"text": "First your turn and then my turn", "cast": ["nghe", "lulu"], "act": ["xin", "dua"], "cam": "toan", "vat": [{"do": "bong", "tu": "lulu", "den": "nghe", "at": [0.4, 0.85], "cao": 0.22}], "sfx": [["ting", 6.8]]},
+   {"text": "Sharing is caring, yes it is", "cast": ["nghe", "lulu"], "act": ["dua", "xin"], "cam": "trung", "vat": [{"do": "bong", "tu": "nghe", "den": "lulu", "at": [0.2, 0.65], "cao": 0.22}], "fx": ["tim"], "sfx": [["ting", 5.2]]},
+   {"text": "Happy, happy, you and me!", "cast": ["nghe", "lulu"], "act": ["nhay_cao", "cam_do"], "cam": "toan", "vat": [{"do": "bong", "o": "lulu"}], "fx": ["bong_bong"]}]},
+  {"id": "turn", "kind": "dk", "bg": "dong_que", "lines": [
+   {"cast": ["nghe"], "act": "cam_do", "cam": "can", "break": true, "beats": 8, "seq": ["cam_do", "dua"], "vat": [{"do": "bong", "o": "nghe"}], "your_turn": "Your turn!", "fx": ["tim"]}]},
+  {"id": "tao", "bg": "phong_bep", "lines": [
+   {"text": "Now it's snack time, come and see", "cast": ["nghe", "lulu"], "act": ["vay", "vay"], "cam": "toan"},
+   {"text": "I have two apples, red and sweet", "cast": ["nghe", "lulu"], "act": ["xin", "dung"], "cam": "trung", "vat": [{"do": "tao", "o": "nghe", "tay": 0}, {"do": "tao", "o": "nghe", "tay": 1}], "ban": false},
+   {"text": "One for you and one for me", "cast": ["nghe", "lulu"], "act": ["xin", "xin"], "cam": "trung", "vat": [{"do": "tao", "tu": "nghe", "den": "lulu", "at": [0.2, 0.45], "cao": 0.28, "tay": 1, "tay_den": 0}, {"do": "tao", "o": "nghe", "tay": 0}], "ban": false, "sfx": [["ting", 3.6], ["ting", 6.0]]},
+   {"text": "Yum, yum, yum, we share and eat", "cast": ["nghe", "lulu"], "act": ["an", "an"], "cam": "trung", "vat": [{"do": "tao", "o": "nghe", "tay": 1}, {"do": "tao", "o": "lulu", "tay": 1}], "ban": false},
+   {"text": "Thank you, thank you, my good friend", "cast": ["nghe", "lulu"], "act": ["khoe_tay", "om"], "cam": "trung", "hat": ["lulu"], "fx": ["tim"], "ban": false}]},
+  {"id": "dk2", "kind": "dk", "bg": "phong_bep", "lines": [
+   {"text": "Share, share, you can share", "cast": ["nghe", "lulu"], "act": ["dua", "xin"], "cam": "trung", "vat": [{"do": "tao", "tu": "nghe", "den": "lulu", "at": [0.3, 0.75], "cao": 0.22}], "ban": false, "sfx": [["ting", 6.0]]},
+   {"text": "First your turn and then my turn", "cast": ["nghe", "lulu"], "act": ["xin", "dua"], "cam": "toan", "vat": [{"do": "tao", "tu": "lulu", "den": "nghe", "at": [0.4, 0.85], "cao": 0.22}], "ban": false, "sfx": [["ting", 6.8]]},
+   {"text": "Sharing is caring, yes it is", "cast": ["nghe", "lulu"], "act": ["dua", "xin"], "cam": "trung", "vat": [{"do": "tao", "tu": "nghe", "den": "lulu", "at": [0.2, 0.65], "cao": 0.22}], "ban": false, "fx": ["tim"], "sfx": [["ting", 5.2]], "copy": true},
+   {"text": "Happy, happy, you and me!", "cast": ["nghe", "lulu"], "act": ["nhay", "nhay"], "cam": "toan", "ban": false, "fx": ["bong_bong"]}]},
+  {"id": "khoi", "bg": "phong_choi", "lines": [
+   {"text": "Daddy brings a box of blocks", "cast": ["nghe", "lulu", "bo"], "act": ["vay", "vay", "cam_do"], "cam": "toan", "vao": "bo", "vat": [{"do": "khoi", "o": "bo", "co": 1.5}], "hat": ["bo"]},
+   {"text": "You put one and I put one", "cast": ["nghe", "lulu"], "act": ["xep", "xep"], "cam": "toan", "thap": [0, 4], "hat": ["nghe", "lulu"], "sfx": [["clack", 1.6], ["clack", 3.2], ["clack", 4.8], ["clack", 6.4]]},
+   {"text": "Up, up, up, so very tall!", "cast": ["nghe", "lulu", "bo"], "act": ["vo_tay", "nhay_cao", "vo_tay"], "cam": "toan", "x": [-1.35, 1.35, 3.1], "thap": [4, 7], "sfx": [["clack", 2.1], ["clack", 4.3], ["clack", 6.4]]}]},
+  {"id": "dk3", "kind": "dk", "bg": "san_khau", "lines": [
+   {"text": "Share, share, you can share", "cast": ["me", "nghe", "lulu"], "act": ["vo_tay", "dua", "xin"], "cam": "toan", "vat": [{"do": "bong", "tu": "nghe", "den": "lulu", "at": [0.3, 0.75], "cao": 0.22}], "sfx": [["ting", 6.0]]},
+   {"text": "First your turn and then my turn", "cast": ["bo", "ong"], "act": ["dua", "xin"], "cam": "trung", "vat": [{"do": "bong", "tu": "bo", "den": "ong", "at": [0.3, 0.75], "cao": 0.22}], "sfx": [["ting", 6.0]]},
+   {"text": "Sharing is caring, yes it is", "cast": ["ba", "nghe"], "act": ["dua", "xin"], "cam": "trung", "vat": [{"do": "tao", "tu": "ba", "den": "nghe", "at": [0.3, 0.75], "cao": 0.22}], "fx": ["tim"], "sfx": [["ting", 6.0]]},
+   {"text": "Happy, happy, you and me!", "cast": ["ong", "me", "nghe", "lulu", "bo"], "act": "nhay_cao", "cam": "toan", "fx": ["phao_giay"]}]},
+  {"id": "ket", "kind": "outro", "bg": "san_khau", "lines": [
+   {"text": "Sharing, sharing, it's so fun", "cast": ["ong", "me", "nghe", "lulu", "bo"], "act": "nhay", "cam": "toan", "fx": ["bong_bong"]},
+   {"text": "Bye-bye, friends, go share today!", "cast": ["ong", "me", "nghe", "lulu", "bo"], "act": "vay", "cam": "toan", "fx": ["phao_giay"]}]}
+ ]
+}

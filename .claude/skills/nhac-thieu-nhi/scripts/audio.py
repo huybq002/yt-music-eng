@@ -170,6 +170,12 @@ def sfx_sound(kind, rng):
     if kind == "sparkle":
         x = t(.9)
         return sum(np.sin(2 * math.pi * f * x) * np.exp(-9 * np.maximum(0, x - a)) * (x >= a) for a, f in ((0, 1319), (.09, 1568), (.18, 2093), (.27, 2637))) * .28
+    if kind == "boing":                                    # bóng nảy: tiếng tưng trầm dần
+        x = t(.24)
+        return np.sin(2 * math.pi * (330 * x - 520 * x * x)) * np.exp(-12 * x) * np.minimum(1, x * 300) * .8
+    if kind == "clack":                                    # khối gỗ đặt xuống
+        x = t(.09)
+        return (noise(len(x), 700, 2600) * .6 + np.sin(2 * math.pi * 620 * x)) * np.exp(-55 * x) * .7
     die(f"không có tiếng động '{kind}'")
 
 

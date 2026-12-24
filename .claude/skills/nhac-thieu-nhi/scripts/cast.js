@@ -157,7 +157,7 @@ function makeHead(k, c, H, T) {
   c.tears = [-1, 1].map(q => { const o = ball(mat('#7fd4ff', .1), [0, 0, 0], [.05, .07, .05]); F.add(o); o.q = q; return o; });
   c.cheekMud = grp([[-rx * .8, .03, .07], [rx * .12, .5, .055], [-rx * .72, .17, .035]].map(([x, y, r]) => ball(MUD, [x, y, z(x, y)], [r, r * .8, .026], [0, x * 1.1, 0]))); F.add(c.cheekMud);
   c.tearZ = z(ex, -.1) + .05; c.ex = ex;
-  if (k === CAST.me) F.add(grp(...[-1, 1].map(q => ball(cloth('cham', '#ff5f7e', '#ffffff', [3, 2]), [q * .17, 0, 0], [.19, .135, .08], [0, 0, q * .35])), ball(mat('#ffd23f', .3), [0, 0, .04], .075), ...[-1, 1].map(q => ball('#e8486a', [q * .1, -.17, -.01], [.055, .13, .03], [0, 0, q * .45])))); if (k === CAST.me) { const b = F.children.at(-1); b.position.set(.42, .66, .26); b.rotation.set(-.15, .3, -.42); }
+  if (k === CAST.me || k.bow) F.add(grp(...[-1, 1].map(q => ball(cloth('cham', k.bow?.[0] || '#ff5f7e', k.bow?.[1] || '#ffffff', [3, 2]), [q * .17, 0, 0], [.19, .135, .08], [0, 0, q * .35])), ball(mat('#ffd23f', .3), [0, 0, .04], .075), ...[-1, 1].map(q => ball('#e8486a', [q * .1, -.17, -.01], [.055, .13, .03], [0, 0, q * .45])))); if (k === CAST.me || k.bow) { const b = F.children.at(-1); b.position.set(.42, k.bow ? .7 : .66, .26); b.rotation.set(-.15, .3, -.42); }
   if (k === CAST.ba) { const st = tex(16, 256, (g, w, h) => { for (let i = 0; i < 26; i++) { g.fillStyle = i % 2 ? '#f6dc98' : '#e9c573'; g.fillRect(0, i * 10, w, 10); } }), hat = lathe(mat('#ffffff', .9, { map: st, side: THREE.DoubleSide }), [[1.12, -.06], [.8, .16], [.42, .43], [.02, .7]], 1); hat.position.set(0, .56, -.03); hat.rotation.x = -.13; F.add(hat, ...[-1, 1].map(q => tube(mat('#ff8fb3', .8), [[q * .74, .52, .1], [q * .8, .0, .18], [q * .5, -.55, .3], [0, -.7, .36]], .018))); }
   if (k === CAST.ong) {
     const m = mat('#6b4028', .25); F.add(...[-1, 1].map(q => mesh(new THREE.TorusGeometry(.215, .027, 12, 40), m, [q * ex, .07, z(ex, .07) + .115], 1, [-.05, q * .22, 0])), pill(m, [0, .1, z(0, .1) + .1], .024, .1, [0, 0, PI / 2]), ...[-1, 1].map(q => tube(m, [[q * (ex + .21), .1, z(ex, .07) + .06], [q * rx * .93, .12, .28], [q * rx * .98, .12, 0]], .02)));
@@ -185,6 +185,8 @@ function makeArm(mUp, mLo, r0, r1) {
 }
 
 // ---------- thân và quần áo ----------
+// bạn của Nghé: bé gái lông vàng, yếm hồng, cài nơ
+CAST.lulu = { ...CAST.nghe, skin: '#ffc94d', dark: '#e59a1f', light: '#fff8e1', horn: .4, s: .95, lash: 1, iris: '#6a4a2c', bow: ['#ff5f9e', '#ffffff'], st: { amp: 1.15, sway: .05, ph: .3, tilt: .06 } };
 for (const n in CAST) CAST[n].do = n;   // bộ đồ: nhân vật mới chép từ ai thì mặc như người đó, đổi bằng `do: 'me'`
 export function makeChar(who) {
   const k = CAST[who], root = new THREE.Group(), sk = mat(k.skin, .8), dk = mat(k.dark, .8), c = { who, k, root }; root.scale.setScalar(k.s);
@@ -196,10 +198,11 @@ export function makeChar(who) {
   const btn = (m, phi, y, r = .04, off = .07) => { const p = at(phi, y, off); return ball(m, p, [r, r, r * .6], [0, phi, 0]); };
   const stitch = (pts, col = '#fff6d6') => { const cv = new THREE.CatmullRomCurve3(pts.map(p => new THREE.Vector3(...p))), n = max(4, floor(cv.getLength() / .05)), im = new THREE.InstancedMesh(new THREE.CapsuleGeometry(.0065, .022, 3, 6), mat(col, .8), n), M = new THREE.Matrix4(), Q = new THREE.Quaternion(), S1 = new THREE.Vector3(1, 1, 1), Y = new THREE.Vector3(0, 1, 0); for (let i = 0; i < n; i++) { const u = (i + .5) / n; M.compose(cv.getPointAt(u), Q.setFromUnitVectors(Y, cv.getTangentAt(u)), S1); im.setMatrixAt(i, M); } return im; };
   let pant, sleeve = sk, fore = sk, cuff;
-  if (k.do === 'nghe') {
-    const cl = pant = cloth('bo', '#ffc22e', '#ffffff', [2, 2]); T.add(lathe(sk, k.body, DEPTH), furry(wrap(sk, 1.07, 1.33, .004)), wrap(cl, .33, .84, .03), wrap(cl, .78, 1.05, .045, [0, .62]), ring(cl, .84, .022, .03), ...strap(cl, .47, 1.0), ...[-1, 1].map(q => btn(GOLD, q * .47, 1.0, .05, .09)));
-    const pk = rbox(cl, at(0, .87, .06), [.3, .22, .05], .07, [-.12, 0, 0]); T.add(pk, star(mat('#ff5f7d', .5), at(0, .885, .088), .075, [-.12, 0, 0]), stitch([at(-.56, .8, .055), at(-.56, 1.02, .055), at(-.3, 1.035, .055), at(0, 1.04, .055), at(.3, 1.035, .055), at(.56, 1.02, .055), at(.56, .8, .055)]));
-    const bell = c.bell = grp(ball(GOLD, [0, -.08, 0], [.085, .08, .085]), mesh(new THREE.TorusGeometry(.082, .014, 8, 24), GOLD, [0, -.095, 0], 1, [PI / 2, 0, 0]), ball(INK, [0, -.135, .03], [.028, .02, .028])); bell.position.set(...at(0, 1.2, .07)); T.add(ring(mat('#ff5f7d', .6), 1.23, .034, .03), bell);
+  if (k.do === 'nghe' || k.do === 'lulu') {
+    const girl = k.do === 'lulu', cl = pant = cloth('bo', girl ? '#ff6fa5' : '#ffc22e', '#ffffff', [2, 2]); T.add(lathe(sk, k.body, DEPTH), furry(wrap(sk, 1.07, 1.33, .004)), wrap(cl, .33, .84, .03), wrap(cl, .78, 1.05, .045, [0, .62]), ring(cl, .84, .022, .03), ...strap(cl, .47, 1.0), ...[-1, 1].map(q => btn(GOLD, q * .47, 1.0, .05, .09)));
+    const pk = rbox(cl, at(0, .87, .06), [.3, .22, .05], .07, [-.12, 0, 0]); T.add(pk, star(mat(girl ? '#ffd23f' : '#ff5f7d', .5), at(0, .885, .088), .075, [-.12, 0, 0]), stitch([at(-.56, .8, .055), at(-.56, 1.02, .055), at(-.3, 1.035, .055), at(0, 1.04, .055), at(.3, 1.035, .055), at(.56, 1.02, .055), at(.56, .8, .055)]));
+    if (!girl) { const bell = c.bell = grp(ball(GOLD, [0, -.08, 0], [.085, .08, .085]), mesh(new THREE.TorusGeometry(.082, .014, 8, 24), GOLD, [0, -.095, 0], 1, [PI / 2, 0, 0]), ball(INK, [0, -.135, .03], [.028, .02, .028])); bell.position.set(...at(0, 1.2, .07)); T.add(ring(mat('#ff5f7d', .6), 1.23, .034, .03), bell); }
+    else T.add(ring(mat('#7fd3f7', .6), 1.23, .034, .03), btn(mat('#ffffff', .4), 0, 1.17, .045, .06));
   }
   if (k.do === 'me') {
     const d = cloth('hoa', '#fff0a6', '#ff8fb3', [7, 3]), w = cloth('tron', '#ffffff'); T.add(lathe(sk, k.body, DEPTH), wrap(d, .5, 1.3, .025), lathe(w, [[.2, 1.36], [.36, 1.27], [.46, 1.17]], DEPTH), btn(mat('#ff5f7e', .4), 0, 1.13, .045, .08));
@@ -273,12 +276,19 @@ export const ACT = {
   khoe_rang: b => ({ R: [.66, 1.3 + .03 * sin(b * TAU), .66, 0, .1, -.3], y: .06 * bn(b), roll: .06 * sin(b * PI), mouth: TEETH, face: 'vui' }),
   ngap: b => ({ R: [.17, 1.22, .95, -.2, PI, .9], L: [-.95, 1.62, .3, 0, 0, .5], nod: -.1, roll: .07 * sin(b * PI / 4), mouth: { w: .45, o: .75 + .2 * bn(b / 2), cv: 0, rd: 1 }, face: 'ngu' }),
   lo_lang: b => ({ R: [.78, .98 + .02 * sin(b * PI), .55, -.2, -.3, -.55], y: .02 * bn(b / 2), roll: .05 * sin(b * PI / 2), nod: .06, face: 'lo' }),
+  // đồ chơi: ôm khư khư, cầm hai tay, đưa cho bạn, xin, nảy bóng, xếp khối
+  om_do: b => ({ R: [.3, .98, .66, -.3, -PI / 2 - .25, 0, .35], roll: .07 * sin(b * PI), no: .38 * sin(b * PI * 1.5), y: .02 * bn(b), turn: -.25, face: 'chau' }),
+  cam_do: b => ({ R: [.37, .96 + .02 * sin(b * PI), .84, -.25, -PI / 2, 0, .2], y: .04 * bn(b), roll: .04 * sin(b * PI / 2), gaze: [0, 0], face: 'vui' }),
+  dua: b => ({ R: [.37, .98, 1.0 + .03 * sin(b * PI), -.1, -PI / 2, 0, .15], lean: .08, y: .03 * bn(b), gaze: [0, 0], face: 'cuoi' }),
+  xin: b => ({ R: [.34, .98 + .025 * sin(b * PI), .88, -1.2, PI, .2], nod: .04 * sin(b * PI), roll: .04 * sin(b * PI / 2), y: .03 * bn(b), gaze: [0, 0], face: 'hien' }),
+  nay_bong: b => ({ R: [.38, .9 + .18 * abs(cos(b * PI)), .92, 1.25, 0, -.2], y: .04 * bn(b), gaze: [0, -.5], face: 'cuoi' }),
+  xep: b => ({ R: [.34, .8 + .3 * bn(b / 2), .92, .8, -.9, 0, .5], L: LREST, lean: .1, y: .02 * bn(b), nod: .1, gaze: [0, -.4], face: 'vui' }),
   doc_sach: b => ({ R: [.34, .98, .82, -.4, -PI / 2, 0, .4], y: .02 * bn(b), roll: .03 * sin(b * PI / 2), nod: .1, face: 'cuoi' }),
 };
 // nét mặt: [mắt, cỡ mắt, lông mày cao, lông mày nghiêng, miệng khép, mí sụp]
-export const FACE = { vui: ['open', 1, 0, 0, 'smile'], cuoi: ['joy', 1, .04, 0, 'open'], hien: ['open', .97, .02, .12, 'smile', .2], ngac_nhien: ['open', 1.12, .08, .1, 'o', -.15], lo: ['open', 1.04, .03, .4, 'sad'], buon: ['open', .92, 0, .5, 'sad', .35], ngu: ['nap', 1, .02, 0, 'smile'] };
+export const FACE = { vui: ['open', 1, 0, 0, 'smile'], cuoi: ['joy', 1, .04, 0, 'open'], hien: ['open', .97, .02, .12, 'smile', .2], ngac_nhien: ['open', 1.12, .08, .1, 'o', -.15], lo: ['open', 1.04, .03, .4, 'sad'], buon: ['open', .92, 0, .5, 'sad', .35], chau: ['open', .96, -.02, -.32, 'sad', .22], ngu: ['nap', 1, .02, 0, 'smile'] };
 
-const BUSY = /^(xoa|hung|lau|ngui|an$|chuoi|chai|nho|doc|rua|tham|dan$|thom|xem|om_tay)/;      // hai tay đang làm việc: thân lắc ít để tay không lệch khỏi vòi nước, đạo cụ
+const BUSY = /^(xoa|hung|lau|ngui|an$|chuoi|chai|nho|doc|rua|tham|dan$|thom|xem|om_tay|om_do|cam_|dua|xin|nay_bong|xep)/;      // hai tay đang làm việc: thân lắc ít để tay không lệch khỏi vòi nước, đạo cụ
 const V = (...a) => new THREE.Vector3(...a), tmp2 = V();
 // o: {mouth: khẩu hình | null, dirt, foam, face, turn, cry, gaze: [x, y] -1..1, alt: 1 thì đổi bên động tác}
 export function poseChar(c, act, b, u, o = {}) {
@@ -291,7 +301,7 @@ export function poseChar(c, act, b, u, o = {}) {
   c.shadow.scale.set(.85 - .25 * min(1, y * 2), .62 - .2 * min(1, y * 2), 1);
   // đầu, tai, tóc, chuông, váy đi sau thân một nhịp ngắn
   const lr = (late.roll || 0) + (busy ? .3 : 1) * st.sway * sin((b + st.ph - .2) * PI);
-  c.head.rotation.set(lerp(p.nod || 0, late.nod || 0, .6) - (k.stoop || 0) + .025 * sin(b * PI) + vy * .3, (o.look || 0), lr * .6 + st.tilt * sin((b / 2 + st.ph) * PI - .3));
+  c.head.rotation.set(lerp(p.nod || 0, late.nod || 0, .6) - (k.stoop || 0) + .025 * sin(b * PI) + vy * .3, (o.look || 0) + (p.no || 0), lr * .6 + st.tilt * sin((b / 2 + st.ph) * PI - .3));
   c.ears.forEach((g, i) => { const q = i ? 1 : -1; g.rotation.z = q * (-.16 + .12 * sin(b * PI - .6 + i * .3) - vy * 2.2); g.rotation.y = q * -.12; });
   c.tuft.rotation.set(-.9 * vy + .1 * sin(b * PI - .9), 0, .2 * sin(b * PI - .9) - lr * .8);
   if (c.bell) c.bell.rotation.set(-vy * 1.5, 0, .35 * sin(b * PI - .8) - lr);
@@ -315,7 +325,7 @@ export function poseChar(c, act, b, u, o = {}) {
   // nét mặt
   const f = FACE[o.face || p.face]; if (!f) throw new Error('không có nét mặt: ' + o.face);
   const eye = f[0] === 'joy' && floor((b + st.ph * 4) / 4) % 2 === 0 ? 'hi' : f[0], bl = ((b * .55 + k.s * 7) % 4.6), blink = bl < .2 ? sin(bl / .2 * PI) : 0, open = eye === 'open' || eye === 'hi';
-  const sc = floor(b / 3 + k.s * 5), gz = o.gaze || (busy || act === 'nhin_tay' || act === 'nghich_bun' ? [0, -.75] : [(rnd(sc) - .5) * .5, (rnd(sc + 9) - .5) * .3]), gx = gz[0], gy = gz[1];
+  const sc = floor(b / 3 + k.s * 5), gz = o.gaze || p.gaze || (busy || act === 'nhin_tay' || act === 'nghich_bun' ? [0, -.75] : [(rnd(sc) - .5) * .5, (rnd(sc + 9) - .5) * .3]), gx = gz[0], gy = gz[1];
   c.eyes.forEach(g => {
     g.open.visible = open; g.joy.visible = eye === 'joy'; g.nap.visible = eye === 'nap'; const e = k.eye * f[1]; g.open.scale.set(e, e * 1.24, k.eye * .55);
     g.lid.rotation.x = lerp(-1.08 + (f[5] || 0) - gy * .22, 1.25, blink); g.low.rotation.x = PI + 1.15 - (eye === 'hi' ? .5 : 0) - blink * .5; g.tx.offset.set(-gx * .1 + (g.position.x > 0 ? .022 : -.022), -gy * .12); g.hi.forEach(h => { h.visible = blink < .35; });

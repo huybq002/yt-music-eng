@@ -28,6 +28,8 @@ export const PROP = {
   vit: () => grp(ball(mat('#ffd23f', .35), [0, .13, 0], [.2, .15, .16]), ball(mat('#ffd23f', .35), [.1, .32, 0], .12), ball(mat('#ff8b3d', .4), [.22, .3, 0], [.07, .03, .06]), ball(INK, [.17, .36, .08], .02), ball(INK, [.17, .36, -.08], .02)),
   bong: () => grp(ball(mat('#ff6f7d', .4), [0, 0, 0], .25), mesh(new THREE.TorusGeometry(.24, .035, 10, 32), mat('#ffffff', .4), [0, 0, 0], 1.02, [.5, .4, 0])),
   ban_chai: k => { const m = mat(k?.dark || '#2f9fe0', .3); return grp(pill(m, [.42, 0, 0], .042, .56, [0, 0, PI / 2]), rbox(m, [.02, 0, .01], [.24, .09, .07], .03), rbox('#ffffff', [.0, 0, -.06], [.18, .08, .07], .02), ball(mat('#5fe0d0', .25), [0, 0, -.11], [.085, .035, .03])); },
+  // khối gỗ đồ chơi, mỗi khối một màu (k = số thứ tự)
+  khoi: k => { const n = +k || 0, c = ['#ff6f7d', '#ffd23f', '#5cc4ff', '#7fdc7a', '#c58bf2', '#ffa24d'][n % 6]; return grp(rbox(mat(c, .45), [0, 0, 0], [.36, .36, .36], .06), rbox(mat('#fffaf0', .6), [0, 0, .17], [.24, .24, .03], .012), n % 2 ? star(mat(c, .4), [0, 0, .2], .08) : ball(mat(c, .4), [0, 0, .19], [.075, .075, .02])); },
   banh: () => grp(cyl(mat('#e9ab5c', .7), [0, 0, 0], [.2, .075, .2], [PI / 2, 0, 0]), ...[[-.08, .06], [.07, .08], [.02, -.04], [-.07, -.09], [.1, -.06]].map(([x, y]) => ball(mat('#6b3f27', .5), [x, y, .045], [.032, .03, .018]))),
   sach: () => grp(...[-1, 1].map(q => grp(rbox(mat('#5cc4ff', .4), [q * .2, 0, 0], [.4, .46, .05], .02, [0, q * -.22, 0]), rbox('#fffaf0', [q * .19, 0, .04], [.34, .4, .03], .01, [0, q * -.22, 0]))), star(mat('#ffd23f', .4), [.19, .04, .1], .085), ball(mat('#ff6f8d', .5), [-.19, .02, .09], [.08, .08, .02])),
 };
@@ -136,6 +138,19 @@ export const SET = {
     g.add(rbox(mat('#ffffff', .5), [-.55, 3.05, -2.3], [1.8, .1, .45], .04), ...['#ff8a7a', '#8fd97f', '#ffd23f', '#6fc7f2', '#c58bf2'].map((c, i) => rbox(mat(c, .5), [-1.2 + i * .17, 3.34 + .03 * (i % 2), -2.3], [.14, .5 + .06 * (i % 2), .34], .03)), ball(mat('#ffb056', .5), [.0, 3.3, -2.3], .2), frameOf(-1.9, 2.3, .8, .8, kidArt, '#ffb56b'), leafPot(5.7, -1.6, 1.1, '#ff9fb8'));
     g.add(furry(ball(mat('#ffd36b', .95), [0, .02, .5], [2.4, .05, 1.15])), furry(ball(mat('#ffe9ae', .95), [0, .05, .5], [1.8, .05, .85])));
     return { g, sky: ['#2b3170', '#5a5fae'], tick(b) { stars.forEach((o, i) => o.scale.setScalar(1 + .35 * bn(b / 2 + i * .37))); } };
+  },
+  phong_choi() {
+    const g = new THREE.Group(), paper = tex(512, 512, c => { c.fillStyle = '#d9f1ff'; c.fillRect(0, 0, 512, 512); for (let i = 0; i < 34; i++) { c.fillStyle = ['#ffd7e5', '#fff1b8', '#d6f5cf', '#e6dbff'][i % 4]; c.beginPath(); c.arc(rnd(i) * 512, rnd(i + 40) * 512, 8 + 11 * rnd(i + 9), 0, TAU); c.fill(); } }, [7, 3]);
+    g.add(wall(mat('#ffffff', .9, { map: paper })), floor3(mat('#ffffff', .65, { map: planks('#ffd3a1', '#ffc88f') })), rbox('#ffffff', [0, .17, -2.52], [26, .34, .12], .05), windowFrame(3.2, 3.2, 2, 1.7), curtain(1.9, 3.15, .7, 2.3, mat('#ffd36b', .95)), curtain(4.5, 3.15, .7, 2.3, mat('#ffd36b', .95)), cyl(mat('#d99a60', .6), [3.2, 4.4, -2.28], [.045, 3.6, .045], [0, 0, PI / 2]));
+    g.add(frameOf(-3.0, 3.3, 1.2, .95, kidArt, '#ff9fb8'), frameOf(-1.5, 2.75, .7, .7, duckT, '#ffb56b'));
+    // kệ đồ chơi: bóng, vịt, khối
+    g.add(rbox(mat('#ffffff', .6), [.2, 2.35, -2.3], [2.3, .11, .5], .04));
+    [['bong', -.55, 1], ['vit', .15, .9], ['khoi', .75, .8]].forEach(([n, x, s]) => { const o = PROP[n](); o.position.set(x, n === 'vit' ? 2.4 : 2.41 + (n === 'bong' ? .25 : .18) * s - .01, -2.3); o.scale.setScalar(s); g.add(o); });
+    // tháp khối ở góc, giỏ đồ chơi, cây, thảm
+    [[-4.4, .2, 1.5], [-3.9, .2, 1.5], [-4.15, .6, 1.5], [4.3, .2, 1.4], [4.75, .2, 1.3], [4.5, .6, 1.35], [4.5, 1.0, 1.35]].forEach(([x, y, k], i) => { const o = PROP.khoi(i); o.position.set(x, y * 1.05, -k); o.scale.setScalar(1.1); o.rotation.y = .25 * (rnd(i) - .5); g.add(o); });
+    const basket = grp(lathe(cloth('caro', '#f0c98a', '#d9a862', [10, 4]), [[.4, 0], [.5, .34], [.53, .68]], 1), ball(mat('#ff6f7d', .5), [-.14, .72, .06], .24), ball(mat('#5cc4ff', .5), [.2, .72, 0], .2), blob(0, 0, .75, .6)); basket.position.set(-5.3, 0, -1.5); g.add(basket, leafPot(5.8, -1.6, 1.1, '#7fd3f7'));
+    g.add(furry(ball(mat('#a8e6c8', .95), [0, .02, .5], [2.8, .05, 1.3])), furry(ball(mat('#d5f5e6', .95), [0, .05, .5], [2.15, .05, .98])));
+    return { g, sky: ['#cdeeff', '#eef9ff'], tick() {} };
   },
   san_khau() {
     const g = new THREE.Group(), bg = tex(16, 512, (c, w, h) => { const q = c.createLinearGradient(0, 0, 0, h); q.addColorStop(0, '#6fc4ff'); q.addColorStop(.5, '#cdbcff'); q.addColorStop(1, '#ffc9e0'); c.fillStyle = q; c.fillRect(0, 0, w, h); });
