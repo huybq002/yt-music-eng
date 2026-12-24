@@ -146,6 +146,9 @@ def sfx_sound(kind, rng):
     if kind == "brush":                                    # xoẹt của bàn chải
         x = t(.16)
         return noise(len(x), 2500, 7500) * np.sin(math.pi * x / .16) ** 2 * .45
+    if kind == "scrub":                                    # xoa xà phòng: tiếng lép nhép mềm + bọt tí tách
+        x = t(.22)
+        return noise(len(x), 700, 3200) * np.sin(math.pi * x / .22) ** 2 * (.6 + .4 * np.sin(2 * math.pi * 28 * x)) * .42
     if kind == "water":
         x = t(1.4)
         return noise(len(x), 500, 4500) * np.minimum(1, x * 8) * np.minimum(1, (1.4 - x) * 3) * (.75 + .25 * np.sin(2 * math.pi * 11 * x)) * .4
@@ -172,6 +175,10 @@ def sfx_events(lines, times, bpm):
         n = int((z - a) / b)
         if "chai_" in acts:
             out += [(a + i * b, "brush", 1.0 if ln.get("break") else .7) for i in range(n)]
+        if "xoa_" in acts:
+            out += [(a + i * b, "scrub", 1.0 if ln.get("break") else .75) for i in range(n)]
+        if "vun_bun" in ln.get("fx", []):
+            out += [(a + .05 + 2 * i * b, "splat", .9) for i in range(max(1, n // 2))]
         if ln.get("nuoc"):
             out.append((a + .2, "water", .8))
         if ln.get("trung_troi"):

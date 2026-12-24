@@ -20,7 +20,7 @@ Video: `wash-hands.mp4`
    Bye-Bye Germs! 🫧 Wash Your Hands Song for Toddlers | Baby Buffalo
    ```
 
-## Mô tả (2130/5000 ký tự)
+## Mô tả (2183/5000 ký tự)
 
 ```text
 Sing along to the Wash Your Hands Song with Baby Buffalo! Scrub, scrub, scrub, and bye-bye germs! 🧼
@@ -32,12 +32,13 @@ What kids learn:
 • How to wash: palms, backs of the hands, between the fingers, thumbs, rinse and dry
 • Body words in English: hands, palms, fingers, thumbs
 • Numbers 1 to 6, one for each step
+• A Your Turn break to scrub along with Baby Buffalo
 
 Parents and teachers: play the song at the sink before snack time and copy each move together. Subscribe to sing more healthy habit songs with the Baby Buffalo family! 💛
 
 Chapters:
 0:00 Muddy hands
-0:33 Scrub, scrub, scrub!
+0:29 Scrub, scrub, scrub!
 0:55 Daddy's turn
 1:12 6 steps to clean hands
 1:35 Banana time
@@ -107,9 +108,9 @@ wash your hands song, wash your hands, hand washing song, hand washing song for 
 
 ## Video ngắn (Shorts) cắt từ bài
 
-- 0:33 đến 0:55, điệp khúc với Nghé ở bồn rửa. Chữ mở đầu: "Scrub with me!"
-- 1:12 đến 1:35, bố làm sáu bước có số. Chữ mở đầu: "6 steps to clean hands"
-- 0:07 đến 0:33, Nghé tay bẩn muốn ăn chuối. Chữ mở đầu: "Wait! Muddy hands!"
+- 0:30 đến 0:56, điệp khúc đầu và đoạn Your turn. Chữ mở đầu: "Scrub with me!"
+- 1:12 đến 1:36, bố làm sáu bước có số. Chữ mở đầu: "6 steps to clean hands"
+- 0:04 đến 0:30, Nghé tay bẩn muốn ăn chuối. Chữ mở đầu: "Wait! Muddy hands!"
 
 ## Cài đặt khi đăng
 

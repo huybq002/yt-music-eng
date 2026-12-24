@@ -38,7 +38,7 @@ Dừng cho người dùng duyệt sau bước 1 và bước 4: sửa lời và �
    nhờ người dùng nghe thử và đừng khẳng định nhạc đã hay.
 **Góc nhìn của bé (bắt buộc, người dùng đã duyệt).** Trước khi dựng, đóng vai bé 2 tuổi xem ảnh stills và kiểm đủ 6 điểm:
 1. Mở đầu vào ngay: mặt to, có việc xảy ra trong giây đầu, hát sau khoảng 3 giây (`"short_intro": true`, thẻ tên `"card_low": true`).
-2. Thấy rõ bộ phận đang dạy: mỗi bước một cận cảnh (`cam: "mat"` hoặc `"tay"`), bỏ vật che (`"bon": false`).
+2. Thấy rõ bộ phận đang dạy: mỗi bước một cận cảnh (`cam: "mat"` hoặc `"tay"`), bỏ vật che (`"bon": false`); bài về tay thì phóng tay (`"tay_to": 1.5`) và để bọt thưa (`"foam": 0.16`) cho thấy ngón.
 3. "Kẻ xấu" tinh nghịch mà không dễ thương như bạn: vi trùng cau mày, bị xua thì hốt hoảng.
 4. Có tiếng động: `"sfx": true` (tự suy từ cảnh), thêm riêng bằng `"sfx": [["splat", 0]]` trong câu.
 5. Mặt đúng cảm xúc câu hát: câu lo dùng `face: "lo"`, động tác `lo_lang` để tay không che miệng.

@@ -49,6 +49,7 @@ const bubs = [...Array(26).keys()].map(i => { const o = bubble([0, 0, 0], .07 + 
 const conf = [...Array(46).keys()].map(i => { const c = mat(['#ffd23f', '#ff6f8d', '#5cc4ff', '#7fdc7a', '#c58bf2'][i % 5], .45), o = i % 3 ? ball(c, [0, 0, 0], [.07, .1, .02]) : star(c, [0, 0, 0], .11); o.castShadow = false; scene.add(o); return o; });
 
 const vun = grp(...[...Array(16).keys()].map(i => ball(mat(i % 3 ? '#e9ab5c' : '#6b3f27', .7), [0, 0, 0], .04))); vun.visible = false; scene.add(vun);
+const bunv = grp(...[...Array(18).keys()].map(i => ball(mat('#8a5a34', .35), [0, 0, 0], .06))); bunv.visible = false; scene.add(bunv);
 const val = (v, who, u, d = 0) => { if (v && typeof v === 'object' && !Array.isArray(v)) v = v[who]; if (v == null) return d; return Array.isArray(v) ? lerp(v[0], v[1], ease(u)) : v; };   // số | [đầu, cuối] | {nhân vật: ...}
 function layout(L) {
   const n = L.cast.length, gap = n > 3 ? 1.95 : n === 3 ? 2.15 : 2.3;
@@ -67,7 +68,7 @@ function pose3d(L, t, b) {
     const c = getChar(who), acts = L.seq ? [L.seq[Math.floor(max(0, b0) / 2) % L.seq.length]] : L.act; c.root.visible = true; let x = xs[i], act = acts[i % acts.length], y = set.y || 0, turn = L.turn?.[who] ?? (L.cast.length === 2 && !(L.bg === 'phong_tam' && L.bon !== false && !i) ? -Math.sign(x || -xs[1]) * .3 : -x * .05);
     if (L.vao === who) { const e = min(1, b0 / 3); if (e < 1) { x += (x >= 0 ? 1 : -1) * 4.2 * (1 - ease(e)); y += .16 * abs(sin(b0 * PI * 1.5)); turn = (x >= 0 ? -1 : 1) * .9 * (1 - e * .6); act = 'vay'; } }
     c.root.position.set(x, y, L.z?.[who] ?? (L.cast.length > 3 && i % 2 ? -.5 : !i && c.k.s > 1 && L.bg === 'phong_tam' && L.bon !== false ? -.16 : 0));
-    poseChar(c, act, b, u, { mouth: singers.includes(who) ? sing : null, alt: L.cast.length > 2 ? i % 2 : 0, dirt: val(L.dirt, who, u), foam: val(L.foam, who, u), bot: val(L.bot, who, u), face: typeof L.face === 'string' ? L.face : L.face?.[who], turn, cry: L.khoc === who, gaze: L.your_turn ? [0, 0] : undefined });
+    poseChar(c, act, b, u, { mouth: singers.includes(who) ? sing : null, alt: L.cast.length > 2 ? i % 2 : 0, dirt: val(L.dirt, who, u), foam: val(L.foam, who, u), bot: val(L.bot, who, u), face: typeof L.face === 'string' ? L.face : L.face?.[who], turn, cry: L.khoc === who, hands: L.tay_to, gaze: L.your_turn ? [0, 0] : undefined });
     const hp = typeof L.hold === 'string' ? (i ? null : L.hold) : L.hold?.[who];
     if (hp) {
       if (!PROP[hp]) throw new Error(`không có đạo cụ: ${hp}`);
@@ -92,6 +93,7 @@ function pose3d(L, t, b) {
   });
   const fx = L.fx || [];
   if (fx.includes('vun_banh')) { c0.mouthPt.getWorldPosition(vun.position); vun.visible = true; vun.children.forEach((o, i) => { const v = (b / 2 + rnd(i) * .15) % 1, a = rnd(i + 5) * TAU; o.position.set(cos(a) * (.2 + .9 * v), sin(a) * .5 * v - 1.1 * v * v, .12 + .2 * rnd(i + 9)); o.scale.setScalar((.03 + .03 * rnd(i + 2)) * max(.05, 1 - v)); }); } else vun.visible = false;   // vụn bánh bắn ra
+  if (fx.includes('vun_bun')) { bunv.visible = true; c0.arms[0].hand.getWorldPosition(bunv.position); bunv.position.x = c0.root.position.x; bunv.children.forEach((o, i) => { const v = (b / 2 + rnd(i) * .12) % 1, s = i % 2 ? 1 : -1; o.position.set(s * (.35 + 1.4 * v * (.4 + rnd(i + 5))), 1.5 * v * (.3 + rnd(i + 8)) - 1.5 * v * v, .2 + .3 * rnd(i + 9)); o.scale.setScalar(.035 * (.6 + rnd(i + 2)) * max(.05, 1 - v)); }); } else bunv.visible = false;   // bùn bắn ra
   bubs.forEach((o, i) => { o.visible = fx.includes('bong_bong'); const v = (b * (.045 + .04 * rnd(i + 40)) + rnd(i)) % 1; o.position.set(-4.6 + 9.2 * rnd(i + 7) + .25 * sin(b * .7 + i), .3 + 5 * v, -1.2 + 2.6 * rnd(i + 19)); });
   conf.forEach((o, i) => { o.visible = fx.includes('phao_giay'); const v = (b * (.05 + .035 * rnd(i + 3)) + rnd(i + 60)) % 1; o.position.set(-5.6 + 11.2 * rnd(i + 11) + .3 * sin(b + i), 6 - 6.2 * v, -2 + 3.6 * rnd(i + 29)); o.rotation.set(b * (.6 + rnd(i)), b * .8 + i, i); });
   // máy quay

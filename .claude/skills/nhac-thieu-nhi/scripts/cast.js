@@ -16,6 +16,7 @@ export const CAST = {
     body: [[.02, .3], [.5, .35], [.72, .6], [.73, .84], [.54, 1.12], [.35, 1.33], [.02, 1.42]] },
 };
 export const INK = mat('#2a2140', .18), MUD = mat('#8a5a34', .35), FOAM = mat('#ffffff', .22, { emissive: '#dfeaf5', emissiveIntensity: .22 });
+const SOAP = mat('#a9dcff', .15, { emissive: '#5fb4ee', emissiveIntensity: .18 });   // bọt trên tay xanh nhạt để tách khỏi bàn tay trắng
 const HOOF = mat('#6b4a3a', .45), GOLD = mat('#ffc93c', .22, { metalness: .35 }), DEPTH = .86;
 
 // ---------- bàn tay ----------
@@ -25,7 +26,7 @@ function makeHand(k) {   // ngón chỉ +y, lòng bàn tay quay về +z, ngón c
   g.fingers = [-.095, -.032, .032, .095].map((x, i) => { const f = grp(pill(c, [0, .075, 0], .042, [.08, .11, .105, .07][i])); f.position.set(x, .095 - abs(x) * .18, 0); f.rotation.z = -x * 1.6; g.add(f); return f; });
   g.thumb = grp(pill(c, [0, .06, 0], .046, .065)); g.thumb.position.set(.1, -.01, .02); g.thumb.rotation.z = -.95; g.add(g.thumb);
   g.dirt = grp([[0, .03, .066, .085], [.07, -.05, .06, .06], [-.075, -.03, .055, .065], [-.03, .16, .028, .034], [.035, .2, .022, .03], [.02, .03, -.066, .07], [-.07, .07, -.05, .045], [.16, .05, .03, .03]].map(([x, y, z, r]) => ball(MUD, [x, y, z], [r * 1.1, r * .9, r * .3])));
-  const N = 90, f = g.foam = new THREE.InstancedMesh(BUB, FOAM, N), M = new THREE.Matrix4(); f.castShadow = f.receiveShadow = true; f.frustumCulled = false; g.foamN = N;
+  const N = 90, f = g.foam = new THREE.InstancedMesh(BUB, SOAP, N), M = new THREE.Matrix4(); f.castShadow = f.receiveShadow = true; f.frustumCulled = false; g.foamN = N;
   for (let i = 0; i < N; i++) { const y = 1 - 2 * rnd(i + 3), a = i * 2.4, q = sqrt(1 - y * y), R = .9 + .3 * rnd(i + 50), r = .016 + .045 * rnd(i + 9) ** 2.2; M.makeScale(r, r, r).setPosition(cos(a) * q * .15 * R, .06 + y * .19 * R, sin(a) * q * .105 * R); f.setMatrixAt(i, M); }
   g.add(g.dirt, f); return g;
 }
@@ -232,8 +233,8 @@ export function poseChar(c, act, b, u, o = {}) {
   c.arms.forEach(a => {
     const h = a.q > 0 ? Rh : Lh, S = V(a.q * k.sh, 1.16, .05), low = h[1] < 1.05 ? 1 : max(0, 1 - (h[1] - 1.05) / .25), E = V(h[0] + (abs(h[0]) > .55 ? a.q * (k.sh - .4) * .8 : 0), h[1], h[2] + (k.push || 0) * low), d = tmp2.copy(E).sub(S), l = .475, len = min(d.length(), l * 1.96);
     d.normalize(); E.copy(S).addScaledVector(d, len);
-    a.hand.position.copy(E); a.hand.rotation.set(h[3], h[4], h[5], 'YXZ'); a.hand.scale.set(a.flip ? 1.14 : -1.14, 1.14, 1.14);
-    const wr = V(0, -.13, 0).applyEuler(a.hand.rotation).multiplyScalar(1.14).add(E), dv = wr.clone().sub(S), L = min(dv.length(), l * 1.99); dv.normalize();
+    a.hand.position.copy(E); a.hand.rotation.set(h[3], h[4], h[5], 'YXZ'); const hs = 1.14 * (o.hands || 1); a.hand.scale.set(a.flip ? hs : -hs, hs, hs);
+    const wr = V(0, -.13, 0).applyEuler(a.hand.rotation).multiplyScalar(hs).add(E), dv = wr.clone().sub(S), L = min(dv.length(), l * 1.99); dv.normalize();
     const pole = V(a.q * .8, -.75, -.35); pole.addScaledVector(dv, -pole.dot(dv)).normalize();
     const el = S.clone().addScaledVector(dv, L / 2).addScaledVector(pole, sqrt(max(0, l * l - L * L / 4)));
     between(a.up, S, el); between(a.lo, el, wr); a.el.position.copy(el); a.wr.position.copy(wr); if (a.cuff) { tmp.copy(wr).sub(el).normalize(); a.cuff.position.copy(el).addScaledVector(tmp, .07); a.cuff.quaternion.setFromUnitVectors(V(0, 0, 1), tmp); }
