@@ -51,7 +51,15 @@ const eyeTex = col => tex(256, 256, c => {   // tròng trắng, mống mắt to,
 const LID = new THREE.SphereGeometry(1, 28, 10, 0, TAU, 0, PI / 2), RIM = new THREE.TorusGeometry(1.0, .05, 8, 28, PI), HI = new THREE.MeshBasicMaterial({ color: '#fff' });
 
 // miệng vẽ trên vải rồi dán lên mõm: w rộng, o mở, cv cong (+ cười, - mếu), rd tròn (chữ o, u)
-function drawMouth(c, W, H, { w, o, cv, rd }) {
+function drawMouth(c, W, H, { w, o, cv, rd, teeth }) {
+  if (teeth) {   // cười nhe cả hai hàm răng, lúc đánh răng và khoe răng
+    c.clearRect(0, 0, W, H); const x = W / 2, hw = W * .36, y = H * .22, h = H * .5, p = new Path2D(); c.lineCap = c.lineJoin = 'round';
+    p.moveTo(x - hw, y); p.quadraticCurveTo(x, y + H * .09, x + hw, y); p.bezierCurveTo(x + hw * .95, y + h * .8, x + hw * .55, y + h * 1.15, x, y + h * 1.15); p.bezierCurveTo(x - hw * .55, y + h * 1.15, x - hw * .95, y + h * .8, x - hw, y); p.closePath();
+    c.fillStyle = '#fffdf8'; c.fill(p); c.save(); c.clip(p); c.strokeStyle = '#d3c6dc'; c.lineWidth = 4;
+    c.beginPath(); c.moveTo(x - hw, y + h * .5); c.quadraticCurveTo(x, y + h * .78, x + hw, y + h * .5); c.stroke();
+    [-.66, -.33, 0, .33, .66].forEach(q => { c.beginPath(); c.moveTo(x + q * hw, y); c.lineTo(x + q * hw * .9, y + h * 1.15); c.stroke(); }); c.restore();
+    c.strokeStyle = '#5b2440'; c.lineWidth = 8; c.stroke(p); return;
+  }
   c.clearRect(0, 0, W, H); const x = W / 2, hw = W * lerp(.2 + .2 * w, .12 + .05 * o, rd), y = H * .3, up = cv * H * .16; c.lineCap = c.lineJoin = 'round';
   if (o < .07) { c.strokeStyle = '#5b2440'; c.lineWidth = 9; c.beginPath(); c.moveTo(x - hw, y - up); c.quadraticCurveTo(x, y + up * 1.7, x + hw, y - up); c.stroke(); if (cv > 0) [-1, 1].forEach(q => { c.beginPath(); c.arc(x + q * (hw + 2), y - up + 1, 9, q > 0 ? -1.9 : 1.9 + PI / 2, q > 0 ? .5 : 1.9 + PI / 2 + 1.5); c.lineWidth = 6; c.stroke(); }); return; }
   const h = H * (.1 + .54 * o), p = new Path2D(), ty = y - up * (1 - rd);
@@ -77,7 +85,10 @@ function makeHead(k, c, H, T) {
   J.add(orb(mat(k.light, .75), [0, cy + .1, cz], [mx * 1.03, my * 1.03, mz * 1.03]), ...[-1, 1].map(q => { const o = ball(dk, [q * mx * .34, cy + .1 + my * .42, cz + zm(mx * .34, my * .42) + .008], [.052, .04, .03], [-.5, q * .3, q * .35]); return o; }));
   const cw = 384, chh = 250, cv = new OffscreenCanvas(cw, chh), ctx = cv.getContext('2d'), t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
   const mm = patch((x, y) => zM(x, y - .1), 0, cy + .1 - my * (k.push ? .42 : .3), mx * 1.32, mx * .86, .022, new THREE.MeshStandardMaterial({ map: t, transparent: true, depthWrite: false, roughness: .45 })); mm.renderOrder = 2; J.add(mm);
-  c.setMouth = p => { const key = [p.w, p.o, p.cv, p.rd].map(v => v.toFixed(2)).join(); if (key !== c.mk) { c.mk = key; drawMouth(ctx, cw, chh, p); t.needsUpdate = true; } };
+  c.setMouth = p => { const key = [p.w, p.o, p.cv, p.rd, p.teeth || 0].map(v => v.toFixed(2)).join(); if (key !== c.mk) { c.mk = key; drawMouth(ctx, cw, chh, p); t.needsUpdate = true; } };
+  const my0 = cy + .1 - my * (k.push ? .42 : .3), mp = c.mouthPt = new THREE.Object3D(); mp.position.set(0, my0 - mx * .08, zM(0, my0 - .1) + .02); J.add(mp);
+  const NF = 70, mf = c.mfoam = new THREE.InstancedMesh(BUB, FOAM, NF), M4 = new THREE.Matrix4(); mf.frustumCulled = false; mf.foamN = NF; mf.count = 0; J.add(mf);   // bọt kem quanh miệng
+  for (let i = 0; i < NF; i++) { const a = rnd(i + 2) * TAU, x = cos(a) * mx * (.36 + .2 * rnd(i + 5)), y = my0 - mx * .09 + sin(a) * mx * (.16 + .14 * rnd(i + 8)) - .02, r = .012 + .035 * rnd(i + 11) ** 2; M4.makeScale(r, r, r).setPosition(x, y, zM(x, y - .1) + .025 + r * .3); mf.setMatrixAt(i, M4); }
   [-1, 1].forEach(q => { const o = patch(z, q * rx * .66, -.2, .34, .26, .016, BLUSH); o.renderOrder = 1; F.add(o); });
   // tai, sừng, tóc
   c.ears = [-1, 1].map(q => { const g = grp(furry(orb(sk, [q * .25, 0, 0], [.33, .185, .1])), orb(mat('#ffb9cc', .9), [q * .26, -.015, .085], [.21, .11, .065])); g.position.set(q * rx * .86, .14, -.04); F.add(g); return g; });
@@ -156,6 +167,9 @@ export function makeChar(who) {
 // ---------- động tác ----------
 // b: phách, u: 0..1 trong câu. Trả {R: tay phải màn hình, L: tay trái, ...}; tay = [x,y,z, rx,ry,rz, nắm(0-1)], L để trống thì đối xứng R.
 const bn = b => abs(sin(b * PI)), REST = [.62, .62, .16, PI - .2, 0, .25];
+const LREST = [-.62, .62, .16, PI - .2, 0, -.25], TEETH = { w: 1, o: .5, cv: 1, rd: 0, teeth: 1 };
+// đánh răng: dx, dy là chỗ đầu bàn chải so với miệng; tay đi theo, stage.js chĩa cán từ miệng về tay
+const brush = (dx, dy) => ({ R: [.56 + dx * .7, 1.27 + dy * .7, .9, 0, PI, .9, .9], L: LREST, brush: [dx, dy], mouth: TEETH, y: .012, nod: .02, face: 'vui' });
 const mix = (a, z, u) => a.map((v, i) => lerp(v, z[i] ?? v, u));
 export const ACT = {
   dung: b => ({ R: REST, y: .02 * bn(b / 2), face: 'vui' }),
@@ -181,11 +195,19 @@ export const ACT = {
   om: b => ({ R: [.6, 1.0, .5, .8, -.7, .4], roll: .06 * sin(b * PI / 2), y: .03 * bn(b), face: 'ngu' }),
   buon: b => ({ R: [.3, .8, .5, PI - .5, 0, .6], nod: .25, roll: .03 * sin(b * PI / 2), y: -.02, face: 'buon' }),
   ngu: b => ({ R: REST, nod: .2, roll: .1, y: .015 * sin(b * PI / 4), face: 'ngu' }),
+  chai_tren: b => brush(.13 * sin(b * TAU), .035),
+  chai_duoi: b => brush(.13 * sin(b * TAU), -.075),
+  chai_tron: b => brush(.11 * cos(b * PI * 2), -.02 + .075 * sin(b * PI * 2)),
+  chai_sau: b => ({ ...brush(.17 + .06 * sin(b * TAU), -.01), turn: .28, roll: .05 }),
+  nho: b => ({ R: [.62, .9, .55, 0, PI, .5, .9], L: LREST, lean: .22 + .04 * bn(b), nod: .28, mouth: { w: .2, o: .3, cv: 0, rd: 1 }, face: 'hien' }),
+  khoe_rang: b => ({ R: [.66, 1.3 + .03 * sin(b * TAU), .66, 0, .1, -.3], y: .06 * bn(b), roll: .06 * sin(b * PI), mouth: TEETH, face: 'vui' }),
+  ngap: b => ({ R: [.17, 1.22, .95, -.2, PI, .9], L: [-.95, 1.62, .3, 0, 0, .5], nod: -.1, roll: .07 * sin(b * PI / 4), mouth: { w: .45, o: .75 + .2 * bn(b / 2), cv: 0, rd: 1 }, face: 'ngu' }),
+  doc_sach: b => ({ R: [.34, .98, .82, -.4, -PI / 2, 0, .4], y: .02 * bn(b), roll: .03 * sin(b * PI / 2), nod: .1, face: 'cuoi' }),
 };
 // nét mặt: [mắt, cỡ mắt, lông mày cao, lông mày nghiêng, miệng khép, mí sụp]
 export const FACE = { vui: ['open', 1, 0, 0, 'smile'], cuoi: ['joy', 1, .04, 0, 'open'], hien: ['open', .97, .02, .12, 'smile', .2], ngac_nhien: ['open', 1.12, .08, .1, 'o', -.15], lo: ['open', 1.04, .03, .4, 'sad'], buon: ['open', .92, 0, .5, 'sad', .35], ngu: ['nap', 1, .02, 0, 'smile'] };
 
-const BUSY = /^(xoa|hung|lau|ngui|an$|chuoi)/;      // hai tay đang làm việc: thân lắc ít để tay không lệch khỏi vòi nước, đạo cụ
+const BUSY = /^(xoa|hung|lau|ngui|an$|chuoi|chai|nho|doc)/;      // hai tay đang làm việc: thân lắc ít để tay không lệch khỏi vòi nước, đạo cụ
 const V = (...a) => new THREE.Vector3(...a), UP = V(0, 1, 0), tmp = V(), tmp2 = V();
 const between = (o, a, z) => { o.position.copy(a).add(z).multiplyScalar(.5); tmp.copy(z).sub(a); o.scale.y = tmp.length(); o.quaternion.setFromUnitVectors(UP, tmp.normalize()); };
 // o: {mouth: khẩu hình | null, dirt, foam, face, turn, cry, gaze: [x, y] -1..1, alt: 1 thì đổi bên động tác}
@@ -231,6 +253,7 @@ export function poseChar(c, act, b, u, o = {}) {
   c.brows.forEach((g, i) => { g.position.y = c.browY + f[2] * 1.1 + (eye === 'hi' ? .03 : 0) + .012 * sin(b * PI); g.rotation.z = (i ? -1 : 1) * f[3]; });
   let m = { w: .6, o: 0, cv: f[4] === 'sad' ? -.8 : .85, rd: 0 };
   if (o.mouth) m = { ...o.mouth, cv: f[4] === 'sad' ? -.1 : .7 }; else if (p.chew) m = { w: .25, o: .1 + .22 * bn(b * 2), cv: .3, rd: 0 }; else if (f[4] === 'open') m = { w: .85, o: .5, cv: .9, rd: 0 }; else if (f[4] === 'o') m = { w: .3, o: .45, cv: 0, rd: 1 };
+  if (p.mouth) m = p.mouth; c.brush = p.brush || null; c.mfoam.count = Math.round(c.mfoam.foamN * Math.max(0, Math.min(1, o.bot || 0)));
   c.setMouth(m); c.jaw.scale.y = 1 + .13 * m.o;
   c.tears.forEach(t => { t.visible = !!o.cry; const v = (b * .5 + (t.q > 0 ? .5 : 0)) % 1; t.position.set(t.q * (c.ex + .07 + .06 * v), -.05 - .35 * v, c.tearZ); });
 }

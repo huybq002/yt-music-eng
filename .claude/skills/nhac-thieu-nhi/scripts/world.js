@@ -23,7 +23,9 @@ export const PROP = {
   khan: b => { const g = grp(rbox(mat('#ffe27a', .95), [0, 0, 0], [.62, .46, .09], .05), rbox(mat('#ffffff', .95), [0, -.13, .01], [.63, .05, .092], .02)); return g; },
   vit: () => grp(ball(mat('#ffd23f', .35), [0, .13, 0], [.2, .15, .16]), ball(mat('#ffd23f', .35), [.1, .32, 0], .12), ball(mat('#ff8b3d', .4), [.22, .3, 0], [.07, .03, .06]), ball(INK, [.17, .36, .08], .02), ball(INK, [.17, .36, -.08], .02)),
   bong: () => grp(ball(mat('#ff6f7d', .4), [0, 0, 0], .25), mesh(new THREE.TorusGeometry(.24, .035, 10, 32), mat('#ffffff', .4), [0, 0, 0], 1.02, [.5, .4, 0])),
-  ban_chai: () => grp(rbox(mat('#5cc4ff', .3), [0, 0, 0], [.6, .07, .07], .03), rbox('#ffffff', [-.2, .07, 0], [.18, .08, .07], .02)),
+  ban_chai: k => { const m = mat(k?.dark || '#2f9fe0', .3); return grp(pill(m, [.42, 0, 0], .042, .56, [0, 0, PI / 2]), rbox(m, [.02, 0, .01], [.24, .09, .07], .03), rbox('#ffffff', [.0, 0, -.06], [.18, .08, .07], .02), ball(mat('#5fe0d0', .25), [0, 0, -.11], [.085, .035, .03])); },
+  banh: () => grp(cyl(mat('#e9ab5c', .7), [0, 0, 0], [.2, .075, .2], [PI / 2, 0, 0]), ...[[-.08, .06], [.07, .08], [.02, -.04], [-.07, -.09], [.1, -.06]].map(([x, y]) => ball(mat('#6b3f27', .5), [x, y, .045], [.032, .03, .018]))),
+  sach: () => grp(...[-1, 1].map(q => grp(rbox(mat('#5cc4ff', .4), [q * .2, 0, 0], [.4, .46, .05], .02, [0, q * -.22, 0]), rbox('#fffaf0', [q * .19, 0, .04], [.34, .4, .03], .01, [0, q * -.22, 0]))), star(mat('#ffd23f', .4), [.19, .04, .1], .085), ball(mat('#ff6f8d', .5), [-.19, .02, .09], [.08, .08, .02])),
 };
 
 // ---------- bối cảnh ----------  mỗi bối cảnh: {g: nhóm, sky: màu nền trời, tick(b, L)}
@@ -117,6 +119,19 @@ export const SET = {
     const ap = PROP.tao(); ap.position.set(1.42, .96, .1); fruit.add(ap); table.add(fruit); table.position.set(0, 0, 1.15); g.add(table);
     const lamp = grp(cyl('#ffffff', [0, 1, 0], [.02, 2, .02]), lathe(mat('#ff9f6b', .5, { side: THREE.DoubleSide }), [[.5, 0], [.42, .2], [.12, .38]], 1), ball(new THREE.MeshBasicMaterial({ color: '#fff3c4' }), [0, .02, 0], .15)); lamp.position.set(-.2, 4.25, -1.4); g.add(lamp);
     return { g, sky: ['#ffe9b8', '#fff6dd'], tick(b, L) { table.visible = L.ban !== false; lamp.rotation.z = .04 * sin(b * PI / 4); } };
+  },
+  phong_ngu() {
+    const g = new THREE.Group(), paper = tex(512, 512, c => { c.fillStyle = '#8d93dd'; c.fillRect(0, 0, 512, 512); for (let i = 0; i < 26; i++) { const x = rnd(i) * 512, y = rnd(i + 40) * 512, r = 4 + 7 * rnd(i + 9); c.fillStyle = i % 3 ? 'rgba(255,240,170,.75)' : 'rgba(255,255,255,.55)'; c.beginPath(); for (let k = 0; k < 10; k++) { const a = k * PI / 5 - PI / 2, q = k % 2 ? r * .45 : r; c.lineTo(x + cos(a) * q, y + sin(a) * q); } c.fill(); } }, [7, 3]);
+    g.add(wall(mat('#ffffff', .9, { map: paper })), floor3(mat('#ffffff', .7, { map: planks('#c99a72', '#be8f68') })), rbox('#ffffff', [0, .16, -2.52], [26, .32, .12], .05), windowFrame(2.9, 3.35, 1.9, 1.7));
+    // trời đêm trong cửa sổ: trăng khuyết và sao
+    const night = still(mesh(new THREE.PlaneGeometry(1.9, 1.7), new THREE.MeshBasicMaterial({ color: '#23285c' }), [2.9, 3.35, -2.4])), moon = still(grp(ball(new THREE.MeshBasicMaterial({ color: '#ffeb8a' }), [0, 0, 0], [.34, .34, .02]), ball(new THREE.MeshBasicMaterial({ color: '#23285c' }), [.15, .09, .03], [.29, .29, .02]))); moon.position.set(2.55, 3.7, -2.36);
+    const stars = seq(9).map(i => still(star(new THREE.MeshBasicMaterial({ color: '#ffffff' }), [2.2 + 1.5 * rnd(i + 3), 2.75 + 1.25 * rnd(i + 70), -2.36], .035 + .03 * rnd(i))));
+    g.add(night, moon, ...stars, curtain(1.6, 3.3, .65, 2.3, mat('#ffd36b', .95)), curtain(4.2, 3.3, .65, 2.3, mat('#ffd36b', .95)), cyl(mat('#d99a60', .6), [2.9, 4.52, -2.28], [.045, 3.5, .045], [0, 0, PI / 2]));
+    const wd = mat('#e0a56d', .6), bed = grp(rbox(wd, [-1.55, 1.05, 0], [.22, 2.1, 1.5], .1), rbox(wd, [1.55, .65, 0], [.2, 1.3, 1.5], .09), rbox(wd, [0, .4, 0], [3.1, .3, 1.45], .08), rbox(mat('#ffffff', .95), [0, .66, 0], [2.95, .34, 1.36], .14), rbox(cloth('cham', '#ff8fb3', '#ffffff', [8, 3]), [.45, .82, .02], [2.15, .24, 1.45], .12), ball(mat('#ffffff', .95), [-1.02, 1.0, 0], [.46, .2, .5]), blob(0, .2, 2, 1)); bed.position.set(-3.5, 0, -1.55); g.add(bed);
+    const lamp = grp(rbox(wd, [0, .45, 0], [.9, .9, .7], .08), ball(mat('#ffc93c', .3), [0, .55, .36], .05), cyl('#ffffff', [0, 1.1, 0], [.05, .4, .05]), lathe(mat('#ffe39a', .6, { side: THREE.DoubleSide, emissive: '#ffcf5a', emissiveIntensity: .55 }), [[.42, 0], [.3, .28], [.22, .45]], 1), blob(0, 0, .8, .6)); lamp.children[3].position.y = 1.22; lamp.position.set(4.7, 0, -1.7); g.add(lamp);
+    g.add(rbox(mat('#ffffff', .5), [-.55, 3.05, -2.3], [1.8, .1, .45], .04), ...['#ff8a7a', '#8fd97f', '#ffd23f', '#6fc7f2', '#c58bf2'].map((c, i) => rbox(mat(c, .5), [-1.2 + i * .17, 3.34 + .03 * (i % 2), -2.3], [.14, .5 + .06 * (i % 2), .34], .03)), ball(mat('#ffb056', .5), [.0, 3.3, -2.3], .2), frameOf(-1.9, 2.3, .8, .8, kidArt, '#ffb56b'), leafPot(5.7, -1.6, 1.1, '#ff9fb8'));
+    g.add(furry(ball(mat('#ffd36b', .95), [0, .02, .5], [2.4, .05, 1.15])), furry(ball(mat('#ffe9ae', .95), [0, .05, .5], [1.8, .05, .85])));
+    return { g, sky: ['#2b3170', '#5a5fae'], tick(b) { stars.forEach((o, i) => o.scale.setScalar(1 + .35 * bn(b / 2 + i * .37))); } };
   },
   san_khau() {
     const g = new THREE.Group(), bg = tex(16, 512, (c, w, h) => { const q = c.createLinearGradient(0, 0, 0, h); q.addColorStop(0, '#6fc4ff'); q.addColorStop(.5, '#cdbcff'); q.addColorStop(1, '#ffc9e0'); c.fillStyle = q; c.fillRect(0, 0, w, h); });

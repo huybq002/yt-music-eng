@@ -66,20 +66,26 @@ function pose3d(L, t, b) {
     const c = getChar(who), acts = L.act; c.root.visible = true; let x = xs[i], act = acts[i % acts.length], y = set.y || 0, turn = L.turn?.[who] ?? (L.cast.length === 2 && !(L.bg === 'phong_tam' && L.bon !== false && !i) ? -Math.sign(x || -xs[1]) * .3 : -x * .05);
     if (L.vao === who) { const e = min(1, b0 / 3); if (e < 1) { x += (x >= 0 ? 1 : -1) * 4.2 * (1 - ease(e)); y += .16 * abs(sin(b0 * PI * 1.5)); turn = (x >= 0 ? -1 : 1) * .9 * (1 - e * .6); act = 'vay'; } }
     c.root.position.set(x, y, L.z?.[who] ?? (L.cast.length > 3 && i % 2 ? -.5 : !i && c.k.s > 1 && L.bg === 'phong_tam' && L.bon !== false ? -.16 : 0));
-    poseChar(c, act, b, u, { mouth: singers.includes(who) ? sing : null, alt: L.cast.length > 2 ? i % 2 : 0, dirt: val(L.dirt, who, u), foam: val(L.foam, who, u), face: typeof L.face === 'string' ? L.face : L.face?.[who], turn, cry: L.khoc === who });
+    poseChar(c, act, b, u, { mouth: singers.includes(who) ? sing : null, alt: L.cast.length > 2 ? i % 2 : 0, dirt: val(L.dirt, who, u), foam: val(L.foam, who, u), bot: val(L.bot, who, u), face: typeof L.face === 'string' ? L.face : L.face?.[who], turn, cry: L.khoc === who });
     const hp = typeof L.hold === 'string' ? (i ? null : L.hold) : L.hold?.[who];
     if (hp) {
       if (!PROP[hp]) throw new Error(`không có đạo cụ: ${hp}`);
-      const k = who + hp, o = held[k] = held[k] || scene.add(PROP[hp]()) && scene.children.at(-1), h = c.arms[1].hand; o.visible = true; c.root.updateMatrixWorld(true);
-      if (hp === 'khan') { const a = c.arms[0].hand.getWorldPosition(new THREE.Vector3()); h.getWorldPosition(o.position).add(a).multiplyScalar(.5); o.position.y -= .02; o.position.z += .1; o.scale.setScalar(.95 * c.k.s); o.rotation.set(-.15, .15 * sin(b * TAU), .12 * sin(b * TAU)); }
-      else { if (hp === 'chuoi_boc') h.getWorldPosition(o.position).add(new THREE.Vector3(0, .13 * c.k.s, .1)); else o.position.copy(h.localToWorld(new THREE.Vector3(0, .13, .12))); o.scale.setScalar(.95 * c.k.s); o.rotation.set(hp === 'chuoi_boc' ? -.25 : 0, 0, hp === 'chuoi_boc' ? 0 : .5 + .1 * sin(b * PI)); }
+      const k = who + hp, o = held[k] = held[k] || scene.add(PROP[hp](CAST[who])) && scene.children.at(-1), h = c.arms[1].hand; o.visible = true; c.root.updateMatrixWorld(true);
+      if (hp === 'sach') { const a = c.arms[0].hand.getWorldPosition(new THREE.Vector3()); h.getWorldPosition(o.position).add(a).multiplyScalar(.5); o.position.y += .1; o.position.z += .08; o.scale.setScalar(.95 * c.k.s); o.rotation.set(-.25, 0, .02 * sin(b * PI / 2)); }
+      else if (hp === 'ban_chai') {
+        const hand = h.getWorldPosition(new THREE.Vector3()); o.scale.setScalar(c.k.s);
+        if (c.brush) { c.mouthPt.getWorldPosition(o.position).add(new THREE.Vector3(c.brush[0] * c.k.s, c.brush[1] * c.k.s, .1 * c.k.s)); o.quaternion.setFromUnitVectors(new THREE.Vector3(1, 0, 0), hand.sub(o.position).normalize()); }
+        else { o.position.copy(hand).add(new THREE.Vector3(0, .5 * c.k.s, .12)); o.rotation.set(0, 0, -PI / 2); }
+      } else if (hp === 'khan') { const a = c.arms[0].hand.getWorldPosition(new THREE.Vector3()); h.getWorldPosition(o.position).add(a).multiplyScalar(.5); o.position.y -= .02; o.position.z += .1; o.scale.setScalar(.95 * c.k.s); o.rotation.set(-.15, .15 * sin(b * TAU), .12 * sin(b * TAU)); }
+      else { if (hp === 'chuoi_boc') h.getWorldPosition(o.position).add(new THREE.Vector3(0, .13 * c.k.s, .1)); else o.position.copy(h.localToWorld(new THREE.Vector3(0, .13, .12))); if (hp === 'banh') o.position.z += .06; o.scale.setScalar(.95 * c.k.s); o.rotation.set(hp === 'chuoi_boc' ? -.25 : 0, 0, hp === 'chuoi_boc' ? 0 : .5 + .1 * sin(b * PI)); }
     }
   });
   // vi trùng bám quanh tay nhân vật đầu, hoặc trôi đi theo nước
   const n = L.trung || 0, c0 = chars[L.cast[0]]; c0.root.updateMatrixWorld(true);
+  const atMouth = L.trung_o === 'mieng', mo = atMouth ? c0.mouthPt.getWorldPosition(new THREE.Vector3()) : null;   // vi trùng đường quanh miệng
   germs.forEach((g, i) => {
     g.visible = i < n; if (!g.visible) return;
-    const h = c0.arms[i % 2].hand.getWorldPosition(new THREE.Vector3()), a = i * 2.3 + b * .4, hop = .1 * abs(sin(b * PI + i));
+    const h = atMouth ? mo.clone().add(new THREE.Vector3((i % 2 ? .36 : -.36) * c0.k.s, (-.08 + .2 * (i >> 1)) * c0.k.s, 0)) : c0.arms[i % 2].hand.getWorldPosition(new THREE.Vector3()), a = i * 2.3 + b * .4, hop = .1 * abs(sin(b * PI + i));
     if (L.trung_troi) { const v = max(0, u * 1.7 - i * .1); g.position.set(h.x + (i % 2 ? 1 : -1) * (.3 + v * 1.8), h.y + .1 + v * 1.1 - v * v * 1.7, h.z + .1 + .1 * i % .3); g.scale.setScalar(max(.01, 1 - max(0, v - .7) * 1.6) * .85); g.rotation.z = v * 5 * (i % 2 ? -1 : 1); g.visible = v < 1.3; }
     else { g.position.set(h.x + (i % 2 ? 1 : -1) * (.24 + .13 * (i >> 1)) * c0.k.s, h.y + .22 * sin(a) + hop, h.z + .22 + .05 * cos(a)); g.scale.setScalar(.75 * ease(b0 * 1.5 - i * .3) + .001); g.rotation.set(0, 0, .25 * sin(b * PI + i)); }
   });
