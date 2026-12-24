@@ -1,18 +1,44 @@
 // Đạo diễn: đọc timeline, đặt nhân vật, máy quay, ánh sáng, chữ. window.frame(T, t) trả ảnh JPEG của giây t.
-import { THREE, SET, PROP, ACT, CAST, FACE, makeChar, poseChar, makeGerm, bubble, ball, star, mat, grp, tex, rnd, ease, lerp } from '/world.js';
+import { THREE, SET, PROP, ACT, CAST, FACE, makeChar, poseChar, makeGerm, viseme, bubble, ball, star, mat, grp, tex, rnd, ease, lerp } from '/world.js';
 const { sin, cos, abs, max, min, PI } = Math, W = 1920, H = 1080, TAU = PI * 2;
 const R3 = +(new URLSearchParams(location.search).get('scale') || .8);      // cỡ hình 3D so với 1920x1080; chữ luôn nét đủ
-const gl = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
-gl.setSize(W * R3, H * R3); gl.shadowMap.enabled = true; gl.shadowMap.type = THREE.PCFSoftShadowMap; gl.toneMapping = THREE.NeutralToneMapping; gl.toneMappingExposure = 1.02;
-const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(30, W / H, .1, 80);
+const gl = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true });
+gl.setSize(W * R3, H * R3); gl.shadowMap.enabled = true; gl.shadowMap.type = THREE.PCFShadowMap;
+const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(30, W / H, .5, 60);
 { // ánh sáng: vòm trời mềm + nắng ấm có bóng + viền sáng sau lưng
   const s = new THREE.Scene(), m = new THREE.MeshBasicMaterial({ side: THREE.BackSide, map: tex(8, 256, (c, w, h) => { const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#ffffff'); g.addColorStop(.45, '#dbeaff'); g.addColorStop(.55, '#ffe9d6'); g.addColorStop(1, '#d8b9a8'); c.fillStyle = g; c.fillRect(0, 0, w, h); }) });
   s.add(new THREE.Mesh(new THREE.SphereGeometry(20, 32, 16), m)); const box = new THREE.Mesh(new THREE.PlaneGeometry(7, 7), new THREE.MeshBasicMaterial({ color: new THREE.Color(5, 5, 5), side: THREE.DoubleSide })); box.position.set(-6, 9, 9); box.lookAt(0, 0, 0); s.add(box);
   scene.environment = new THREE.PMREMGenerator(gl).fromScene(s, .02).texture; scene.environmentIntensity = .62;
 }
-const sun = new THREE.DirectionalLight('#fff0d8', 2.1); sun.position.set(4.5, 9, 7); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -.0004; sun.shadow.normalBias = .03;
+const sun = new THREE.DirectionalLight('#fff0d8', 2.1); sun.position.set(4.5, 9, 7); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -.0006; sun.shadow.normalBias = .035; sun.shadow.radius = 3.2;
 Object.assign(sun.shadow.camera, { left: -7, right: 7, top: 7, bottom: -5, near: 1, far: 26 }); scene.add(sun, sun.target);
 const rim = new THREE.DirectionalLight('#cfe4ff', 1.1); rim.position.set(-5, 6, -6); scene.add(rim);
+
+// ---------- hậu kỳ: bóng khe (AO), nền xa mờ, quầng sáng nhẹ, tối góc ----------
+const RW = Math.round(W * R3), RH = Math.round(H * R3), RT = (w, h, o = {}) => new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, ...o });
+const main = RT(RW, RH, { samples: 4, depthTexture: new THREE.DepthTexture(RW, RH, THREE.UnsignedIntType) }), q4 = [0, 1].map(() => RT(RW >> 2, RH >> 2)), ao2 = RT(RW >> 1, RH >> 1), quadS = new THREE.Scene(), quadC = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2)); quad.frustumCulled = false; quadS.add(quad);
+const U = { tC: { value: main.texture }, tD: { value: main.depthTexture }, tB: { value: null }, tA: { value: ao2.texture }, nf: { value: new THREE.Vector2(.5, 60) }, far0: { value: 9 }, px: { value: new THREE.Vector2() }, dir: { value: new THREE.Vector2() }, ps: { value: new THREE.Vector2() } };
+const HEAD = 'varying vec2 v;uniform sampler2D tC,tD,tB,tA;uniform vec2 nf,px,dir,ps;uniform float far0;float lin(vec2 p){float z=texture2D(tD,p).x*2.-1.;return 2.*nf.x*nf.y/(nf.y+nf.x-z*(nf.y-nf.x));}float coc(float z){return smoothstep(far0,far0+4.5,z);}\n';
+const pass = f => new THREE.ShaderMaterial({ uniforms: U, depthTest: false, depthWrite: false, vertexShader: 'varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}', fragmentShader: HEAD + f });
+const P_DOWN = pass('void main(){vec4 s=vec4(0.);for(int i=0;i<4;i++){vec2 p=v+px*(vec2(i%2,i/2)*2.-1.);float w=coc(lin(p))+.0001;s+=vec4(min(texture2D(tC,p).rgb,4.)*w,w);}gl_FragColor=s*.25;}');
+const P_BLUR = pass('void main(){vec4 s=texture2D(tB,v)*.204;s+=(texture2D(tB,v+dir*1.4)+texture2D(tB,v-dir*1.4))*.304;s+=(texture2D(tB,v+dir*3.3)+texture2D(tB,v-dir*3.3))*.094;gl_FragColor=s;}');
+// AO: dựng lại điểm và pháp tuyến từ độ sâu, dò 10 điểm quanh theo hình xoắn
+const P_AO = pass(`vec3 pos(vec2 p){float z=lin(p);return vec3((p*2.-1.)*ps*z,-z);}
+  void main(){vec3 P=pos(v);if(-P.z>22.){gl_FragColor=vec4(1.);return;}vec3 r=pos(v+vec2(px.x,0.))-P,l=P-pos(v-vec2(px.x,0.)),t=pos(v+vec2(0.,px.y))-P,b=P-pos(v-vec2(0.,px.y));
+  vec3 N=normalize(cross(abs(r.z)<abs(l.z)?r:l,abs(t.z)<abs(b.z)?t:b));vec2 c=floor(gl_FragCoord.xy);float a=mod(c.x,4.)*1.571+mod(c.y,4.)*.393,o=0.,R=.5;
+  for(int i=0;i<10;i++){float k=(float(i)+.5)/10.;a+=2.4;vec2 q=v+vec2(cos(a),sin(a))*k*R/(ps*2.*-P.z);vec3 d=pos(q)-P;float D=length(d);o+=max(0.,dot(N,d/(D+.001))-.12)*smoothstep(R*1.6,R*.4,D);}
+  gl_FragColor=vec4(vec3(clamp(1.-o*.155,0.,1.)),1.);}`);
+const P_OUT = pass(`vec3 neutral(vec3 c){float s=.76,d=.15;float x=min(c.r,min(c.g,c.b));float o=x<.08?x-6.25*x*x:.04;c-=o;float p=max(c.r,max(c.g,c.b));if(p<s)return c;float e=1.-s;float n=1.-e*e/(p+e-s);c*=n/p;float g=1.-1./(d*(p-n)+1.);return mix(c,vec3(n),g);}
+  void main(){vec3 c=texture2D(tC,v).rgb;float z=lin(v),a=0.;for(int i=0;i<4;i++)for(int j=0;j<4;j++)a+=texture2D(tA,v+(vec2(i,j)-1.5)*px).r;a/=16.;c*=mix(vec3(.62,.4,.5),vec3(1.),a);
+  vec4 b=texture2D(tB,v);vec3 bl=b.rgb/max(b.a,.0002);c=mix(c,bl,coc(z)*smoothstep(0.,.05,b.a)*.94);c+=max(bl-.86,0.)*b.a*.16;
+  vec2 e=(v-.5)*vec2(1.1,1.);c*=1.03-.3*dot(e,e);c=neutral(c*1.05);float l=dot(c,vec3(.3,.59,.11));c=mix(vec3(l),c,1.09);gl_FragColor=vec4(pow(clamp(c,0.,1.),vec3(1./2.2)),1.);}`);
+const go = (m, t) => { quad.material = m; gl.setRenderTarget(t); gl.render(quadS, quadC); };
+function draw(dist) {
+  U.nf.value.set(cam.near, cam.far); U.far0.value = dist + 1.5; const h = Math.tan(cam.fov * PI / 360); U.ps.value.set(h * cam.aspect, h);
+  gl.setRenderTarget(main); gl.render(scene, cam); U.px.value.set(1 / RW, 1 / RH); go(P_DOWN, q4[0]);
+  for (const k of [1, 1.9]) { U.tB.value = q4[0].texture; U.dir.value.set(k * 4 / RW, 0); go(P_BLUR, q4[1]); U.tB.value = q4[1].texture; U.dir.value.set(0, k * 4 / RH); go(P_BLUR, q4[0]); }
+  U.px.value.set(2 / RW, 2 / RH); go(P_AO, ao2); U.tB.value = q4[0].texture; go(P_OUT, null);
+}
 
 const sets = {}, chars = {}, held = {}, skies = {};
 const getSet = n => { if (!SET[n]) throw new Error(`không có bg: ${n}`); if (!sets[n]) { sets[n] = SET[n](); scene.add(sets[n].g); } return sets[n]; };
@@ -35,12 +61,12 @@ function pose3d(L, t, b) {
   for (const k in chars) chars[k].root.visible = false;
   for (const k in held) held[k].visible = false;
   set.tick(b, L); scene.background = sky(L.bg, set.sky);
-  const w = L.words.find(w => t >= w[1] - .03 && t < w[2]), sing = w ? .3 + .6 * abs(sin((t - w[1]) / max(.12, w[2] - w[1]) * PI)) : 0, singers = L.hat || (L.kind === 'dk' || L.kind === 'outro' ? L.cast : [L.cast[0]]);
+  const w = L.words.find(w => t >= w[1] - .03 && t < w[2]), sing = w ? viseme(w[0], max(0, min(.999, (t - w[1]) / max(.12, w[2] - w[1])))) : null, singers = L.hat || (L.kind === 'dk' || L.kind === 'outro' ? L.cast : [L.cast[0]]);
   L.cast.forEach((who, i) => {
     const c = getChar(who), acts = L.act; c.root.visible = true; let x = xs[i], act = acts[i % acts.length], y = set.y || 0, turn = L.turn?.[who] ?? (L.cast.length === 2 && !(L.bg === 'phong_tam' && L.bon !== false && !i) ? -Math.sign(x || -xs[1]) * .3 : -x * .05);
     if (L.vao === who) { const e = min(1, b0 / 3); if (e < 1) { x += (x >= 0 ? 1 : -1) * 4.2 * (1 - ease(e)); y += .16 * abs(sin(b0 * PI * 1.5)); turn = (x >= 0 ? -1 : 1) * .9 * (1 - e * .6); act = 'vay'; } }
     c.root.position.set(x, y, L.z?.[who] ?? (L.cast.length > 3 && i % 2 ? -.5 : !i && c.k.s > 1 && L.bg === 'phong_tam' && L.bon !== false ? -.16 : 0));
-    poseChar(c, act, b, u, { mouth: singers.includes(who) ? sing : 0, dirt: val(L.dirt, who, u), foam: val(L.foam, who, u), face: typeof L.face === 'string' ? L.face : L.face?.[who], turn, cry: L.khoc === who });
+    poseChar(c, act, b, u, { mouth: singers.includes(who) ? sing : null, alt: L.cast.length > 2 ? i % 2 : 0, dirt: val(L.dirt, who, u), foam: val(L.foam, who, u), face: typeof L.face === 'string' ? L.face : L.face?.[who], turn, cry: L.khoc === who });
     const hp = typeof L.hold === 'string' ? (i ? null : L.hold) : L.hold?.[who];
     if (hp) {
       if (!PROP[hp]) throw new Error(`không có đạo cụ: ${hp}`);
@@ -65,8 +91,10 @@ function pose3d(L, t, b) {
   const one = fi >= 0 || L.cast.length === 1, k = one ? CAST[L.cast[max(0, fi)]] : { s: max(...L.cast.map(c => CAST[c].s)) }, cx = one ? xs[max(0, fi)] : (min(...xs) + max(...xs)) / 2, span = max(...xs) - min(...xs);
   const C = { toan: [max(9.6, (span + 3.5) / .93), 1.42 * k.s, 1.0], trung: [max(7.1 * k.s, one ? 0 : (span + 2.7) / .93), 1.42 * k.s, .6], can: [5.6 * k.s, 1.62 * k.s, .3], tay: [4.6 * k.s, 1.4 * k.s, .8 * k.s], mat: [4 * k.s, 1.72 * k.s, .1] }[L.cam];
   if (!C) throw new Error(`không có cam: ${L.cam}`);
-  const [d0, ly0, up] = C, ly = ly0 + (L.card ? .95 : 0), d = d0 * (1.03 - .06 * ease(u)), sx = (L.i % 2 ? 1 : -1) * .5 * (1 - u) * d0 / 9, y0 = set.y || 0;
-  cam.position.set(cx + sx, ly + up + y0, d); cam.lookAt(cx, ly - .045 * d0 + y0, 0);
+  // năm kiểu máy thay phiên nhau: tiến vào, lùi ra, lượn trái, lượn phải, hạ từ trên cao; cộng nhịp thở rất nhẹ
+  const [d0, ly0, up] = C, e = ease(u), kind = L.i % 5, close = L.cam === 'tay' || L.cam === 'mat' ? .5 : 1, ly = ly0 + (L.card ? .95 : 0), y0 = set.y || 0, q = (e - .5) * close;
+  const d = d0 * (1 + [-.09, .08, -.03, -.03, -.05][kind] * q), ang = [.015, -.015, .17, -.17, .03][kind] * q + .006 * sin(b * PI / 8), h = up + [0, .1, 0, 0, -.7][kind] * q + .02 * sin(b * PI / 4);
+  cam.position.set(cx + sin(ang) * d, ly + h + y0, cos(ang) * d); cam.lookAt(cx, ly - .045 * d0 + y0, 0); cam.rotateZ(.004 * sin(b * PI / 4));
   sun.target.position.set(cx, 1, 0); sun.position.set(cx + 4.5, 9, 7);
 }
 
@@ -103,14 +131,14 @@ function prep(T) { if (ready === T) return; ready = T; T.lines.forEach((L, i) =>
 window.frame = (T, t, q = .93) => {
   prep(T); const i = max(0, T.lines.findLastIndex(L => t >= L.start)), L = T.lines[i], next = T.lines[i + 1], b = (t - T.offset) * T.bpm / 60;
   try { pose3d(L, t, b); } catch (e) { throw new Error(`đoạn '${L.section}', câu '${L.text}': ${e.message}`); }
-  gl.render(scene, cam); g.imageSmoothingQuality = 'high'; g.drawImage(gl.domElement, 0, 0, W, H); overlay(T, L, t, b);
+  draw(cam.position.z); g.imageSmoothingQuality = 'high'; g.drawImage(gl.domElement, 0, 0, W, H); overlay(T, L, t, b);
   const D = .3, o = L.wipe && t - L.start < D ? (t - L.start) / D : 1, z = next?.wipe && L.end - t < D ? (L.end - t) / D : 1;
   iris(min(o, z), PAL[(z < 1 ? next : L).kind] || '#ffd23f'); return cv.toDataURL('image/jpeg', q);
 };
 window.thumb = T => { // nhân vật to bên phải, chữ to bên trái
   const c = { bg: 'phong_tam', cast: ['nghe'], act: ['nhin_tay'], cam: 'can', text: '', ...T.thumbnail }; c.act = [c.act].flat();
   const L = { words: [], kind: 'doan', start: 0, end: 4, i: 0, b0: 0, section: 'thumbnail', ...c }; pose3d(L, 2, c.beat ?? 2.3);
-  cam.setViewOffset(W, H, c.dx ?? -330, c.dy ?? 0, W, H); gl.render(scene, cam); cam.clearViewOffset(); g.drawImage(gl.domElement, 0, 0, W, H);
+  cam.setViewOffset(W, H, c.dx ?? -330, c.dy ?? -70, W, H); draw(cam.position.z); cam.clearViewOffset(); g.drawImage(gl.domElement, 0, 0, W, H);
   g.textAlign = 'left'; g.textBaseline = 'alphabetic'; const ws = c.text.split('\n'); ws.forEach((s, k) => { let z = 300; g.font = F(z); z = min(z, z * 900 / g.measureText(s).width); const y = H / 2 + 100 + (k - (ws.length - 1) / 2) * 300; text(s, 80, y, z, '#fff', '#fff', z * .42); text(s, 80, y, z, k % 2 ? '#ff5f86' : '#ffc929', '#3b2a6b', z * .2); });
   return cv.toDataURL('image/jpeg', .95);
 };

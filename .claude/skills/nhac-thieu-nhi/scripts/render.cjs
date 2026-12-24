@@ -16,7 +16,7 @@ if (!file) { console.error('Dùng: node render.cjs <song.json> [--stills|--thumb
   fs.mkdirSync(out, { recursive: true });
   const all = [], launch = async () => { const b = await pw.chromium.launch({ ...(process.env.CHROME_PATH && { executablePath: process.env.CHROME_PATH }), args: process.env.GPU ? [] : ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }); all.push(b); return b; };   // mỗi luồng một trình duyệt: các trang chung trình duyệt phải xếp hàng chờ nhau
   const A = path.join(__dirname, '..', 'assets'), extra = path.join(dir, 'scenes.js'), hasExtra = fs.existsSync(extra);
-  const files = { '/three.js': path.join(A, 'three.module.min.js'), '/world.js': path.join(__dirname, 'world.js'), '/stage.js': path.join(__dirname, 'stage.js'), '/scenes.js': extra };
+  const files = { '/three.js': path.join(A, 'three.module.min.js'), '/base.js': path.join(__dirname, 'base.js'), '/cast.js': path.join(__dirname, 'cast.js'), '/world.js': path.join(__dirname, 'world.js'), '/stage.js': path.join(__dirname, 'stage.js'), '/scenes.js': extra };
   for (const s of ['vietnamese', 'latin-ext', 'latin']) files[`/${s}.woff2`] = path.join(A, `baloo-2-${s}-800-normal.woff2`);
   const RANGE = { vietnamese: 'U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB', 'latin-ext': 'U+0100-0101,U+0104-010F,U+0112-0127,U+012A-0167', latin: 'U+0000-00FF,U+2000-206F' };
   const html = `<meta charset="utf-8"><style>${Object.entries(RANGE).map(([s, r]) => `@font-face{font-family:Baloo;font-weight:800;src:url(/${s}.woff2);unicode-range:${r}}`).join('')}</style><canvas></canvas>

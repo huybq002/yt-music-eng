@@ -33,7 +33,7 @@ Dừng cho người dùng duyệt sau bước 1 và bước 4: sửa lời và �
    - Bản họ thích mà hát sai hoặc sót câu: sửa json theo đúng lời đã hát rồi `sing.py <bài>.json --file bản-đó.wav`. Lệnh này cũng
      dùng cho bài có sẵn từ Gemini / Suno (`prompt.py` viết prompt).
    - Giọng đọc theo nhịp (chỉ khi được yêu cầu): `sing.py --instrumental` rồi `audio.py`. Edge TTS không có giấy phép thương mại rõ ràng.
-6. **Dựng.** `node scripts/render.cjs <bài>.json` → `out/<bài>.mp4` (chạy nền; máy 4 nhân không có card đồ họa mất khoảng 10 phút cho bài 2 phút 17; máy có card: đặt `GPU=1`).
+6. **Dựng.** `node scripts/render.cjs <bài>.json` → `out/<bài>.mp4` (chạy nền; máy 4 nhân không có card đồ họa mất khoảng 22 phút cho bài 2 phút 17; máy có card: đặt `GPU=1`). File gốc khoảng 137 MB (tải lên YouTube dùng file này); GitHub chặn trên 100 MB nên bản đưa lên repo nén lại: `ffmpeg -i vao.mp4 -c:v libx264 -crf 25 -preset medium -c:a copy -movflags +faststart ra.mp4`.
 7. **Kiểm tra.** `python scripts/qa.py <bài>.json`. Sửa hết `LỖI`, xem contact sheet. Bạn không nghe được âm thanh, nên
    nhờ người dùng nghe thử và đừng khẳng định nhạc đã hay.
 8. **Đăng.** Viết tiêu đề, mô tả, tag tiếng Anh; đặt là nội dung dành cho trẻ em; khai báo nội dung tổng hợp nếu YouTube hỏi.
@@ -78,13 +78,13 @@ Mỗi câu trong `lines`:
 - **face:** vui cuoi hien ngac_nhien lo buon ngu
 
 Hầu hết bài mới cần thêm động tác, đạo cụ hoặc bối cảnh riêng: **làm thêm, đừng dùng tạm thứ sai nghĩa.** Viết `scenes.js`
-cạnh song.json (thứ dùng lại nhiều bài thì đưa hẳn vào `scripts/world.js`):
+cạnh song.json (thứ dùng lại nhiều bài thì đưa hẳn vào `scripts/world.js` cho đạo cụ, bối cảnh; `scripts/cast.js` cho nhân vật, động tác):
 ```js
 import { PROP, ACT, SET, CAST, THREE, mat, ball, cyl, pill, rbox, tube, star, grp } from '/world.js';
 PROP.o_to = () => grp(rbox(mat('#ff6f6f', .3), [0, .2, 0], [.8, .3, .4], .1), ...[-.25, .25].map(x => ball('#333333', [x, .05, .2], .1)));
 // tay = [x, y, z, xoay x, y, z, nắm 0-1], gốc ở chân nhân vật, vai cao 1.16, tay với tối đa .92; bỏ L thì đối xứng R
 ACT.lai_xe = b => ({ R: [.3, 1.1 + .05 * Math.sin(b * Math.PI), .75, 0, -.4, 0, .8], y: .03, face: 'cuoi' });
-CAST.em = { ...CAST.nghe, skin: '#ffd23f', dark: '#e8b820', light: '#fff6cf', s: .75 };
+CAST.em = { ...CAST.nghe, skin: '#ffd23f', dark: '#e8b820', light: '#fff6cf', s: .75 };   // mặc đồ của nghe; thêm do: 'me' để mặc đồ của mẹ
 ```
 `SET.ten = () => ({ g: nhóm, sky: [màu trên, màu dưới], tick(b, L) {} })`, xem mẫu trong `world.js`.
 
@@ -94,4 +94,4 @@ CAST.em = { ...CAST.nghe, skin: '#ffd23f', dark: '#e8b820', light: '#fff6cf', s:
 - Từ 3 nền trở lên. Hình minh họa đúng từng câu, xem ảnh tắt tiếng vẫn hiểu chuyện. Câu dưới 10 tiếng.
 
 ## Nói thật với người dùng
-Hình là 3D đơn giản, chưa bằng phim 3D của các hãng lớn (không có lông, vải, diễn xuất tinh tế) và không có người đóng. Điểm mạnh là đồng nhất, rẻ, ra bài đều. Không hứa lượt xem hay doanh thu.
+Hình là 3D kiểu thú bông (lông ngắn, vải có hoa văn, nền xa mờ), chưa bằng phim 3D của các hãng lớn: vải và tóc chỉ đung đưa, không mô phỏng thật; diễn xuất theo công thức; không có người đóng. Điểm mạnh là đồng nhất, rẻ, ra bài đều. Không hứa lượt xem hay doanh thu.
