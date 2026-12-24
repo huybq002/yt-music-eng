@@ -55,6 +55,7 @@ const khanT = PROP.khan(); khanT.visible = false; scene.add(khanT);
 const heart = (() => { const h = new THREE.Shape(); h.moveTo(0, -1); h.bezierCurveTo(-1.6, .1, -.9, 1.3, 0, .45); h.bezierCurveTo(.9, 1.3, 1.6, .1, 0, -1); return new THREE.ExtrudeGeometry(h, { depth: .25, bevelEnabled: true, bevelSize: .15, bevelThickness: .15 }); })();
 const tims = [...Array(9).keys()].map(i => { const o = new THREE.Mesh(heart, mat(i % 2 ? '#ff5f86' : '#ff8fb8', .35)); o.visible = false; scene.add(o); return o; });
 const saos = [...Array(4).keys()].map(i => { const o = star(mat(i % 2 ? '#ffd23f' : '#ffec80', .4), [0, 0, 0], .17); o.visible = false; scene.add(o); return o; });
+for (const o of saos) o.traverse(m => m.castShadow = false);   // sao bay quanh đầu không in bóng lên mặt
 const val = (v, who, u, d = 0) => { if (v && typeof v === 'object' && !Array.isArray(v)) v = v[who]; if (v == null) return d; return Array.isArray(v) ? lerp(v[0], v[1], ease(u)) : v; };   // số | [đầu, cuối] | {nhân vật: ...}
 function layout(L) {
   const n = L.cast.length, gap = n > 3 ? 1.95 : n === 3 ? 2.15 : 2.3;
