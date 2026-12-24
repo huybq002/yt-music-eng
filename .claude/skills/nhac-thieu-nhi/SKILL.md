@@ -80,13 +80,13 @@ Mỗi câu trong `lines`:
 | `fx` | bong_bong, phao_giay |
 | `face`, `khoc` | đè nét mặt; ai đang chảy nước mắt |
 | `bun`, `nuoc`, `bon`, `ban` | vũng bùn (dong_que), nước chảy (phong_tam), `false` để cất chậu rửa / cái bàn |
-| `vat` | đồ chơi đi theo tay: `[{"do": "bong", "o": "nghe"}]` cầm hai tay (`tay`: 0\|1 thì một tay), `{"do", "tu", "den", "at": [u0, u1]}` chuyền cho bạn, `nay: true` nảy xuống đất |
+| `tam` | ở `phong_tam`: `true` là người đầu tiên ngồi trong bồn (tự cởi áo), `"trong"` là bồn chưa có ai |\n| `lam`, `dau`, `sen`, `khan_quan` | bùn trên mặt và ngực 0-1; bọt gội đầu 0-1; vòi sen xối nước; người đầu quấn khăn trùm đầu |\n| `vat` | đồ chơi đi theo tay: `[{"do": "bong", "o": "nghe"}]` cầm hai tay (`tay`: 0\|1 thì một tay), `{"do", "tu", "den", "at": [u0, u1]}` chuyền cho bạn, `nay: true` nảy xuống đất |
 | `thap` | tháp khối gỗ: số khối hoặc `[đầu, cuối]` để xếp dần trong câu |
 | `bg`, `x`, `turn`, `card` | đè nền; vị trí ngang `[..]`; góc xoay `{ai: radian}`; chữ to (xuống dòng bằng `\n`) |
 
 - **bg:** dong_que phong_tam phong_bep phong_choi phong_ngu san_khau
-- **act:** dung nhay vay vo_tay nhay_cao nghich_bun nhin_tay doi voi khoan chi xoa_long xoa_mu xoa_ke xoa_cai hung_nuoc lau_khan khoe_tay ngui_tay an om buon ngu om_do cam_do dua xin nay_bong xep
-- **hold:** chuoi chuoi_boc tao xa_phong binh_xa_phong khan vit bong ban_chai khoi
+- **act:** dung nhay vay vo_tay nhay_cao nghich_bun nhin_tay doi voi khoan chi xoa_long xoa_mu xoa_ke xoa_cai hung_nuoc lau_khan khoe_tay ngui_tay an om buon ngu om_do cam_do dua xin nay_bong xep goi_dau rua_tai rua_mui ky_tay te_nuoc
+- **hold:** chuoi chuoi_boc tao xa_phong binh_xa_phong khan vit bong ban_chai khoi thuyen
 - **face:** vui cuoi hien ngac_nhien lo buon ngu
 
 Hầu hết bài mới cần thêm động tác, đạo cụ hoặc bối cảnh riêng: **làm thêm, đừng dùng tạm thứ sai nghĩa.** Viết `scenes.js`

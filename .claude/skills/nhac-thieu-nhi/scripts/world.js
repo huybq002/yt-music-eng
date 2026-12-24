@@ -29,6 +29,7 @@ export const PROP = {
   bong: () => grp(ball(mat('#ff6f7d', .4), [0, 0, 0], .25), mesh(new THREE.TorusGeometry(.24, .035, 10, 32), mat('#ffffff', .4), [0, 0, 0], 1.02, [.5, .4, 0])),
   ban_chai: k => { const m = mat(k?.dark || '#2f9fe0', .3); return grp(pill(m, [.42, 0, 0], .042, .56, [0, 0, PI / 2]), rbox(m, [.02, 0, .01], [.24, .09, .07], .03), rbox('#ffffff', [.0, 0, -.06], [.18, .08, .07], .02), ball(mat('#5fe0d0', .25), [0, 0, -.11], [.085, .035, .03])); },
   // khối gỗ đồ chơi, mỗi khối một màu (k = số thứ tự)
+  thuyen: () => { const m = mat('#3aa0f2', .3), w = mat('#ffffff', .4); return grp(lathe(m, [[.02, -.06], [.2, -.03], [.3, .08], [.31, .13], [.27, .13]], .55), cyl(w, [0, .34, 0], [.016, .42, .016]), mesh(new THREE.ConeGeometry(.19, .3, 4), mat('#ff6f7d', .5), [.11, .38, 0], [1, 1, .18], [0, 0, -PI / 2]), ball(mat('#ffd23f', .3), [0, .57, 0], .04)); },
   khoi: k => { const n = +k || 0, c = ['#ff6f7d', '#ffd23f', '#5cc4ff', '#7fdc7a', '#c58bf2', '#ffa24d'][n % 6]; return grp(rbox(mat(c, .45), [0, 0, 0], [.36, .36, .36], .06), rbox(mat('#fffaf0', .6), [0, 0, .17], [.24, .24, .03], .012), n % 2 ? star(mat(c, .4), [0, 0, .2], .08) : ball(mat(c, .4), [0, 0, .19], [.075, .075, .02])); },
   banh: () => grp(cyl(mat('#e9ab5c', .7), [0, 0, 0], [.2, .075, .2], [PI / 2, 0, 0]), ...[[-.08, .06], [.07, .08], [.02, -.04], [-.07, -.09], [.1, -.06]].map(([x, y]) => ball(mat('#6b3f27', .5), [x, y, .045], [.032, .03, .018]))),
   sach: () => grp(...[-1, 1].map(q => grp(rbox(mat('#5cc4ff', .4), [q * .2, 0, 0], [.4, .46, .05], .02, [0, q * -.22, 0]), rbox('#fffaf0', [q * .19, 0, .04], [.34, .4, .03], .01, [0, q * -.22, 0]))), star(mat('#ffd23f', .4), [.19, .04, .1], .085), ball(mat('#ff6f8d', .5), [-.19, .02, .09], [.08, .08, .02])),
@@ -105,8 +106,18 @@ export const SET = {
     const soap = PROP.binh_xa_phong(); soap.position.set(.76, .82, 0); soap.scale.setScalar(.8); sink.add(soap); sink.position.set(0, 0, .95); const st = grp(sink); g.add(st);   // cả cụm chậu phóng theo người đứng rửa
     const wtr = mat('#bdeeff', .03, { transparent: true, opacity: .62 }), water = still(grp(cyl(wtr, [0, 0, 0], [.045, .6, .045]), taper(wtr, [[-.02, .3, 0], [.012, 0, 0], [-.01, -.3, 0]], .03, .02))); water.position.set(0, .94, .95); st.add(water);
     const drops = seq(24).map(i => { const o = ball(mat('#d6f6ff', .03), [0, 0, 0], .016 + .022 * rnd(i)); o.castShadow = false; st.add(o); return o; });
+    // bồn tắm phía trước, nhân vật đầu ngồi trong (câu có "tam": true)
+    const men = mat('#ffffff', .18, { side: THREE.DoubleSide }), hong = mat('#ff8fb8', .25);
+    const vo = lathe(men, [[.02, .06], [.86, .09], [.98, .24], [1.03, .55], [1.04, .82], [.97, .84], [.93, .55], [.86, .2], [.02, .16]], .62); vo.scale.x = 1.52;
+    const nuoc = still(mesh(new THREE.CircleGeometry(.97, 48), mat('#8fdcff', .08, { transparent: true, opacity: .72 }), [0, .7, 0], [1.45, .58, 1], [-PI / 2, 0, 0]));
+    const vanh = mesh(new THREE.TorusGeometry(1.005, .07, 12, 72), hong, [0, .84, 0], [1.52, .63, 1], [PI / 2, 0, 0]);
+    const bot = still(many(LOW, FOAM, seq(150).map(i => { const a = i * 2.4, q = .62 + .34 * rnd(i + 4), r = .05 + .1 * rnd(i + 2) ** 2; return [[cos(a) * q * 1.45, .74 + .1 * rnd(i + 8) + (sin(a) < -.2 ? .08 : 0), sin(a) * q * .56], [r, r * .85, r]]; })));
+    const chan = [-1, 1].flatMap(x => [-1, 1].map(z => ball(mat('#ffc93c', .2, { metalness: .4 }), [x * 1.15, .08, z * .36], [.15, .12, .15])));
+    const bon1 = grp(vo, nuoc, vanh, bot, ...chan, blob(0, 0, 2, 1)), noi = [['vit', -1.12, 1.35], ['thuyen', 1.12, 1.3], ['bong', .72, .7]].map(([n, x, s]) => { const o = PROP[n](); o.scale.setScalar(s); o.position.set(x, .8, n === 'bong' ? -.3 : .22); bon1.add(o); return o; });
+    bon1.position.set(0, 0, .12); bon1.visible = false; g.add(bon1);
     return { g, sky: ['#bff0f5', '#eafcff'], tick(b, L) {
-      sink.visible = L.bon !== false; st.scale.setScalar(CAST[L.cast[0]].s); const on = !!L.nuoc && sink.visible; water.visible = on; water.scale.x = water.scale.z = 1 + .14 * sin(b * 40); water.children[1].rotation.y = b * 9; duck.rotation.z = .12 * sin(b * PI / 2); duck.position.set(.45, 1.27 + .04 * sin(b * PI / 2), .15);
+      bon1.visible = !!L.tam; tub.visible = !L.tam; noi.forEach((o, i) => { o.visible = L.noi !== false && !(L.vat || []).some(v => PROP[v.do] === PROP[['vit', 'thuyen', 'bong'][i]]); o.position.y = .83 + .035 * sin(b * PI / 2 + i * 2); o.rotation.z = .12 * sin(b * PI / 2 + i); });
+      sink.visible = L.bon !== false && !L.tam; st.scale.setScalar(CAST[L.cast[0]].s); const on = !!L.nuoc && sink.visible; water.visible = on; water.scale.x = water.scale.z = 1 + .14 * sin(b * 40); water.children[1].rotation.y = b * 9; duck.rotation.z = .12 * sin(b * PI / 2); duck.position.set(.45, 1.27 + .04 * sin(b * PI / 2), .15);
       wm.userData.t.value = b; wm.userData.k.value = on ? .55 : .2; sudsS.visible = !!L.foam; sudsS.rotation.y = .05 * sin(b * .5);
       drops.forEach((o, i) => { o.visible = on; const v = (b * 1.6 + rnd(i)) % 1, a = rnd(i + 9) * TAU; o.position.set(cos(a) * .46 * v, 1.02 + 1.2 * v * (.75 - v), .97 + sin(a) * .32 * v); }); } };
   },

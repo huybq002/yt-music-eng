@@ -176,6 +176,16 @@ def sfx_sound(kind, rng):
     if kind == "clack":                                    # khối gỗ đặt xuống
         x = t(.09)
         return (noise(len(x), 700, 2600) * .6 + np.sin(2 * math.pi * 620 * x)) * np.exp(-55 * x) * .7
+    if kind == "splash":                                   # té nước
+        x = t(.35)
+        return noise(len(x), 600, 5000) * np.exp(-11 * x) * np.minimum(1, x * 120) * .6
+    if kind == "quack":                                    # vịt đồ chơi: hai tiếng quạc
+        x = t(.36)
+        y = sum(np.sin(2 * math.pi * 420 * k * x) / k for k in (1, 2, 3, 5))
+        return y * (np.sin(math.pi * np.clip(x / .16, 0, 1)) + np.sin(math.pi * np.clip((x - .19) / .16, 0, 1))) * .3
+    if kind == "toot":                                     # còi thuyền
+        x = t(.45)
+        return (np.sin(2 * math.pi * 311 * x) + .7 * np.sin(2 * math.pi * 392 * x)) * np.minimum(1, x * 40) * np.minimum(1, (.45 - x) * 25) * .35
     die(f"không có tiếng động '{kind}'")
 
 
@@ -190,7 +200,7 @@ def sfx_events(lines, times, bpm):
         if "xoa_" in acts:
             out += [(a + i * b, "scrub", 1.0 if ln.get("break") else .75) for i in range(n)]
         if "vun_bun" in ln.get("fx", []):
-            out += [(a + .05 + 2 * i * b, "splat", .9) for i in range(max(1, n // 2))]
+            out += [(a + .05 + 2 * i * b, "splat", .3 if ln.get("text") else .9) for i in range(max(1, n // 2))]
         if ln.get("nuoc") or ln.get("nuoc_tay"):
             out.append((a + .2, "water", .8))
         if ln.get("trung_troi"):
