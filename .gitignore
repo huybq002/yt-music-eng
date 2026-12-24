@@ -1,0 +1,5 @@
+songs/*/build/
+songs/*/out/*_stills_*.jpg
+songs/*/out/*_contact.jpg
+__pycache__/
+node_modules/

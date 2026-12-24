@@ -1,0 +1,64 @@
+{
+ "title": "Rửa Tay Cùng Bé Nghé",
+ "lang": "vi",
+ "bpm": 112,
+ "key": "C",
+ "logo": "Nhà Nghé",
+ "thumbnail": {
+  "text": "RỬA\nTAY!",
+  "bg": "phong_tam",
+  "cast": [
+   "nghe"
+  ],
+  "act": "khoe_tay",
+  "cam": "can",
+  "foam": 1,
+  "trung": 4,
+  "fx": [
+   "bong_bong"
+  ],
+  "bon": false
+ },
+ "sections": [
+  {"id": "mo", "kind": "intro", "bg": "dong_que", "card": "Rửa Tay\nCùng Bé Nghé", "lines": [
+   {"cast": ["nghe"], "act": "nghich_bun", "cam": "toan", "bun": true, "dirt": 0.4}]},
+  {"id": "nghe", "bg": "phong_bep", "lines": [
+   {"text": "Nghé con nghịch bùn vui ghê", "cast": ["nghe"], "act": "nghich_bun", "cam": "trung", "bg": "dong_que", "bun": true, "dirt": [0.4, 1]},
+   {"text": "Ơ kìa, tay lấm lem rồi!", "cast": ["nghe"], "act": "nhin_tay", "cam": "can", "bg": "dong_que", "dirt": 1},
+   {"text": "Bụng Nghé đói kêu ọt ọt", "cast": ["nghe"], "act": "doi", "cam": "trung", "dirt": 1},
+   {"text": "Chuối thơm ơi, Nghé ăn nha", "cast": ["nghe"], "act": "voi", "cam": "trung", "dirt": 1, "trung": 5, "x": [0.15]},
+   {"text": "Khoan nào, khoan nào con ơi!", "cast": ["nghe", "me"], "act": ["nhin_tay", "khoan"], "cam": "toan", "dirt": {"nghe": 1}, "vao": "me", "hat": ["me"], "trung": 3},
+   {"text": "Rửa tay rồi mình ăn nhé", "cast": ["nghe", "me"], "act": ["vo_tay", "chi"], "cam": "trung", "dirt": {"nghe": 1}, "hat": ["me"]}]},
+  {"id": "dk", "kind": "dk", "bg": "phong_tam", "lines": [
+   {"text": "Xoa xoa xoa, hai lòng bàn tay", "cast": ["nghe", "me"], "act": "xoa_long", "cam": "trung", "buoc": 1, "dirt": {"nghe": [1, 0.7]}, "foam": {"nghe": [0, 0.6], "me": [0, 0.6]}, "fx": ["bong_bong"]},
+   {"text": "Xoa xoa xoa, hai mu bàn tay", "cast": ["nghe"], "act": "xoa_mu", "cam": "tay", "buoc": 2, "dirt": {"nghe": [0.7, 0.45]}, "foam": {"nghe": [0.6, 1]}},
+   {"text": "Xoa xoa xoa, từng kẽ ngón tay", "cast": ["nghe", "me"], "act": "xoa_ke", "cam": "trung", "buoc": 3, "dirt": {"nghe": [0.45, 0.2]}, "foam": {"nghe": 1, "me": 1}, "fx": ["bong_bong"]},
+   {"text": "Xoa xoa xoa, hai ngón tay cái", "cast": ["nghe"], "act": "xoa_cai", "cam": "tay", "buoc": 4, "dirt": {"nghe": [0.2, 0]}, "foam": {"nghe": 1}},
+   {"text": "Nước rào rào, vi trùng trôi đi", "cast": ["nghe"], "act": "hung_nuoc", "cam": "can", "buoc": 5, "nuoc": true, "foam": {"nghe": [1, 0]}, "trung": 6, "trung_troi": true},
+   {"text": "Lau khô rồi, tay thơm ghê!", "cast": ["nghe", "me"], "act": ["lau_khan", "vo_tay"], "cam": "trung", "buoc": 6, "hold": {"nghe": "khan"}, "fx": ["bong_bong"]}]},
+  {"id": "bo", "bg": "phong_bep", "lines": [
+   {"text": "Bố trồng rau vừa về tới", "cast": ["bo"], "act": "vay", "cam": "trung", "bg": "dong_que", "dirt": 1},
+   {"text": "Chuối thơm ơi, bố ăn nha", "cast": ["bo"], "act": "voi", "cam": "trung", "dirt": 1, "trung": 5, "x": [-0.1]},
+   {"text": "Khoan nào, khoan nào bố ơi!", "cast": ["bo", "nghe"], "act": ["nhin_tay", "khoan"], "cam": "toan", "dirt": {"bo": 1}, "vao": "nghe", "hat": ["nghe"], "trung": 3},
+   {"text": "Để con chỉ bố rửa tay", "cast": ["bo", "nghe"], "act": ["vo_tay", "khoe_tay"], "cam": "trung", "dirt": {"bo": 1}, "hat": ["nghe"]}]},
+  {"id": "dk2", "kind": "dk", "bg": "phong_tam", "lines": [
+   {"text": "Xoa xoa xoa, hai lòng bàn tay", "cast": ["bo", "nghe"], "act": "xoa_long", "cam": "trung", "buoc": 1, "dirt": {"bo": [1, 0.7]}, "foam": {"bo": [0, 0.6], "nghe": [0, 0.6]}, "fx": ["bong_bong"]},
+   {"text": "Xoa xoa xoa, hai mu bàn tay", "cast": ["bo"], "act": "xoa_mu", "cam": "tay", "buoc": 2, "dirt": {"bo": [0.7, 0.45]}, "foam": {"bo": [0.6, 1]}},
+   {"text": "Xoa xoa xoa, từng kẽ ngón tay", "cast": ["bo", "nghe"], "act": "xoa_ke", "cam": "trung", "buoc": 3, "dirt": {"bo": [0.45, 0.2]}, "foam": {"bo": 1, "nghe": 1}, "fx": ["bong_bong"]},
+   {"text": "Xoa xoa xoa, hai ngón tay cái", "cast": ["bo"], "act": "xoa_cai", "cam": "tay", "buoc": 4, "dirt": {"bo": [0.2, 0]}, "foam": {"bo": 1}},
+   {"text": "Nước rào rào, vi trùng trôi đi", "cast": ["bo"], "act": "hung_nuoc", "cam": "can", "buoc": 5, "nuoc": true, "foam": {"bo": [1, 0]}, "trung": 6, "trung_troi": true},
+   {"text": "Lau khô rồi, tay thơm ghê!", "cast": ["bo", "nghe"], "act": ["lau_khan", "vo_tay"], "cam": "trung", "buoc": 6, "hold": {"bo": "khan"}, "fx": ["bong_bong"]}]},
+  {"id": "an", "bg": "phong_bep", "lines": [
+   {"text": "Cả nhà tay sạch thơm tho", "cast": ["ba", "nghe", "ong"], "act": "khoe_tay", "cam": "toan", "ban": false},
+   {"text": "Giờ mình ăn chuối thôi nào", "cast": ["me", "nghe", "bo"], "act": "an", "cam": "toan", "hold": {"me": "chuoi_boc", "nghe": "chuoi_boc", "bo": "chuoi_boc"}},
+   {"text": "Măm măm măm, ngọt ghê là ngọt!", "cast": ["nghe"], "act": "an", "cam": "can", "hold": "chuoi_boc"}]},
+  {"id": "dk3", "kind": "dk", "bg": "san_khau", "lines": [
+   {"text": "Xoa xoa xoa, hai lòng bàn tay", "cast": ["bo", "nghe", "me"], "act": "xoa_long", "cam": "toan", "buoc": 1},
+   {"text": "Xoa xoa xoa, hai mu bàn tay", "cast": ["ba", "nghe", "ong"], "act": "xoa_mu", "cam": "toan", "buoc": 2},
+   {"text": "Xoa xoa xoa, từng kẽ ngón tay", "cast": ["bo", "nghe", "me"], "act": "xoa_ke", "cam": "trung", "buoc": 3},
+   {"text": "Xoa xoa xoa, hai ngón tay cái", "cast": ["nghe"], "act": "xoa_cai", "cam": "can", "buoc": 4}]},
+  {"id": "ket", "kind": "outro", "bg": "san_khau", "lines": [
+   {"text": "Tay sạch rồi, hoan hô hoan hô!", "cast": ["ong", "me", "nghe", "bo", "ba"], "act": "nhay_cao", "cam": "toan", "fx": ["phao_giay"]},
+   {"text": "Tạm biệt các bạn, nhớ rửa tay!", "cast": ["ong", "me", "nghe", "bo", "ba"], "act": "vay", "cam": "toan", "fx": ["phao_giay"]}]}
+ ]
+}

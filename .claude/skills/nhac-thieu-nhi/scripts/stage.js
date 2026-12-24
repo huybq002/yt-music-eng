@@ -1,0 +1,117 @@
+// Đạo diễn: đọc timeline, đặt nhân vật, máy quay, ánh sáng, chữ. window.frame(T, t) trả ảnh JPEG của giây t.
+import { THREE, SET, PROP, ACT, CAST, FACE, makeChar, poseChar, makeGerm, bubble, ball, star, mat, grp, tex, rnd, ease, lerp } from '/world.js';
+const { sin, cos, abs, max, min, PI } = Math, W = 1920, H = 1080, TAU = PI * 2;
+const R3 = +(new URLSearchParams(location.search).get('scale') || .8);      // cỡ hình 3D so với 1920x1080; chữ luôn nét đủ
+const gl = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+gl.setSize(W * R3, H * R3); gl.shadowMap.enabled = true; gl.shadowMap.type = THREE.PCFSoftShadowMap; gl.toneMapping = THREE.NeutralToneMapping; gl.toneMappingExposure = 1.02;
+const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(30, W / H, .1, 80);
+{ // ánh sáng: vòm trời mềm + nắng ấm có bóng + viền sáng sau lưng
+  const s = new THREE.Scene(), m = new THREE.MeshBasicMaterial({ side: THREE.BackSide, map: tex(8, 256, (c, w, h) => { const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#ffffff'); g.addColorStop(.45, '#dbeaff'); g.addColorStop(.55, '#ffe9d6'); g.addColorStop(1, '#d8b9a8'); c.fillStyle = g; c.fillRect(0, 0, w, h); }) });
+  s.add(new THREE.Mesh(new THREE.SphereGeometry(20, 32, 16), m)); const box = new THREE.Mesh(new THREE.PlaneGeometry(7, 7), new THREE.MeshBasicMaterial({ color: new THREE.Color(5, 5, 5), side: THREE.DoubleSide })); box.position.set(-6, 9, 9); box.lookAt(0, 0, 0); s.add(box);
+  scene.environment = new THREE.PMREMGenerator(gl).fromScene(s, .02).texture; scene.environmentIntensity = .62;
+}
+const sun = new THREE.DirectionalLight('#fff0d8', 2.1); sun.position.set(4.5, 9, 7); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -.0004; sun.shadow.normalBias = .03;
+Object.assign(sun.shadow.camera, { left: -7, right: 7, top: 7, bottom: -5, near: 1, far: 26 }); scene.add(sun, sun.target);
+const rim = new THREE.DirectionalLight('#cfe4ff', 1.1); rim.position.set(-5, 6, -6); scene.add(rim);
+
+const sets = {}, chars = {}, held = {}, skies = {};
+const getSet = n => { if (!SET[n]) throw new Error(`không có bg: ${n}`); if (!sets[n]) { sets[n] = SET[n](); scene.add(sets[n].g); } return sets[n]; };
+const getChar = n => { if (!CAST[n]) throw new Error(`không có nhân vật: ${n}`); if (!chars[n]) { chars[n] = makeChar(n); scene.add(chars[n].root); } return chars[n]; };
+const sky = (n, c) => skies[n] = skies[n] || tex(4, 256, (g, w, h) => { const q = g.createLinearGradient(0, 0, 0, h * .7); q.addColorStop(0, c[0]); q.addColorStop(1, c[1]); g.fillStyle = q; g.fillRect(0, 0, w, h); });
+const germs = [...Array(6).keys()].map(i => { const g = makeGerm(i); g.visible = false; scene.add(g); return g; });
+const bubs = [...Array(26).keys()].map(i => { const o = bubble([0, 0, 0], .07 + .16 * rnd(i) ** 2); scene.add(o); return o; });
+const conf = [...Array(46).keys()].map(i => { const c = mat(['#ffd23f', '#ff6f8d', '#5cc4ff', '#7fdc7a', '#c58bf2'][i % 5], .45), o = i % 3 ? ball(c, [0, 0, 0], [.07, .1, .02]) : star(c, [0, 0, 0], .11); o.castShadow = false; scene.add(o); return o; });
+
+const val = (v, who, u, d = 0) => { if (v && typeof v === 'object' && !Array.isArray(v)) v = v[who]; if (v == null) return d; return Array.isArray(v) ? lerp(v[0], v[1], ease(u)) : v; };   // số | [đầu, cuối] | {nhân vật: ...}
+function layout(L) {
+  const n = L.cast.length, gap = n > 3 ? 1.95 : n === 3 ? 2.15 : 2.3;
+  if (L.x) return L.x;
+  if (L.bg === 'phong_tam' && L.bon !== false) return L.cast.map((_, i) => i ? (i % 2 ? 1 : -1) * 2.15 * Math.ceil(i / 2) : 0);  // người đầu tiên đứng ở chậu rửa
+  return L.cast.map((_, i) => (i - (n - 1) / 2) * gap);
+}
+function pose3d(L, t, b) {
+  const set = getSet(L.bg), u = (t - L.start) / (L.end - L.start), b0 = b - L.b0, xs = layout(L);
+  for (const k in sets) sets[k].g.visible = sets[k] === set;
+  for (const k in chars) chars[k].root.visible = false;
+  for (const k in held) held[k].visible = false;
+  set.tick(b, L); scene.background = sky(L.bg, set.sky);
+  const w = L.words.find(w => t >= w[1] - .03 && t < w[2]), sing = w ? .3 + .6 * abs(sin((t - w[1]) / max(.12, w[2] - w[1]) * PI)) : 0, singers = L.hat || (L.kind === 'dk' || L.kind === 'outro' ? L.cast : [L.cast[0]]);
+  L.cast.forEach((who, i) => {
+    const c = getChar(who), acts = L.act; c.root.visible = true; let x = xs[i], act = acts[i % acts.length], y = set.y || 0, turn = L.turn?.[who] ?? (L.cast.length === 2 && !(L.bg === 'phong_tam' && L.bon !== false && !i) ? -Math.sign(x || -xs[1]) * .3 : -x * .05);
+    if (L.vao === who) { const e = min(1, b0 / 3); if (e < 1) { x += (x >= 0 ? 1 : -1) * 4.2 * (1 - ease(e)); y += .16 * abs(sin(b0 * PI * 1.5)); turn = (x >= 0 ? -1 : 1) * .9 * (1 - e * .6); act = 'vay'; } }
+    c.root.position.set(x, y, L.z?.[who] ?? (L.cast.length > 3 && i % 2 ? -.5 : !i && c.k.s > 1 && L.bg === 'phong_tam' && L.bon !== false ? -.16 : 0));
+    poseChar(c, act, b, u, { mouth: singers.includes(who) ? sing : 0, dirt: val(L.dirt, who, u), foam: val(L.foam, who, u), face: typeof L.face === 'string' ? L.face : L.face?.[who], turn, cry: L.khoc === who });
+    const hp = typeof L.hold === 'string' ? (i ? null : L.hold) : L.hold?.[who];
+    if (hp) {
+      if (!PROP[hp]) throw new Error(`không có đạo cụ: ${hp}`);
+      const k = who + hp, o = held[k] = held[k] || scene.add(PROP[hp]()) && scene.children.at(-1), h = c.arms[1].hand; o.visible = true; c.root.updateMatrixWorld(true);
+      if (hp === 'khan') { const a = c.arms[0].hand.getWorldPosition(new THREE.Vector3()); h.getWorldPosition(o.position).add(a).multiplyScalar(.5); o.position.y -= .02; o.position.z += .1; o.scale.setScalar(.95 * c.k.s); o.rotation.set(-.15, .15 * sin(b * TAU), .12 * sin(b * TAU)); }
+      else { if (hp === 'chuoi_boc') h.getWorldPosition(o.position).add(new THREE.Vector3(0, .13 * c.k.s, .1)); else o.position.copy(h.localToWorld(new THREE.Vector3(0, .13, .12))); o.scale.setScalar(.95 * c.k.s); o.rotation.set(hp === 'chuoi_boc' ? -.25 : 0, 0, hp === 'chuoi_boc' ? 0 : .5 + .1 * sin(b * PI)); }
+    }
+  });
+  // vi trùng bám quanh tay nhân vật đầu, hoặc trôi đi theo nước
+  const n = L.trung || 0, c0 = chars[L.cast[0]]; c0.root.updateMatrixWorld(true);
+  germs.forEach((g, i) => {
+    g.visible = i < n; if (!g.visible) return;
+    const h = c0.arms[i % 2].hand.getWorldPosition(new THREE.Vector3()), a = i * 2.3 + b * .4, hop = .1 * abs(sin(b * PI + i));
+    if (L.trung_troi) { const v = max(0, u * 1.7 - i * .1); g.position.set(h.x + (i % 2 ? 1 : -1) * (.3 + v * 1.8), h.y + .1 + v * 1.1 - v * v * 1.7, h.z + .1 + .1 * i % .3); g.scale.setScalar(max(.01, 1 - max(0, v - .7) * 1.6) * .85); g.rotation.z = v * 5 * (i % 2 ? -1 : 1); g.visible = v < 1.3; }
+    else { g.position.set(h.x + (i % 2 ? 1 : -1) * (.24 + .13 * (i >> 1)) * c0.k.s, h.y + .22 * sin(a) + hop, h.z + .22 + .05 * cos(a)); g.scale.setScalar(.75 * ease(b0 * 1.5 - i * .3) + .001); g.rotation.set(0, 0, .25 * sin(b * PI + i)); }
+  });
+  const fx = L.fx || [];
+  bubs.forEach((o, i) => { o.visible = fx.includes('bong_bong'); const v = (b * (.045 + .04 * rnd(i + 40)) + rnd(i)) % 1; o.position.set(-4.6 + 9.2 * rnd(i + 7) + .25 * sin(b * .7 + i), .3 + 5 * v, -1.2 + 2.6 * rnd(i + 19)); });
+  conf.forEach((o, i) => { o.visible = fx.includes('phao_giay'); const v = (b * (.05 + .035 * rnd(i + 3)) + rnd(i + 60)) % 1; o.position.set(-5.6 + 11.2 * rnd(i + 11) + .3 * sin(b + i), 6 - 6.2 * v, -2 + 3.6 * rnd(i + 29)); o.rotation.set(b * (.6 + rnd(i)), b * .8 + i, i); });
+  // máy quay
+  const fi = L.focus ? L.cast.indexOf(L.focus) : -1; if (L.focus && fi < 0) throw new Error(`focus '${L.focus}' không có trong cast`);
+  const one = fi >= 0 || L.cast.length === 1, k = one ? CAST[L.cast[max(0, fi)]] : { s: max(...L.cast.map(c => CAST[c].s)) }, cx = one ? xs[max(0, fi)] : (min(...xs) + max(...xs)) / 2, span = max(...xs) - min(...xs);
+  const C = { toan: [max(9.6, (span + 3.5) / .93), 1.42 * k.s, 1.0], trung: [max(7.1 * k.s, one ? 0 : (span + 2.7) / .93), 1.42 * k.s, .6], can: [5.6 * k.s, 1.62 * k.s, .3], tay: [4.6 * k.s, 1.4 * k.s, .8 * k.s], mat: [4 * k.s, 1.72 * k.s, .1] }[L.cam];
+  if (!C) throw new Error(`không có cam: ${L.cam}`);
+  const [d0, ly0, up] = C, ly = ly0 + (L.card ? .95 : 0), d = d0 * (1.03 - .06 * ease(u)), sx = (L.i % 2 ? 1 : -1) * .5 * (1 - u) * d0 / 9, y0 = set.y || 0;
+  cam.position.set(cx + sx, ly + up + y0, d); cam.lookAt(cx, ly - .045 * d0 + y0, 0);
+  sun.target.position.set(cx, 1, 0); sun.position.set(cx + 4.5, 9, 7);
+}
+
+// ---------- chữ ----------
+const cv = document.querySelector('canvas'), g = cv.getContext('2d'); cv.width = W; cv.height = H;
+const F = s => `800 ${s}px Baloo`;
+const text = (s, x, y, size, fill, stroke, w = size * .22) => { g.font = F(size); g.lineJoin = 'round'; if (stroke) { g.strokeStyle = stroke; g.lineWidth = w; g.strokeText(s, x, y); } g.fillStyle = fill; g.fillText(s, x, y); };
+const PAL = { doan: '#ffd23f', dk: '#ff8fc0', outro: '#8be8ff', intro: '#ffd23f' };
+function subtitle(L, t) {
+  if (!L.words.length || t < L.start) return;
+  let size = 88; g.font = F(size); g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+  let sp = size * .27, ws = L.words.map(w => g.measureText(w[0]).width), tot = ws.reduce((a, c) => a + c, 0) + sp * (ws.length - 1);
+  if (tot > 1640) { const q = 1640 / tot; size *= q; sp *= q; tot = 1640; ws = ws.map(w => w * q); }
+  const y = 994, x0 = (W - tot) / 2;
+  const each = fn => { let x = x0; L.words.forEach((w, i) => { fn(w, i, x); x += ws[i] + sp; }); };
+  const draw = (w, i, x, pass) => { const on = t >= w[1], hot = on && t < w[2] + .08, p = hot ? sin(min(1, (t - w[1]) / max(.15, w[2] - w[1])) * PI) : 0; g.save(); g.translate(x + ws[i] / 2, y - 16 * p); g.scale(1 + .12 * p, 1 + .12 * p); g.font = F(size); g.textAlign = 'center'; g.lineJoin = 'round'; if (pass) { g.fillStyle = on ? PAL[L.kind] || '#ffd23f' : '#fff'; g.fillText(w[0], 0, 0); } else { g.lineWidth = size * .3; g.strokeStyle = '#3b2a6b'; g.strokeText(w[0], 0, 0); } g.restore(); };
+  each((w, i, x) => draw(w, i, x, 0)); each((w, i, x) => draw(w, i, x, 1));
+}
+function overlay(T, L, t, b) {
+  g.textAlign = 'right'; g.textBaseline = 'alphabetic'; g.globalAlpha = .92; if (T.logo) text(T.logo, W - 48, 84, 44, '#fff', '#3b2a6b', 12); g.globalAlpha = 1;
+  if (L.buoc) { // số bước to để bé đếm theo
+    const p = min(1, (t - L.start) / .35), s = p < 1 ? 1 + .35 * sin(p * PI) : 1 + .03 * sin(b * PI); g.save(); g.translate(150, 150); g.scale(s * ease(p * 2), s * ease(p * 2));
+    g.beginPath(); g.arc(0, 0, 88, 0, TAU); g.fillStyle = '#fff'; g.fill(); g.beginPath(); g.arc(0, 0, 74, 0, TAU); g.fillStyle = ['#ff6f8d', '#ff9f43', '#3dbb6c', '#3aa0f2', '#9b6bf0', '#ff6f8d'][(L.buoc - 1) % 6]; g.fill();
+    g.textAlign = 'center'; text(String(L.buoc), 0, 38, 112, '#fff'); g.restore();
+  }
+  if (L.card) { const e = t - L.start, a = ease(e / .5) * ease((L.end - t) / .35), ws = L.card.split('\n'); ws.forEach((s, k) => { g.save(); g.translate(W / 2, 205 + k * 150 - 30 * (1 - a) + 6 * sin(b * PI / 2 + k)); g.scale(.6 + .4 * a, .6 + .4 * a); g.globalAlpha = a; g.textAlign = 'center'; g.shadowColor = 'rgba(59,42,107,.35)'; g.shadowOffsetY = 10; text(s, 0, 0, k ? 118 : 150, '#fff', '#fff', 62); g.shadowColor = 'transparent'; text(s, 0, 0, k ? 118 : 150, k ? '#ff6f8d' : '#ffb400', k ? '#8a1f4d' : '#8a3d00', 26); g.fillStyle = k ? '#ff7f9d' : '#ffc929'; g.fillText(s, 0, 0); g.restore(); }); }
+  subtitle(L, t);
+}
+function iris(q, c) { // chuyển cảnh: vòng tròn khép/mở; q = 0 kín, 1 mở hết
+  if (q >= 1) return; const r = 1150 * ease(q); g.fillStyle = c; g.beginPath(); g.rect(0, 0, W, H); g.arc(W / 2, H * .46, r, 0, TAU, true); g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 22; g.beginPath(); g.arc(W / 2, H * .46, r, 0, TAU); g.stroke();
+}
+let ready;
+function prep(T) { if (ready === T) return; ready = T; T.lines.forEach((L, i) => { L.i = i; L.b0 = (L.start - T.offset) * T.bpm / 60; }); }
+window.frame = (T, t, q = .93) => {
+  prep(T); const i = max(0, T.lines.findLastIndex(L => t >= L.start)), L = T.lines[i], next = T.lines[i + 1], b = (t - T.offset) * T.bpm / 60;
+  try { pose3d(L, t, b); } catch (e) { throw new Error(`đoạn '${L.section}', câu '${L.text}': ${e.message}`); }
+  gl.render(scene, cam); g.imageSmoothingQuality = 'high'; g.drawImage(gl.domElement, 0, 0, W, H); overlay(T, L, t, b);
+  const D = .3, o = L.wipe && t - L.start < D ? (t - L.start) / D : 1, z = next?.wipe && L.end - t < D ? (L.end - t) / D : 1;
+  iris(min(o, z), PAL[(z < 1 ? next : L).kind] || '#ffd23f'); return cv.toDataURL('image/jpeg', q);
+};
+window.thumb = T => { // nhân vật to bên phải, chữ to bên trái
+  const c = { bg: 'phong_tam', cast: ['nghe'], act: ['nhin_tay'], cam: 'can', text: '', ...T.thumbnail }; c.act = [c.act].flat();
+  const L = { words: [], kind: 'doan', start: 0, end: 4, i: 0, b0: 0, section: 'thumbnail', ...c }; pose3d(L, 2, c.beat ?? 2.3);
+  cam.setViewOffset(W, H, c.dx ?? -330, c.dy ?? 0, W, H); gl.render(scene, cam); cam.clearViewOffset(); g.drawImage(gl.domElement, 0, 0, W, H);
+  g.textAlign = 'left'; g.textBaseline = 'alphabetic'; const ws = c.text.split('\n'); ws.forEach((s, k) => { let z = 300; g.font = F(z); z = min(z, z * 900 / g.measureText(s).width); const y = H / 2 + 100 + (k - (ws.length - 1) / 2) * 300; text(s, 80, y, z, '#fff', '#fff', z * .42); text(s, 80, y, z, k % 2 ? '#ff5f86' : '#ffc929', '#3b2a6b', z * .2); });
+  return cv.toDataURL('image/jpeg', .95);
+};
+window.names = () => ({ act: Object.keys(ACT), face: Object.keys(FACE), prop: Object.keys(PROP), bg: Object.keys(SET), cast: Object.keys(CAST) });

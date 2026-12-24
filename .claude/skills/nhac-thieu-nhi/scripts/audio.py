@@ -1,0 +1,291 @@
+#!/usr/bin/env python3
+"""Làm tiếng và mốc giờ: python audio.py <song.json>  ->  build/<tên>/mix.wav + timeline.json
+
+Hai chế độ:
+- song.json có "audio": "bai.mp3"  -> dùng bài hát thật (Suno, phòng thu...). Cần "lrc": "bai.lrc",
+  mỗi câu trong song.json một dòng [mm:ss.xx], kể cả câu không lời. BPM và phách đầu tự dò nếu không ghi.
+- không có "audio"                 -> giọng đọc theo nhịp, từng cụm rơi đúng phách. Nền là "music": "nhac.mp3" (không lời),
+  không ghi thì tự tổng hợp nhạc nháp.
+"""
+import asyncio, hashlib, json, math, os, re, subprocess, sys, wave
+from concurrent.futures import ThreadPoolExecutor
+
+import numpy as np
+
+from common import VOICES, build_dir, die, load
+
+SR = 48000
+KEYS = {k: i for i, k in enumerate("C C# D D# E F F# G G# A A# B".split())}
+CHORDS = {"doan": [0, 9, 5, 7], "dk": [5, 7, 0, 9], "intro": [0, 5, 0, 7], "outro": [5, 7, 0, 0]}  # bậc gốc mỗi ô nhịp
+MINOR = {9, 2, 4}
+
+
+def read_audio(path):
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"],
+                         capture_output=True)
+    if raw.returncode:
+        die(raw.stderr.decode()[:300])
+    return np.frombuffer(raw.stdout, np.float32).copy()
+
+
+def find_beat(x, bpm=None):
+    """Dò BPM (70-180) và thời điểm phách đầu bằng độ tăng năng lượng phổ."""
+    hop, n = 480, 2048                                    # 10 ms
+    k = min((len(x) - n) // hop, 12000)
+    if k < 500:
+        die("bài hát ngắn hơn 5 giây")
+    win = np.hanning(n)
+    mag = np.log1p(20 * np.abs(np.fft.rfft(np.stack([x[i * hop:i * hop + n] * win for i in range(k)]), axis=1)[:, :400]))
+
+    def onsets(m):
+        y = np.maximum(0, np.diff(m, axis=0)).sum(1)
+        return np.maximum(0, y - np.convolve(y, np.ones(50) / 50, "same"))
+    full, low = onsets(mag), onsets(mag[:, :7])            # low: trống/bass dưới 150 Hz, thường nằm đúng phách
+    idx = np.arange(len(full))
+
+    def fit(b, flux=full):
+        z = (flux * np.exp(-2j * math.pi * idx * 0.01 * b / 60)).sum()
+        return abs(z), (-np.angle(z) / (2 * math.pi) % 1) * 60 / b
+    if not bpm:
+        grid = np.arange(70, 180, 0.1)
+        score = [fit(b)[0] * math.exp(-0.5 * (math.log2(b / 118) / 0.5) ** 2) for b in grid]
+        bpm = round(float(grid[int(np.argmax(score))]), 1)
+    return bpm, (fit(bpm, low)[1] + n / 2 / SR) % (60 / bpm)                  # khung phân tích lấy tâm ở giữa cửa sổ
+
+
+def read_lrc(path):
+    rows = [(int(m) * 60 + float(s), t.strip()) for m, s, t in
+            re.findall(r"^\[(\d+):(\d+(?:\.\d+)?)\](.*)$", path.read_text(encoding="utf-8"), re.M)]
+    if not rows:
+        die(f"{path.name} không có dòng [mm:ss.xx] nào")
+    return rows
+
+
+def spread(text, start, end):
+    ws = text.split()
+    step = (end - start) / max(1, len(ws))
+    return [[w, round(start + i * step, 3), round(start + (i + 1) * step, 3)] for i, w in enumerate(ws)]
+
+
+# ---------- nhạc nền tự tổng hợp ----------
+def tone(freq, dur, kind):
+    t = np.arange(int(dur * SR)) / SR
+    if kind == "marimba":
+        y = np.sin(2 * math.pi * freq * t) * np.exp(-6 * t) + .35 * np.sin(2 * math.pi * freq * 4 * t) * np.exp(-16 * t)
+    elif kind == "uke":
+        y = sum(np.sin(2 * math.pi * freq * h * t + h) / h ** 1.3 * np.exp(-(5 + 2 * h) * t) for h in range(1, 7))
+    elif kind == "bass":
+        y = np.tanh(1.6 * np.sin(2 * math.pi * freq * t)) * np.exp(-3 * t)
+    else:
+        die("nhạc cụ lạ")
+    y[:240] *= np.linspace(0, 1, 240)
+    fade = min(960, len(y))
+    y[-fade:] *= np.linspace(1, 0, fade)
+    return y
+
+
+def drum(kind, rng):
+    n = {"kick": .22, "clap": .16, "hat": .05}[kind]
+    t = np.arange(int(n * SR)) / SR
+    if kind == "kick":
+        return np.sin(2 * math.pi * (52 * t + 9 * (1 - np.exp(-28 * t)))) * np.exp(-14 * t)
+    noise = np.diff(rng.standard_normal(len(t) + 1))
+    return noise * np.exp(-(26 if kind == "clap" else 90) * t) * (.5 if kind == "clap" else .22)
+
+
+def backing(song, lines, bpm, starts, total):
+    rng = np.random.default_rng(int(hashlib.sha1(song["title"].encode()).hexdigest()[:8], 16))
+    beat, buf = 60 / bpm, np.zeros(int((total + 1) * SR))
+
+    def put(y, t, g):
+        i = int(t * SR)
+        y = y[:max(0, len(buf) - i)]
+        buf[i:i + len(y)] += y * g
+    hz = lambda semi, octave: 261.63 * 2 ** ((KEYS[song.get("key", "C")] + semi) / 12 + octave)
+    scale = [0, 2, 4, 7, 9, 12]
+    motif = {}                                             # mỗi loại đoạn một nét nhạc riêng, lặp lại để bé nhớ
+    kits = {k: drum(k, rng) for k in ("kick", "clap", "hat")}
+    bar = 0
+    for ln, t0 in zip(lines, starts):
+        kind = ln["kind"] if ln["kind"] in CHORDS else "doan"
+        if kind not in motif:
+            steps = np.clip(np.cumsum(rng.integers(-1, 2, 8)) + (3 if kind == "dk" else 1), 0, 5)
+            motif[kind] = [scale[s] for s in steps], rng.random(8) < .75
+        notes, on = motif[kind]
+        for m in range(ln["beats"] // 4):
+            t, root = t0 + m * 4 * beat, CHORDS[kind][bar % 4]
+            third = 3 if root in MINOR else 4
+            for b in range(4):
+                put(kits["kick" if b % 2 == 0 else "clap"], t + b * beat, .55 if b % 2 == 0 else .16)
+                put(kits["hat"], t + (b + .5) * beat, .5)
+                put(tone(hz(root if b % 2 == 0 else root + 7, -2), beat * .9, "bass"), t + b * beat, .26)
+                for s in (0, third, 7):
+                    put(tone(hz(root + s, 0), beat * .5, "uke"), t + (b + .5) * beat, .05)
+            quiet = .5 if ln["text"] else 1                 # có lời thì giai điệu lùi lại
+            for e in range(8):
+                if on[e] or e == 0:
+                    put(tone(hz(notes[e], 1 if kind == "dk" else 0), beat * .9, "marimba"), t + e * beat / 2, .2 * quiet)
+            bar += 1
+    return buf[:int(total * SR)]
+
+
+# ---------- giọng đọc theo nhịp ----------
+async def _tts(text, voice, rate, pitch, mp3):
+    import certifi
+    if os.environ.get("SSL_CERT_FILE"):                    # máy sau proxy có CA riêng
+        certifi.where = lambda: os.environ["SSL_CERT_FILE"]
+    import edge_tts
+    com, words = edge_tts.Communicate(text, voice, rate=rate, pitch=pitch, boundary="WordBoundary",
+                                      proxy=os.environ.get("HTTPS_PROXY")), []
+    with open(mp3, "wb") as f:
+        async for m in com.stream():
+            if m["type"] == "audio":
+                f.write(m["data"])
+            elif m["type"] == "WordBoundary":
+                words.append([m["offset"] / 1e7, (m["offset"] + m["duration"]) / 1e7])
+    return words
+
+
+def speak(text, song, ln, build):
+    voice = ln.get("voice") or song.get("voice") or VOICES[song.get("lang", "vi")]
+    rate, pitch = song.get("voice_rate", "+5%"), song.get("voice_pitch", "+20Hz")
+    key = hashlib.sha1(f"{voice}|{rate}|{pitch}|{text}".encode()).hexdigest()[:16]
+    mp3, meta = build / f"tts_{key}.mp3", build / f"tts_{key}.json"
+    if not meta.exists():                                  # câu lặp lại chỉ đọc một lần
+        for attempt in range(4):
+            try:
+                words = asyncio.run(asyncio.wait_for(_tts(text, voice, rate, pitch, mp3), 60))
+                break
+            except Exception as e:
+                if attempt == 3:
+                    die(f"không gọi được giọng đọc ({type(e).__name__}): {e}")
+        meta.write_text(json.dumps(words))
+    words = json.loads(meta.read_text())
+    a, z = max(0, words[0][0] - .02), words[-1][1] + .08
+    return mp3, a, z, [[p - a, q - a] for p, q in words]
+
+
+def phrases(text):
+    """Tách câu ở dấu phẩy, chấm than... để từng cụm rơi đúng phách."""
+    return [p.strip() for p in re.findall(r"[^,!?.;]+[,!?.;]*", text) if p.strip()]
+
+
+def pcm(mp3, a, z, tempo=1.0):
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(mp3), "-af", f"atrim={a}:{z},atempo={tempo:.4f}", "-ac", "1", "-ar", str(SR),
+                          "-f", "f32le", "-"], capture_output=True, check=True).stdout
+    return np.frombuffer(raw, np.float32).copy()
+
+
+def synth(song, lines, build, src):
+    """Giọng đọc theo nhịp. Nền: "music" (nhạc không lời) nếu có, không thì tự tổng hợp."""
+    bpm, off, bed = song.get("bpm", 120), 0.0, None
+    if song.get("music"):
+        bed = read_audio(src.parent / song["music"])
+        bpm, off = find_beat(bed, song.get("bpm"))
+        off = song.get("offset", off)
+        print(f"Nhịp nhạc nền: {bpm} BPM, phách đầu {off:.2f}s")
+    beat, starts, t = 60 / bpm, [], off
+    for ln in lines:
+        starts.append(t)
+        t += ln["beats"] * beat
+    jobs = {(p, ln.get("voice")): ln for ln in lines for p in phrases(ln["text"])}   # tải song song, mỗi cụm khác nhau một lần
+    with ThreadPoolExecutor(6) as pool:
+        list(pool.map(lambda kv: speak(kv[0][0], song, kv[1], build), jobs.items()))
+    total, out = t, []
+    voice = np.zeros(int((t + 2) * SR))
+    for ln, s in zip(lines, starts):
+        ws = []
+        ps = [(p, *speak(p, song, ln, build)) for p in phrases(ln["text"])]
+        need = [(z - a) / beat for _, _, a, z, _ in ps]                    # độ dài từng cụm, tính bằng phách
+        slot = [1 if n <= 1.65 else round(n + .1) for n in need]               # tiếng đơn ("splash,") gọn trong một phách, đuôi được lấn chút
+        if len(ps) > 1:                                                    # cụm chốt vào giữa câu (đầu ô nhịp 2) nếu đủ chỗ
+            head = sum(slot[:-1])
+            half = ln["beats"] // 2
+            if head < half and half + need[-1] <= ln["beats"] - .25:
+                slot[-2] += half - head
+        room = ln["beats"] - .25 - sum(slot[:-1]) if ps else 1
+        squeeze = max(1.0, need[-1] / max(.5, room)) if ps else 1.0
+        if squeeze > 1.3:
+            die(f"câu quá dài cho {ln['beats']} phách (phải đọc nhanh {squeeze:.2f} lần): '{ln['text']}'. Rút lời hoặc tăng beats.")
+        at = s
+        for k, ((p, mp3, a, z, marks), sl) in enumerate(zip(ps, slot)):
+            tempo = max(squeeze if k == len(ps) - 1 else 1.0, min(1.35, need[k] / (sl + .15)) if k < len(ps) - 1 else 1.0)
+            y = pcm(mp3, a, z, tempo)
+            lead = min(at, marks[0][0] / tempo)                            # tiếng đầu tiên bật đúng phách, không phải khoảng lặng trước nó
+            i = int((at - lead) * SR)
+            voice[i:i + len(y)] += y[:len(voice) - i]
+            toks = p.split()
+            if len(toks) == len(marks):
+                ws += [[w, round(at - lead + m / tempo, 3), round(at - lead + n / tempo, 3)] for w, (m, n) in zip(toks, marks)]
+            else:
+                ws += spread(p, at, at - lead + (z - a) / tempo)
+            at += sl * beat
+        out.append((s if s > off else 0.0, s + ln["beats"] * beat, ws))
+    voice = voice[:int(total * SR)]
+    env = np.convolve(np.abs(voice), np.ones(4800) / 4800, "same")
+    if bed is None:
+        return bpm, off, total, out, backing(song, lines, bpm, starts, total) * .55 * (1 - .45 * np.clip(env / .03, 0, 1)) + voice * 1.5
+    if len(bed) < len(voice) - SR:
+        die(f"nhạc nền {len(bed) / SR:.0f}s ngắn hơn bài {total:.0f}s")
+    n = int(total * SR)
+    bed = np.pad(bed, (0, max(0, n - len(bed))))[:n] * np.clip((n - np.arange(n)) / (1.5 * SR), 0, 1)
+    rms = lambda x: float(np.sqrt(np.mean(x ** 2)) or 1)
+    loud = voice[env > .01]
+    mix = voice / rms(loud) + bed / rms(bed) * .42 * (1 - .35 * np.clip(env / .03, 0, 1))      # giọng nổi trên nhạc khoảng 8-10 dB
+    return bpm, off, total, out, mix
+
+
+def from_file(song, lines, f):
+    src = f.parent / song["audio"]
+    if not src.exists():
+        die(f"không thấy {src}")
+    if not song.get("lrc"):
+        die('dùng bài hát có sẵn thì cần "lrc": file mốc giờ từng câu [mm:ss.xx]')
+    x = read_audio(src)
+    rows = read_lrc(f.parent / song["lrc"])
+    if len(rows) != len(lines):
+        die(f"lrc có {len(rows)} dòng nhưng song.json có {len(lines)} câu (đã tính đoạn lặp và câu không lời)")
+    total = len(x) / SR
+    ts = [r[0] for r in rows] + [total]
+    if ts[0] > .05:
+        die("dòng lrc đầu phải là [00:00.00] (câu mở đầu không lời)")
+    if any(b <= a for a, b in zip(ts, ts[1:])):
+        die("mốc giờ trong lrc phải tăng dần và ngắn hơn độ dài bài hát")
+    bpm, off = find_beat(x, song.get("bpm"))
+    if song.get("offset") is not None:
+        off = song["offset"]
+    print(f"Nhịp: {bpm} BPM, phách đầu {off:.2f}s (sai thì ghi bpm/offset vào song.json)")
+    out = []
+    for ln, a, z, row in zip(lines, ts, ts[1:], (r[1] for r in rows)):
+        marks = [(int(m) * 60 + float(s), w) for m, s, w in re.findall(r"<(\d+):([\d.]+)>(\S+)", row)]    # lrc do sing.py ghi: giờ từng chữ
+        if marks and [w for _, w in marks] == ln["text"].split():
+            ends = [t for t, _ in marks[1:]] + [min(z, marks[-1][0] + 1.2)]
+            out.append((a, z, [[w, round(t, 3), round(min(e, t + 1.2), 3)] for (t, w), e in zip(marks, ends)]))
+            continue
+        sung = min(z - .1, a + max(2.0, .75 * len(ln["text"].split()) * 60 / bpm))
+        out.append((a, z, spread(ln["text"], a, sung) if ln["text"] else []))
+    return bpm, off, total, out, x
+
+
+def main(path):
+    f, song, lines = load(path)
+    build = build_dir(f)
+    bpm, off, total, times, mix = from_file(song, lines, f) if song.get("audio") else synth(song, lines, build, f)
+    raw = build / "raw.wav"
+    peak = float(np.abs(mix).max()) or 1
+    with wave.open(str(raw), "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
+        w.writeframes((mix / peak * 32000).astype("<i2").tobytes())
+    src = str(f.parent / song["audio"]) if song.get("audio") else str(raw)   # giữ stereo của bài hát gốc
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", src, "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", str(SR), "-ac", "2",
+                    str(build / "mix.wav")], check=True)
+    for ln, (a, z, ws) in zip(lines, times):
+        ln.update(start=round(a, 3), end=round(z, 3), words=ws)
+    (build / "timeline.json").write_text(json.dumps(
+        {"title": song["title"], "logo": song.get("logo", ""), "bpm": bpm, "offset": off, "dur": round(total, 3),
+         "draft_voice": not (song.get("audio") or song.get("music")), "lines": lines}, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"XONG: {len(lines)} câu, {total:.1f} giây, {bpm} BPM")
+
+
+if __name__ == "__main__":
+    main(sys.argv[1])
