@@ -20,6 +20,8 @@ export const mesh = (geo, m, p = [0, 0, 0], s = 1, r = [0, 0, 0]) => {
   o.castShadow = o.receiveShadow = true; return o;
 };
 export const ball = (m, p, s, r) => mesh(BALL, m, p, s, r);                       // cầu / elip
+const ORB = new THREE.SphereGeometry(1, 80, 56);
+export const orb = (m, p, s, r) => mesh(ORB, m, p, s, r);                         // cầu thật mịn, cho khối lớn nhìn gần
 export const cyl = (m, p, s, r) => mesh(CYL, m, p, s, r);                         // trụ: s = [bán kính, cao, bán kính]
 export const pill = (m, p, rad, len, r) => mesh(new THREE.CapsuleGeometry(rad, len, 8, 18), m, p, 1, r);
 export const rbox = (m, p, [w, h, d], rad = .08, r) => {                          // hộp bo góc
@@ -54,27 +56,16 @@ export const lathe = (m, pts, depth = .88, off = 0, phi) => {
   const cv = new THREE.SplineCurve(pts.map(q => new THREE.Vector2(q[0] + off, q[1]))), g = new THREE.LatheGeometry(cv.getPoints(28), phi ? 24 : 48, phi ? phi[0] - phi[1] : 0, phi ? phi[1] * 2 : TAU);
   return mesh(g, m, [0, 0, 0], [1, 1, depth]);
 };
-// lông tơ ngắn: 7 lớp vỏ mỏng, mỗi lớp giữ lại các chấm nhỏ dần. o: mesh gốc -> thêm lớp lông làm con của nó
-const furMats = new Map(), SHELL = 7;
-const furMat = (color, len, dens) => {
-  const k = color + len + dens; if (furMats.has(k)) return furMats.get(k);
-  const m = new THREE.MeshStandardMaterial({ color, roughness: 1 });
-  m.onBeforeCompile = s => {
-    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vF;varying float vH;')
-      .replace('#include <begin_vertex>', `vH=(float(gl_InstanceID)+1.)/${SHELL}.;vec3 sc=vec3(length(modelMatrix[0].xyz),length(modelMatrix[1].xyz),length(modelMatrix[2].xyz));
-        vF=position*sc;vec3 fn=normalize(normal/sc);vec3 transformed=position+(fn+vec3(0.,-.3*vH,0.))*${len.toFixed(3)}*vH/sc;`);
-    s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
-      varying vec3 vF;varying float vH;float h31(vec3 p){p=fract(p*.1031);p+=dot(p,p.zyx+31.32);return fract((p.x+p.y)*p.z);}`)
-      .replace('#include <clipping_planes_fragment>', `vec3 q=vF*${dens.toFixed(1)};vec3 c=floor(q);float r=h31(c);vec3 d=fract(q)-.5;if(vH>.3+.7*r||dot(d,d)>.34*(1.15-vH*.8))discard;`)
-      .replace('#include <color_fragment>', '#include <color_fragment>\ndiffuseColor.rgb*=.84+.3*vH;');
-  };
-  m.customProgramCacheKey = () => 'long' + k; furMats.set(k, m); return m;      // không có khoá này thì mọi loại lông dùng chung một shader
+// nhung mịn: một bề mặt liền, viền sáng mềm như vải bông. KHÔNG dùng lông rời (vỏ chấm, discard): viền răng cưa, lấp lánh khi chuyển động và đâm xuyên mắt, mõm.
+const plushMats = new Map();
+const plushMat = src => {
+  const k = src.uuid; if (plushMats.has(k)) return plushMats.get(k);
+  const m = new THREE.MeshStandardMaterial({ color: src.color, roughness: 1, side: src.side });
+  m.onBeforeCompile = s => { s.fragmentShader = s.fragmentShader.replace('#include <opaque_fragment>', `float rim=1.-clamp(dot(normal,normalize(vViewPosition)),0.,1.);
+    outgoingLight*=.97+.1*rim;outgoingLight+=(diffuseColor.rgb*.75+.1)*pow(rim,2.6)*.42;\n#include <opaque_fragment>`); };
+  m.customProgramCacheKey = () => 'nhung'; plushMats.set(k, m); return m;
 };
-const ID = new THREE.Matrix4();
-export const furry = (o, len = .035, dens = 34) => {
-  const f = new THREE.InstancedMesh(o.geometry, furMat('#' + o.material.color.getHexString(), len, dens), SHELL); for (let i = 0; i < SHELL; i++) f.setMatrixAt(i, ID);
-  f.receiveShadow = true; f.frustumCulled = false; o.add(f); return o;
-};
+export const furry = o => { o.material = plushMat(o.material); return o; };
 // vải: kẻ ca-rô, bò, hoa, chấm bi; có thớ dệt nhẹ
 const weave = tex(64, 64, c => { c.fillStyle = '#808080'; c.fillRect(0, 0, 64, 64); for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) { c.fillStyle = (x + y) % 2 ? '#a8a8a8' : '#5c5c5c'; c.fillRect(x * 4, y * 4, 3, 3); } }, [26, 14]); weave.colorSpace = THREE.NoColorSpace;
 const cloths = new Map();
@@ -88,7 +79,7 @@ export const cloth = (kind, a, z = '#ffffff', rep = [6, 3]) => {
     if (kind === 'hoa') [[64, 70, 1], [190, 190, .8], [200, 50, .55], [50, 200, .55]].forEach(([x, y, s]) => { for (let i = 0; i < 5; i++) { c.beginPath(); c.arc(x + cos(i * TAU / 5) * 24 * s, y + sin(i * TAU / 5) * 24 * s, 17 * s, 0, TAU); c.fill(); } c.save(); c.fillStyle = '#ffd23f'; c.beginPath(); c.arc(x, y, 13 * s, 0, TAU); c.fill(); c.restore(); c.fillStyle = z; });
     if (kind === 'bo') { c.globalAlpha = .13; for (let i = -64; i < 64; i++) { c.fillRect(0, i * 8, 256, 2); } }
   }, rep);
-  const m = new THREE.MeshStandardMaterial({ color: t ? '#ffffff' : a, map: t, roughness: .92, bumpMap: weave, bumpScale: 1.1, side: THREE.DoubleSide }); cloths.set(k, m); return m;
+  const m = new THREE.MeshStandardMaterial({ color: t ? '#ffffff' : a, map: t, roughness: .92, bumpMap: weave, bumpScale: .45, side: THREE.DoubleSide }); cloths.set(k, m); return m;
 };
 // bóng tối nhẹ ở chỗ vật chạm sàn
 const blobT = tex(128, 128, c => { const g = c.createRadialGradient(64, 64, 0, 64, 64, 64); g.addColorStop(0, 'rgba(60,35,60,.55)'); g.addColorStop(.55, 'rgba(60,35,60,.26)'); g.addColorStop(1, 'rgba(60,35,60,0)'); c.fillStyle = g; c.fillRect(0, 0, 128, 128); });

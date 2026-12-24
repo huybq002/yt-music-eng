@@ -6,21 +6,21 @@
  "bpm": 112,
  "key": "C",
  "logo": "Baby Buffalo",
- "thumbnail": {
-  "text": "WASH\nHANDS!",
-  "bg": "phong_tam",
-  "cast": [
-   "nghe"
-  ],
-  "act": "khoe_tay",
-  "cam": "can",
-  "foam": 1,
-  "trung": 4,
-  "fx": [
-   "bong_bong"
-  ],
-  "bon": false
- },
+ "thumbnail": {"text": "WASH\nHANDS!", "bg": "phong_tam", "cast": ["nghe"], "act": "khoe_tay", "cam": "can", "foam": 1, "trung": 4, "fx": ["bong_bong"], "bon": false, "why": "Dễ hiểu nhất: tay đầy bọt, mặt cười, hai chữ đúng từ khóa. Hợp với tiêu đề 1."},
+ "thumbnail_more": [
+  {"text": "OH NO!", "bg": "dong_que", "cast": ["nghe"], "act": "nhin_tay", "cam": "can", "face": "ngac_nhien", "dirt": 1, "bun": true, "why": "Rắc rối: Nghé hoảng khi thấy tay đầy bùn, người xem muốn biết chuyện gì xảy ra. Hợp với tiêu đề 2."},
+  {"text": "BYE\nGERMS!", "bg": "phong_tam", "cast": ["bo"], "act": "khoe_tay", "cam": "can", "foam": 1, "trung": 5, "fx": ["bong_bong"], "bon": false, "why": "Bố cười tươi giữa bầy vi khuẩn, màu xanh lá khác hẳn mẫu 1. Hợp với tiêu đề 3."}],
+ "publish": {
+  "main_keyword": "wash your hands song",
+  "titles": ["Wash Your Hands Song 🧼 Scrub, Scrub, Scrub! | Healthy Habits for Kids | Baby Buffalo", "Oh No, Muddy Hands! 🐃 Wash Your Hands Song for Kids | Baby Buffalo", "Bye-Bye Germs! 🫧 Wash Your Hands Song for Toddlers | Baby Buffalo"],
+  "hook": "Sing along to the Wash Your Hands Song with Baby Buffalo! Scrub, scrub, scrub, and bye-bye germs! 🧼",
+  "summary": "Baby Buffalo played in the mud, and now it's time for a yummy banana. Wait! Mommy shows how to wash hands first, and then Baby Buffalo teaches Daddy. Soon the whole family is scrubbing, splashing and dancing together. An easy hand washing song for toddlers, preschoolers and kindergarten kids, with words on screen to sing along.",
+  "learn": ["Wash your hands before you eat and after you play", "How to wash: palms, backs of the hands, between the fingers, thumbs, rinse and dry", "Body words in English: hands, palms, fingers, thumbs", "Numbers 1 to 6, one for each step"],
+  "cta": "Parents and teachers: play the song at the sink before snack time and copy each move together. Subscribe to sing more healthy habit songs with the Baby Buffalo family! 💛",
+  "chapters": {"mo": "Muddy hands", "dk": "Scrub, scrub, scrub!", "bo": "Daddy's turn", "dk2": "6 steps to clean hands", "an": "Banana time", "dk3": "The whole family scrubs"},
+  "tags": ["wash your hands song", "wash your hands", "hand washing song", "hand washing song for kids", "wash your hands song for kids", "washing hands song for toddlers", "how to wash your hands for kids", "healthy habits song", "healthy habits for kids", "good habits song", "germs song for kids", "scrub scrub scrub", "wash hands before eating", "preschool songs", "kindergarten songs", "toddler songs", "kids songs", "nursery rhymes", "sing along songs for kids", "baby buffalo"],
+  "hashtags": ["WashYourHands", "KidsSongs", "NurseryRhymes"],
+  "shorts": ["0:33 đến 0:55, điệp khúc với Nghé ở bồn rửa. Chữ mở đầu: \"Scrub with me!\"", "1:12 đến 1:35, bố làm sáu bước có số. Chữ mở đầu: \"6 steps to clean hands\"", "0:07 đến 0:33, Nghé tay bẩn muốn ăn chuối. Chữ mở đầu: \"Wait! Muddy hands!\""]},
  "sections": [
   {"id": "mo", "kind": "intro", "bg": "dong_que", "card": "Wash Your Hands\nwith Baby Buffalo", "lines": [
    {"cast": ["nghe"], "act": "nghich_bun", "cam": "toan", "bun": true, "dirt": 0.4}]},

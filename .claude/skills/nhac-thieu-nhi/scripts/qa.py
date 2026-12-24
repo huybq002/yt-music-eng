@@ -4,6 +4,7 @@ import json, re, subprocess, sys
 from collections import Counter
 
 from common import BRANDS, build_dir, load
+from publish import write
 
 f, song, lines = load(sys.argv[1])
 build, video = build_dir(f), f.parent / "out" / f"{f.stem}.mp4"
@@ -48,6 +49,8 @@ if "black_start" in log:
     err.append("có khung hình đen")
 if T["draft_voice"]:
     warn.append("tiếng là giọng đọc máy trên nhạc tổng hợp (bản nháp). Thay bằng bài hát thật trước khi đăng")
+_, perr = write(f, song)   # tài liệu đăng là phần bắt buộc của mỗi video
+err += ["tài liệu đăng: " + e for e in perr]
 tmp = build / "contact"
 tmp.mkdir(exist_ok=True)
 for old in tmp.glob("*.jpg"):

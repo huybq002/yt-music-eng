@@ -36,7 +36,8 @@ Dừng cho người dùng duyệt sau bước 1 và bước 4: sửa lời và �
 6. **Dựng.** `node scripts/render.cjs <bài>.json` → `out/<bài>.mp4` (chạy nền; máy 4 nhân không có card đồ họa mất khoảng 22 phút cho bài 2 phút 17; máy có card: đặt `GPU=1`). File gốc khoảng 137 MB (tải lên YouTube dùng file này); GitHub chặn trên 100 MB nên bản đưa lên repo nén lại: `ffmpeg -i vao.mp4 -c:v libx264 -crf 25 -preset medium -c:a copy -movflags +faststart ra.mp4`.
 7. **Kiểm tra.** `python scripts/qa.py <bài>.json`. Sửa hết `LỖI`, xem contact sheet. Bạn không nghe được âm thanh, nên
    nhờ người dùng nghe thử và đừng khẳng định nhạc đã hay.
-8. **Đăng.** Viết tiêu đề, mô tả, tag tiếng Anh; đặt là nội dung dành cho trẻ em; khai báo nội dung tổng hợp nếu YouTube hỏi.
+8. **Tài liệu đăng (bắt buộc, quy tắc của người dùng).** Mỗi video dựng xong phải kèm tiêu đề, mô tả, tag, 3 thumbnail để video dễ lan rộng: đọc
+   `references/dang-video.md`, viết khối `publish`, chạy `publish.py`, gửi `out/<bài>_youtube.md` cùng video. Không chờ được nhắc.
 
 **Tuyển tập:** `python scripts/compile.py out.mp4 a.mp4 b.mp4 ...` ghép không nén lại và in sẵn mốc chương.
 **Bản tiếng Anh:** chép thành tên mới, đổi `lang: "en"`, `title`, `logo`, `card` và lời (viết lại cho hợp nhịp, không dịch từng chữ); cảnh giữ nguyên.
@@ -94,4 +95,4 @@ CAST.em = { ...CAST.nghe, skin: '#ffd23f', dark: '#e8b820', light: '#fff6cf', s:
 - Từ 3 nền trở lên. Hình minh họa đúng từng câu, xem ảnh tắt tiếng vẫn hiểu chuyện. Câu dưới 10 tiếng.
 
 ## Nói thật với người dùng
-Hình là 3D kiểu thú bông (lông ngắn, vải có hoa văn, nền xa mờ), chưa bằng phim 3D của các hãng lớn: vải và tóc chỉ đung đưa, không mô phỏng thật; diễn xuất theo công thức; không có người đóng. Điểm mạnh là đồng nhất, rẻ, ra bài đều. Không hứa lượt xem hay doanh thu.
+Hình là 3D kiểu đồ chơi (da trơn mịn, vải có hoa văn, nền xa mờ), chưa bằng phim 3D của các hãng lớn: vải và tóc chỉ đung đưa, không mô phỏng thật; diễn xuất theo công thức; không có người đóng. Điểm mạnh là đồng nhất, rẻ, ra bài đều. Không hứa lượt xem hay doanh thu.

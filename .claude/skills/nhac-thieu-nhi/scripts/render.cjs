@@ -1,6 +1,6 @@
 // node render.cjs <song.json>            -> out/<tên>.mp4
 // node render.cjs <song.json> --stills   -> out/<tên>_stills_N.jpg  (1 khung mỗi câu)
-// node render.cjs <song.json> --thumb    -> out/<tên>_thumb.jpg     (1280x720)
+// node render.cjs <song.json> --thumb    -> out/<tên>_thumb.jpg     (1280x720), thêm _thumb_2, _3 từ thumbnail_more
 const fs = require('fs'), path = require('path'), os = require('os');
 const { spawn, execFileSync } = require('child_process');
 const { createRequire } = require('module');
@@ -31,9 +31,12 @@ if (!file) { console.error('Dùng: node render.cjs <song.json> [--stills|--thumb
   const buf = u => Buffer.from(u.split(',')[1], 'base64');
   const shot = async (p, t) => buf(await p.evaluate(x => frame(T, x), t));
   if (has('--thumb')) {
-    const f = path.join(out, name + '_thumb.jpg');
-    execFileSync('ffmpeg', ['-y', '-v', 'error', '-i', '-', '-vf', 'scale=1280:720', '-q:v', '2', f], { input: buf(await (await page()).evaluate(() => thumb(T))) });
-    console.log('XONG:', f);
+    const p = await page();
+    for (const [i, t] of [song.thumbnail, ...(song.thumbnail_more || [])].entries()) {
+      const f = path.join(out, `${name}_thumb${i ? '_' + (i + 1) : ''}.jpg`);
+      execFileSync('ffmpeg', ['-y', '-v', 'error', '-i', '-', '-vf', 'scale=1280:720', '-q:v', '2', f], { input: buf(await p.evaluate(t => thumb({ ...T, thumbnail: t }), t)) });
+      console.log('XONG:', f);
+    }
   } else if (has('--stills')) {
     const p = await page(), tmp = path.join(build, 'stills'); fs.rmSync(tmp, { recursive: true, force: true }); fs.mkdirSync(tmp, { recursive: true });
     for (const f of fs.readdirSync(out)) if (f.startsWith(name + '_stills_')) fs.rmSync(path.join(out, f));

@@ -8,7 +8,7 @@ music and singing come from an open model (ACE-Step 1.5), and word-by-word karao
 |---|---|
 | Wash Your Hands with Baby Buffalo | [`songs/wash-hands`](songs/wash-hands) |
 
-Each song folder holds `<song>.json` (lyrics and scenes), `<song>.mp3` (the song), `<song>.lrc` (word timings) and `out/` (video, thumbnail).
+Each song folder holds `<song>.json` (lyrics and scenes), `<song>.mp3` (the song), `<song>.lrc` (word timings) and `out/` (video, three thumbnails, and `<song>_youtube.md` with the title, description and tags).
 
 ## Make a video
 ```bash
@@ -17,7 +17,8 @@ python $S/sing.py songs/wash-hands/wash-hands.json     # sing: 3 takes, keeps th
 python $S/audio.py songs/wash-hands/wash-hands.json    # beat and timeline
 node $S/render.cjs songs/wash-hands/wash-hands.json --stills   # one picture per line, check before rendering
 node $S/render.cjs songs/wash-hands/wash-hands.json    # full video in out/
-node $S/render.cjs songs/wash-hands/wash-hands.json --thumb
+node $S/render.cjs songs/wash-hands/wash-hands.json --thumb   # three thumbnails
+python $S/publish.py songs/wash-hands/wash-hands.json     # title, description, tags, chapters for YouTube
 python $S/qa.py songs/wash-hands/wash-hands.json
 ```
 

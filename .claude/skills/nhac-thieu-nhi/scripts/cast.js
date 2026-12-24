@@ -1,5 +1,5 @@
 // Nhân vật: hình dáng, quần áo, nét mặt và động tác. Bé Nghé cao khoảng 2,7 và nhìn về +z (phía máy quay).
-import { THREE, rnd, ease, lerp, mat, mesh, ball, cyl, pill, rbox, tube, taper, lathe, arc, grp, tex, star, furry, cloth, blob } from '/base.js';
+import { THREE, rnd, ease, lerp, mat, mesh, ball, orb, cyl, pill, rbox, tube, taper, lathe, arc, grp, tex, star, furry, cloth, blob } from '/base.js';
 const { sin, cos, abs, max, min, PI, floor, sqrt, exp } = Math, TAU = PI * 2;
 // body: đường biên thân [bán kính, cao]; head: [ngang, cao, sâu, má phính]; muz: mõm [ngang, cao, sâu]; eye: cỡ mắt; sh: nửa bề ngang vai
 // st: cách nhún riêng {amp: độ nảy, sway: lắc hông, ph: lệch phách, tilt: nghiêng đầu}
@@ -24,21 +24,22 @@ function makeHand(k) {   // ngón chỉ +y, lòng bàn tay quay về +z, ngón c
   const g = grp(ball(k.light, [0, 0, 0], [.14, .15, .088])), c = mat(k.light);
   g.fingers = [-.095, -.032, .032, .095].map((x, i) => { const f = grp(pill(c, [0, .075, 0], .042, [.08, .11, .105, .07][i])); f.position.set(x, .095 - abs(x) * .18, 0); f.rotation.z = -x * 1.6; g.add(f); return f; });
   g.thumb = grp(pill(c, [0, .06, 0], .046, .065)); g.thumb.position.set(.1, -.01, .02); g.thumb.rotation.z = -.95; g.add(g.thumb);
-  g.dirt = grp([[0, .03, .066, .085], [.07, -.05, .06, .06], [-.075, -.03, .055, .065], [-.03, .16, .028, .034], [.035, .2, .022, .03], [.02, .03, -.066, .07], [-.07, .07, -.05, .045], [.16, .05, .03, .03]].map(([x, y, z, r]) => ball(MUD, [x, y, z], [r, r * .9, r * .5])));
+  g.dirt = grp([[0, .03, .066, .085], [.07, -.05, .06, .06], [-.075, -.03, .055, .065], [-.03, .16, .028, .034], [.035, .2, .022, .03], [.02, .03, -.066, .07], [-.07, .07, -.05, .045], [.16, .05, .03, .03]].map(([x, y, z, r]) => ball(MUD, [x, y, z], [r * 1.1, r * .9, r * .3])));
   const N = 90, f = g.foam = new THREE.InstancedMesh(BUB, FOAM, N), M = new THREE.Matrix4(); f.castShadow = f.receiveShadow = true; f.frustumCulled = false; g.foamN = N;
   for (let i = 0; i < N; i++) { const y = 1 - 2 * rnd(i + 3), a = i * 2.4, q = sqrt(1 - y * y), R = .9 + .3 * rnd(i + 50), r = .016 + .045 * rnd(i + 9) ** 2.2; M.makeScale(r, r, r).setPosition(cos(a) * q * .15 * R, .06 + y * .19 * R, sin(a) * q * .105 * R); f.setMatrixAt(i, M); }
   g.add(g.dirt, f); return g;
 }
 
 // ---------- đầu ----------
-const headGeo = ch => { const g = new THREE.SphereGeometry(1, 48, 36), P = g.attributes.position; for (let i = 0; i < P.count; i++) { const e = exp(-(((P.getY(i) + .34) / .36) ** 2)); P.setX(i, P.getX(i) * (1 + ch * e)); P.setZ(i, P.getZ(i) * (1 + ch * .4 * e)); } g.computeVertexNormals(); return g; };
+const headGeo = ch => { const g = new THREE.SphereGeometry(1, 80, 60), P = g.attributes.position; for (let i = 0; i < P.count; i++) { const e = exp(-(((P.getY(i) + .34) / .36) ** 2)); P.setX(i, P.getX(i) * (1 + ch * e)); P.setZ(i, P.getZ(i) * (1 + ch * .4 * e)); } g.computeVertexNormals(); return g; };
 const surf = ([rx, ry, rz, ch = 0]) => (x, y) => { const v = y / ry, e = exp(-(((v + .34) / .36) ** 2)); return rz * (1 + ch * .4 * e) * sqrt(max(.03, 1 - v * v - (x / (rx * (1 + ch * e))) ** 2)); };   // độ nhô của mặt tại (x, y)
 const patch = (z, x0, y0, w, h, off, m) => { // miếng dán ôm theo mặt cong
   const g = new THREE.PlaneGeometry(w, h, 20, 14), P = g.attributes.position; for (let i = 0; i < P.count; i++) { const x = P.getX(i) + x0, y = P.getY(i) + y0; P.setXYZ(i, x, y, z(x, y) + off); } g.computeVertexNormals();
   const o = mesh(g, m); o.castShadow = false; return o;
 };
 const blushT = tex(64, 64, c => { const g = c.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, 'rgba(255,95,130,.85)'); g.addColorStop(.5, 'rgba(255,105,140,.5)'); g.addColorStop(1, 'rgba(255,120,150,0)'); c.fillStyle = g; c.fillRect(0, 0, 64, 64); });
-const BLUSH = new THREE.MeshStandardMaterial({ map: blushT, transparent: true, depthWrite: false, roughness: 1 });
+blushT.generateMipmaps = false; blushT.minFilter = THREE.LinearFilter;   // mipmap làm mép miếng má hồng hiện vệt mờ
+const BLUSH = new THREE.MeshStandardMaterial({ map: blushT, transparent: true, depthWrite: false, roughness: 1, alphaTest: .015 });
 const EYE = (() => { const g = new THREE.SphereGeometry(1, 32, 24), P = g.attributes.position, U = g.attributes.uv; for (let i = 0; i < P.count; i++) U.setXY(i, .5 + P.getX(i) / 2, .5 + P.getY(i) / 2); return g; })();
 const eyeTex = col => tex(256, 256, c => {   // tròng trắng, mống mắt to, sáng dần về phía dưới
   c.fillStyle = '#fffdfb'; c.fillRect(0, 0, 256, 256); c.save(); c.translate(128, 130); c.scale(1, 1.08);
@@ -70,22 +71,22 @@ export const viseme = (word, q) => {
 
 function makeHead(k, c, H, T) {
   const [rx, ry, rz, ch] = k.head, sk = mat(k.skin, .8), dk = mat(k.dark, .8), z = surf(k.head), F = grp(), [mx, my, mz] = k.muz; F.position.y = .55; H.add(F);
-  F.add(furry(mesh(headGeo(ch), sk, [0, 0, 0], [rx, ry, rz]), .036, 58));
+  F.add(furry(mesh(headGeo(ch), sk, [0, 0, 0], [rx, ry, rz])));
   // mõm và hàm: miệng mở thì hàm hạ xuống
   const J = c.jaw = grp(), cy = -.28, cz = rz * .6; J.position.y = -.1; F.add(J); const zm = surf(k.muz), zM = (x, y) => cz + zm(x, y - cy + -.0);
-  J.add(ball(mat(k.light, .75), [0, cy + .1, cz], [mx * 1.03, my * 1.03, mz * 1.03]), ...[-1, 1].map(q => { const o = ball(dk, [q * mx * .34, cy + .1 + my * .42, cz + zm(mx * .34, my * .42) + .008], [.052, .04, .03], [-.5, q * .3, q * .35]); return o; }));
+  J.add(orb(mat(k.light, .75), [0, cy + .1, cz], [mx * 1.03, my * 1.03, mz * 1.03]), ...[-1, 1].map(q => { const o = ball(dk, [q * mx * .34, cy + .1 + my * .42, cz + zm(mx * .34, my * .42) + .008], [.052, .04, .03], [-.5, q * .3, q * .35]); return o; }));
   const cw = 384, chh = 250, cv = new OffscreenCanvas(cw, chh), ctx = cv.getContext('2d'), t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
   const mm = patch((x, y) => zM(x, y - .1), 0, cy + .1 - my * (k.push ? .42 : .3), mx * 1.32, mx * .86, .022, new THREE.MeshStandardMaterial({ map: t, transparent: true, depthWrite: false, roughness: .45 })); mm.renderOrder = 2; J.add(mm);
   c.setMouth = p => { const key = [p.w, p.o, p.cv, p.rd].map(v => v.toFixed(2)).join(); if (key !== c.mk) { c.mk = key; drawMouth(ctx, cw, chh, p); t.needsUpdate = true; } };
-  [-1, 1].forEach(q => { const o = patch(z, q * rx * .66, -.2, .34, .26, .05, BLUSH); o.renderOrder = 1; F.add(o); });
+  [-1, 1].forEach(q => { const o = patch(z, q * rx * .66, -.2, .34, .26, .016, BLUSH); o.renderOrder = 1; F.add(o); });
   // tai, sừng, tóc
-  c.ears = [-1, 1].map(q => { const g = grp(furry(ball(sk, [q * .25, 0, 0], [.33, .185, .1]), .034, 58), ball(mat('#ffb9cc', .9), [q * .26, -.015, .085], [.21, .11, .065])); g.position.set(q * rx * .86, .14, -.04); F.add(g); return g; });
+  c.ears = [-1, 1].map(q => { const g = grp(furry(orb(sk, [q * .25, 0, 0], [.33, .185, .1])), orb(mat('#ffb9cc', .9), [q * .26, -.015, .085], [.21, .11, .065])); g.position.set(q * rx * .86, .14, -.04); F.add(g); return g; });
   const hr = k.horn, hc = mat('#fff0cc', .38);
-  [-1, 1].forEach(q => F.add(taper(hc, [[q * rx * .46, ry * .72, -.02], [q * (rx * .5 + .2 * hr), ry * .8 + .1 * hr, -.02], [q * (rx * .5 + .36 * hr), ry * .84 + .34 * hr, 0], [q * (rx * .5 + .33 * hr), ry * .86 + .62 * hr, .04]], .075 + .05 * hr, .018), ball(sk, [q * rx * .46, ry * .76, -.02], [.13 + .05 * hr, .085, .13 + .05 * hr], [0, 0, q * -.5])));
+  [-1, 1].forEach(q => F.add(taper(hc, [[q * rx * .46, ry * .72, -.02], [q * (rx * .5 + .2 * hr), ry * .8 + .1 * hr, -.02], [q * (rx * .5 + .36 * hr), ry * .84 + .34 * hr, 0], [q * (rx * .5 + .33 * hr), ry * .86 + .62 * hr, .04]], .075 + .05 * hr, .018), furry(ball(sk, [q * rx * .46, ry * .76, -.02], [.13 + .05 * hr, .085, .13 + .05 * hr], [0, 0, q * -.5]))));
   const lock = (m, x, zz, a, l, r) => taper(m, [[x, -.05, zz], [x + sin(a) * l * .5, l * .55, zz + .05], [x + sin(a) * l * 1.15, l * .85, zz + .16]], r, .012);
   c.tuft = grp(k.kid ? [[-.14, 0, -.7, .3, .08], [-.05, .03, -.25, .4, .09], [.06, .02, .3, .38, .09], [.15, 0, .8, .28, .075], [.01, .08, .1, .26, .08]].map(v => lock(dk, ...v))
     : k.lash ? [[-.18, .08, -1.1, .3, .1], [0, .1, -.6, .3, .11], [.14, .08, .7, .3, .1]].map(v => lock(dk, ...v))
-      : [[-.1, .04, -.5, .24, .08], [.02, .06, .1, .27, .085], [.12, .04, .6, .22, .075]].map(v => lock(k.push ? mat('#fffaf0', .9) : dk, ...v))); c.tuft.position.set(0, ry * .93, .1); F.add(c.tuft);
+      : [[-.1, .04, -.5, .24, .08], [.02, .06, .1, .27, .085], [.12, .04, .6, .22, .075]].map(v => lock(k.push ? mat('#fffaf0', .9) : dk, ...v))); c.tuft.position.set(0, ry * .9 - (k.kid ? .05 : .005), .07); F.add(c.tuft);
   // mắt có mí: cầu mắt, mí trên, mí dưới; mắt cười và mắt ngủ là nét cong
   const e = k.eye, ex = rx * .37, ey = .075, ink = mat('#33233f', .5);
   c.eyes = [-1, 1].map(q => {
@@ -98,10 +99,10 @@ function makeHead(k, c, H, T) {
     if (k.lash) [.25, .7].forEach(a => { nap.add(pill(ink, [(q > 0 ? -1 : 1) * cos(a) * e * .95, sin(a) * e * .95, 0], .014, .05, [0, 0, (q > 0 ? 1 : -1) * (PI / 2 - a)])); });
     g.position.set(q * ex, ey, z(ex, ey) - .012); g.rotation.set(-.06, q * .36, 0); F.add(g); return g;
   });
-  c.brows = [-1, 1].map(q => { const m = k.push ? mat('#fffaf0', .9) : dk, w = k.lash ? .11 : .13, h = grp(taper(m, [[-q * w, -.012, 0], [0, .04, .02], [q * w, -.03, -.03]], k.push ? .05 : .036, .016)); h.position.set(q * ex, .36, z(ex, .36) + .035); F.add(h); return h; });
+  c.brows = [-1, 1].map(q => { const m = k.push ? mat('#fffaf0', .9) : dk, w = k.lash ? .11 : .13, h = grp(taper(m, [[-q * w, -.012, 0], [0, .04, .02], [q * w, -.03, -.03]], k.push ? .05 : .036, .016), ball(m, [-q * w, -.012, 0], k.push ? .05 : .036)); h.position.set(q * ex, .36, z(ex, .36) + .035); F.add(h); return h; });
   c.browY = ey + e * 1.24 + .075;
   c.tears = [-1, 1].map(q => { const o = ball(mat('#7fd4ff', .1), [0, 0, 0], [.05, .07, .05]); F.add(o); o.q = q; return o; });
-  c.cheekMud = grp([[-rx * .7, -.12, .07], [rx * .2, .46, .055], [-rx * .56, -.27, .035]].map(([x, y, r]) => ball(MUD, [x, y, z(x, y) + .02], [r, r * .8, .035], [0, x, 0]))); F.add(c.cheekMud);
+  c.cheekMud = grp([[-rx * .8, .03, .07], [rx * .12, .5, .055], [-rx * .72, .17, .035]].map(([x, y, r]) => ball(MUD, [x, y, z(x, y)], [r, r * .8, .026], [0, x * 1.1, 0]))); F.add(c.cheekMud);
   c.tearZ = z(ex, -.1) + .05; c.ex = ex;
   if (k === CAST.me) F.add(grp(...[-1, 1].map(q => ball(cloth('cham', '#ff5f7e', '#ffffff', [3, 2]), [q * .17, 0, 0], [.19, .135, .08], [0, 0, q * .35])), ball(mat('#ffd23f', .3), [0, 0, .04], .075), ...[-1, 1].map(q => ball('#e8486a', [q * .1, -.17, -.01], [.055, .13, .03], [0, 0, q * .45])))); if (k === CAST.me) { const b = F.children.at(-1); b.position.set(.42, .66, .26); b.rotation.set(-.15, .3, -.42); }
   if (k === CAST.ba) { const st = tex(16, 256, (g, w, h) => { for (let i = 0; i < 26; i++) { g.fillStyle = i % 2 ? '#f6dc98' : '#e9c573'; g.fillRect(0, i * 10, w, 10); } }), hat = lathe(mat('#ffffff', .9, { map: st, side: THREE.DoubleSide }), [[1.12, -.06], [.8, .16], [.42, .43], [.02, .7]], 1); hat.position.set(0, .56, -.03); hat.rotation.x = -.13; F.add(hat, ...[-1, 1].map(q => tube(mat('#ff8fb3', .8), [[q * .74, .52, .1], [q * .8, .0, .18], [q * .5, -.55, .3], [0, -.7, .36]], .018))); }
@@ -124,7 +125,7 @@ export function makeChar(who) {
   const stitch = (pts, col = '#fff6d6') => { const cv = new THREE.CatmullRomCurve3(pts.map(p => new THREE.Vector3(...p))), n = max(4, floor(cv.getLength() / .05)), im = new THREE.InstancedMesh(new THREE.CapsuleGeometry(.0065, .022, 3, 6), mat(col, .8), n), M = new THREE.Matrix4(), Q = new THREE.Quaternion(), S1 = new THREE.Vector3(1, 1, 1), Y = new THREE.Vector3(0, 1, 0); for (let i = 0; i < n; i++) { const u = (i + .5) / n; M.compose(cv.getPointAt(u), Q.setFromUnitVectors(Y, cv.getTangentAt(u)), S1); im.setMatrixAt(i, M); } return im; };
   let pant, sleeve = sk, fore = sk, cuff;
   if (k.do === 'nghe') {
-    const cl = pant = cloth('bo', '#ffc22e', '#ffffff', [2, 2]); T.add(lathe(sk, k.body, DEPTH), furry(wrap(sk, 1.07, 1.33, .004), .03, 58), wrap(cl, .33, .84, .03), wrap(cl, .78, 1.05, .045, [0, .62]), ring(cl, .84, .022, .03), ...strap(cl, .47, 1.0), ...[-1, 1].map(q => btn(GOLD, q * .47, 1.0, .05, .09)));
+    const cl = pant = cloth('bo', '#ffc22e', '#ffffff', [2, 2]); T.add(lathe(sk, k.body, DEPTH), furry(wrap(sk, 1.07, 1.33, .004)), wrap(cl, .33, .84, .03), wrap(cl, .78, 1.05, .045, [0, .62]), ring(cl, .84, .022, .03), ...strap(cl, .47, 1.0), ...[-1, 1].map(q => btn(GOLD, q * .47, 1.0, .05, .09)));
     const pk = rbox(cl, at(0, .87, .06), [.3, .22, .05], .07, [-.12, 0, 0]); T.add(pk, star(mat('#ff5f7d', .5), at(0, .885, .088), .075, [-.12, 0, 0]), stitch([at(-.56, .8, .055), at(-.56, 1.02, .055), at(-.3, 1.035, .055), at(0, 1.04, .055), at(.3, 1.035, .055), at(.56, 1.02, .055), at(.56, .8, .055)]));
     const bell = c.bell = grp(ball(GOLD, [0, -.08, 0], [.085, .08, .085]), mesh(new THREE.TorusGeometry(.082, .014, 8, 24), GOLD, [0, -.095, 0], 1, [PI / 2, 0, 0]), ball(INK, [0, -.135, .03], [.028, .02, .028])); bell.position.set(...at(0, 1.2, .07)); T.add(ring(mat('#ff5f7d', .6), 1.23, .034, .03), bell);
   }
@@ -147,8 +148,8 @@ export function makeChar(who) {
   c.tail = grp(taper(dk, [[0, 0, 0], [.14, .05, -.18], [.3, .22, -.26], [.34, .4, -.24]], .05, .03), ball(HOOF, [.34, .45, -.24], [.065, .12, .065])); c.tail.position.set(.18, .6, -.38); T.add(c.tail);
   c.shadow = blob(0, 0, .85, .62); root.add(c.shadow);
   // tay hai khúc, khuỷu tính bằng IK
-  const puff = sleeve === 'puff', up = puff ? sk : sleeve, fur = (o, m) => m === sk ? furry(o, .028, 58) : o;
-  c.arms = [-1, 1].map(q => { const a = { q, up: fur(cyl(up, [0, 0, 0], [up === sk ? .115 : .135, 1, up === sk ? .115 : .135]), up), lo: fur(cyl(fore, [0, 0, 0], [fore === sk ? .1 : .12, 1, fore === sk ? .1 : .12]), fore), el: fur(ball(fore, [0, 0, 0], fore === sk ? .115 : .135), fore), sh: ball(puff ? c.puff : up, [q * k.sh, 1.16, .05], puff ? .2 : .165), wr: ball(sk, [0, 0, 0], .105), hand: makeHand(k) }; if (q < 0) a.flip = 1; if (cuff) { a.cuff = mesh(new THREE.TorusGeometry(.13, .035, 8, 24), cuff); T.add(a.cuff); } T.add(a.up, a.lo, a.el, a.sh, a.wr, a.hand); return a; });
+  const puff = sleeve === 'puff', up = puff ? sk : sleeve, fur = (o, m) => m === sk ? furry(o) : o;
+  c.arms = [-1, 1].map(q => { const a = { q, up: fur(cyl(up, [0, 0, 0], [up === sk ? .115 : .135, 1, up === sk ? .115 : .135]), up), lo: fur(cyl(fore, [0, 0, 0], [fore === sk ? .1 : .12, 1, fore === sk ? .1 : .12]), fore), el: fur(orb(fore, [0, 0, 0], fore === sk ? .121 : .141), fore), sh: fur(orb(puff ? c.puff : up, [q * k.sh, 1.16, .05], puff ? .2 : .165), puff ? 0 : up), wr: furry(orb(sk, [0, 0, 0], .106)), hand: makeHand(k) }; if (q < 0) a.flip = 1; if (cuff) { a.cuff = mesh(new THREE.TorusGeometry(.13, .035, 8, 24), cuff); T.add(a.cuff); } T.add(a.up, a.lo, a.el, a.sh, a.wr, a.hand); return a; });
   const H = c.head = new THREE.Group(); H.position.set(0, 1.42, k.stoop ? .07 : 0); T.add(H); makeHead(k, c, H, T); return c;
 }
 

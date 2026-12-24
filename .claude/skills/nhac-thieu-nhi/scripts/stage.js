@@ -30,7 +30,7 @@ const P_AO = pass(`vec3 pos(vec2 p){float z=lin(p);return vec3((p*2.-1.)*ps*z,-z
   gl_FragColor=vec4(vec3(clamp(1.-o*.155,0.,1.)),1.);}`);
 const P_OUT = pass(`vec3 neutral(vec3 c){float s=.76,d=.15;float x=min(c.r,min(c.g,c.b));float o=x<.08?x-6.25*x*x:.04;c-=o;float p=max(c.r,max(c.g,c.b));if(p<s)return c;float e=1.-s;float n=1.-e*e/(p+e-s);c*=n/p;float g=1.-1./(d*(p-n)+1.);return mix(c,vec3(n),g);}
   void main(){vec3 c=texture2D(tC,v).rgb;float z=lin(v),a=0.;for(int i=0;i<4;i++)for(int j=0;j<4;j++)a+=texture2D(tA,v+(vec2(i,j)-1.5)*px).r;a/=16.;c*=mix(vec3(.62,.4,.5),vec3(1.),a);
-  vec4 b=texture2D(tB,v);vec3 bl=b.rgb/max(b.a,.0002);c=mix(c,bl,coc(z)*smoothstep(0.,.05,b.a)*.94);c+=max(bl-.86,0.)*b.a*.16;
+  vec4 b=texture2D(tB,v);vec3 bl=b.rgb/max(b.a,.0002);float zn=z;for(int i=0;i<4;i++){vec2 d=vec2(i<2?float(i)*2.-1.:0.,i<2?0.:float(i)*2.-5.)*px*.5;zn=min(zn,lin(v+d));}c=mix(c,bl,mix(coc(zn),coc(z),.4)*smoothstep(0.,.05,b.a)*.94);c+=max(bl-.86,0.)*b.a*.16;
   vec2 e=(v-.5)*vec2(1.1,1.);c*=1.03-.3*dot(e,e);c=neutral(c*1.05);float l=dot(c,vec3(.3,.59,.11));c=mix(vec3(l),c,1.09);gl_FragColor=vec4(pow(clamp(c,0.,1.),vec3(1./2.2)),1.);}`);
 const go = (m, t) => { quad.material = m; gl.setRenderTarget(t); gl.render(quadS, quadC); };
 function draw(dist) {
