@@ -149,6 +149,12 @@ def sfx_sound(kind, rng):
     if kind == "scrub":                                    # xoa xà phòng: tiếng lép nhép mềm + bọt tí tách
         x = t(.22)
         return noise(len(x), 700, 3200) * np.sin(math.pi * x / .22) ** 2 * (.6 + .4 * np.sin(2 * math.pi * 28 * x)) * .42
+    if kind == "pat":                                      # thấm khăn: tiếng bộp nhẹ
+        x = t(.14)
+        return noise(len(x), 150, 1400) * np.exp(-30 * x) * np.minimum(1, x * 300) * .5
+    if kind == "kiss":                                     # chụt
+        x = t(.13)
+        return np.sin(2 * math.pi * (900 * x + 5200 * x * x)) * np.sin(math.pi * x / .13) ** 3 * .55
     if kind == "water":
         x = t(1.4)
         return noise(len(x), 500, 4500) * np.minimum(1, x * 8) * np.minimum(1, (1.4 - x) * 3) * (.75 + .25 * np.sin(2 * math.pi * 11 * x)) * .4
@@ -179,7 +185,7 @@ def sfx_events(lines, times, bpm):
             out += [(a + i * b, "scrub", 1.0 if ln.get("break") else .75) for i in range(n)]
         if "vun_bun" in ln.get("fx", []):
             out += [(a + .05 + 2 * i * b, "splat", .9) for i in range(max(1, n // 2))]
-        if ln.get("nuoc"):
+        if ln.get("nuoc") or ln.get("nuoc_tay"):
             out.append((a + .2, "water", .8))
         if ln.get("trung_troi"):
             out += [(a + b * (1 + .75 * i), "pop", .9) for i in range(4)]

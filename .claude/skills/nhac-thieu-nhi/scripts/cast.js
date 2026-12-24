@@ -21,10 +21,16 @@ const HOOF = mat('#6b4a3a', .45), GOLD = mat('#ffc93c', .22, { metalness: .35 })
 
 // ---------- bàn tay ----------
 const BUB = new THREE.SphereGeometry(1, 12, 9);
-function makeHand(k) {   // ngón chỉ +y, lòng bàn tay quay về +z, ngón cái về +x
-  const g = grp(ball(k.light, [0, 0, 0], [.14, .15, .088])), c = mat(k.light);
-  g.fingers = [-.095, -.032, .032, .095].map((x, i) => { const f = grp(pill(c, [0, .075, 0], .042, [.08, .11, .105, .07][i])); f.position.set(x, .095 - abs(x) * .18, 0); f.rotation.z = -x * 1.6; g.add(f); return f; });
-  g.thumb = grp(pill(c, [0, .06, 0], .046, .065)); g.thumb.position.set(.1, -.01, .02); g.thumb.rotation.z = -.95; g.add(g.thumb);
+function makeHand(k) {   // ngón chỉ +y, lòng bàn tay quay về +z, ngón cái về +x; viền đậm tách ngón, đệm hồng phân biệt lòng với mu
+  const ink = new THREE.MeshBasicMaterial({ color: new THREE.Color(k.light).lerp(new THREE.Color(k.dark), .8), side: THREE.BackSide }), edge = o => { o.castShadow = o.receiveShadow = false; return o; };
+  const g = grp(ball(k.light, [0, 0, 0], [.14, .15, .088]), edge(ball(ink, [0, 0, 0], [.151, .161, .099]))), c = mat(k.light), P = mat('#ff9db0', .6);
+  g.add(ball(P, [0, -.035, .066], [.072, .062, .034]));
+  g.fingers = [-.102, -.034, .034, .102].map((x, i) => { const L = [.08, .11, .105, .07][i], f = grp(pill(c, [0, .075, 0], .038, L), edge(pill(ink, [0, .075, 0], .049, L)), ball(P, [0, .072 + L / 2, .03], [.024, .027, .018])); f.position.set(x, .095 - abs(x) * .18, 0); f.rotation.z = -x * 1.6; g.add(f); return f; });
+  g.thumb = grp(pill(c, [0, .06, 0], .043, .065), edge(pill(ink, [0, .06, 0], .054, .065)), ball(P, [0, .09, .033], [.026, .029, .018])); g.thumb.position.set(.105, -.01, .02); g.thumb.rotation.z = -.95; g.add(g.thumb);
+  const red = mat('#ee7388', .6), tape = mat('#ffa53a', .55), pad = mat('#ffe3b8', .7);
+  g.scrape = grp([[-.035, .035], [.005, .005], [.045, -.025]].map(([x, y]) => pill(red, [x * .7, y * .7, .112], .007, .038, [0, 0, -.7])));
+  g.bandage = grp(rbox(tape, [0, 0, 0], [.33, .1, .24], .045), rbox(pad, [0, 0, .112], [.12, .085, .03], .012), ...[-.11, .11].map(x => ball('#fff3da', [x, 0, .122], [.012, .012, .006])));
+  g.scrape.visible = g.bandage.visible = false; g.add(g.scrape, g.bandage);
   g.dirt = grp([[0, .03, .066, .085], [.07, -.05, .06, .06], [-.075, -.03, .055, .065], [-.03, .16, .028, .034], [.035, .2, .022, .03], [.02, .03, -.066, .07], [-.07, .07, -.05, .045], [.16, .05, .03, .03]].map(([x, y, z, r]) => ball(MUD, [x, y, z], [r * 1.1, r * .9, r * .3])));
   const N = 90, f = g.foam = new THREE.InstancedMesh(BUB, SOAP, N), M = new THREE.Matrix4(); f.castShadow = f.receiveShadow = true; f.frustumCulled = false; g.foamN = N;
   for (let i = 0; i < N; i++) { const y = 1 - 2 * rnd(i + 3), a = i * 2.4, q = sqrt(1 - y * y), R = .9 + .3 * rnd(i + 50), r = .016 + .045 * rnd(i + 9) ** 2.2; M.makeScale(r, r, r).setPosition(cos(a) * q * .15 * R, .06 + y * .19 * R, sin(a) * q * .105 * R); f.setMatrixAt(i, M); }
@@ -196,6 +202,14 @@ export const ACT = {
   om: b => ({ R: [.6, 1.0, .5, .8, -.7, .4], roll: .06 * sin(b * PI / 2), y: .03 * bn(b), face: 'ngu' }),
   buon: b => ({ R: [.3, .8, .5, PI - .5, 0, .6], nod: .25, roll: .03 * sin(b * PI / 2), y: -.02, face: 'buon' }),
   ngu: b => ({ R: REST, nod: .2, roll: .1, y: .015 * sin(b * PI / 4), face: 'ngu' }),
+  te: (b, u) => { const k = ease((u - .2) / .1); return { R: mix([1.0, 1.35, .45, 0, 0, -.3], [.62, .72, .72, .9, 0, -.5], k), y: (1 - k) * .28 * bn(b) - .26 * k, crouch: k > .5 ? 1 : 0, lean: .12 * k, roll: .09 * k * sin(b * PI / 2), face: 'ngac_nhien' }; },
+  om_tay: b => ({ R: [.12, 1.04, .84, -.3, -.3, .45, .25], L: [-.04, .9, .84, -1.1, .6, -.9, .3], nod: .14, roll: .05 * sin(b * PI / 2), y: -.02, face: 'buon' }),
+  // chăm vết xước: tay phải chìa ra cho thấy lòng bàn tay, tay trái làm việc
+  xem_tay: b => ({ R: [.17, .96 + .015 * sin(b * PI), .97, 0, 0, .12], L: LREST, y: .01 * bn(b), nod: .1, face: 'vui' }),
+  rua_dau: b => ({ R: [.14 + .025 * sin(b * PI), .92, .99, 0, 0, .35], L: [-.14, .76, .92, -1.2, .5, -1.0, .3], y: .01 * bn(b), nod: .14, face: 'vui' }),
+  tham: b => ({ R: [.17, .9, .97, -.35, 0, .2], L: [-.18, 1.02 + .15 * bn(b), 1.0, .5, .5, -1.4, .6], y: .01 * bn(b), nod: .14, face: 'vui' }),
+  dan: b => ({ R: [.17, .93, .97, 0, 0, .15], L: [-.34 + .13 * bn(b), .92, 1.04, .2, .5, -1.5, .7], point: 1, y: .01 * bn(b), nod: .14, face: 'vui' }),
+  thom: b => ({ R: [.1, 1.2 + .06 * bn(b), 1.0, -.2, 0, .5], L: LREST, nod: .12 + .08 * bn(b), mouth: { w: .2, o: .28, cv: 0, rd: 1 }, face: 'hien' }),
   chai_tren: b => brush(.13 * sin(b * TAU), .035),
   chai_duoi: b => brush(.13 * sin(b * TAU), -.075),
   chai_tron: b => brush(.11 * cos(b * PI * 2), -.02 + .075 * sin(b * PI * 2)),
@@ -209,7 +223,7 @@ export const ACT = {
 // nét mặt: [mắt, cỡ mắt, lông mày cao, lông mày nghiêng, miệng khép, mí sụp]
 export const FACE = { vui: ['open', 1, 0, 0, 'smile'], cuoi: ['joy', 1, .04, 0, 'open'], hien: ['open', .97, .02, .12, 'smile', .2], ngac_nhien: ['open', 1.12, .08, .1, 'o', -.15], lo: ['open', 1.04, .03, .4, 'sad'], buon: ['open', .92, 0, .5, 'sad', .35], ngu: ['nap', 1, .02, 0, 'smile'] };
 
-const BUSY = /^(xoa|hung|lau|ngui|an$|chuoi|chai|nho|doc)/;      // hai tay đang làm việc: thân lắc ít để tay không lệch khỏi vòi nước, đạo cụ
+const BUSY = /^(xoa|hung|lau|ngui|an$|chuoi|chai|nho|doc|rua|tham|dan$|thom|xem|om_tay)/;      // hai tay đang làm việc: thân lắc ít để tay không lệch khỏi vòi nước, đạo cụ
 const V = (...a) => new THREE.Vector3(...a), UP = V(0, 1, 0), tmp = V(), tmp2 = V();
 const between = (o, a, z) => { o.position.copy(a).add(z).multiplyScalar(.5); tmp.copy(z).sub(a); o.scale.y = tmp.length(); o.quaternion.setFromUnitVectors(UP, tmp.normalize()); };
 // o: {mouth: khẩu hình | null, dirt, foam, face, turn, cry, gaze: [x, y] -1..1, alt: 1 thì đổi bên động tác}
@@ -241,6 +255,7 @@ export function poseChar(c, act, b, u, o = {}) {
     const curl = h[6] || 0; a.hand.fingers.forEach((f, i) => { f.rotation.x = p.point && a.q > 0 && i === 2 ? 0 : 1.9 * curl + (busy || curl ? 0 : .12 + .1 * sin(b * PI + i * .5)); f.rotation.z = [-1, -.35, .35, 1][i] * (p.spread ? -.24 : -.15); });
     a.hand.thumb.rotation.z = p.thumbUp && a.q < 0 ? -.25 : -.95; a.hand.thumb.rotation.x = p.thumbUp && a.q < 0 ? 0 : curl * .8;
     a.hand.dirt.visible = o.dirt > .02; a.hand.dirt.scale.set(1, 1, max(.01, o.dirt || 0)); a.hand.dirt.children.forEach((m, i) => m.visible = i / 8 < (o.dirt || 0));
+    a.hand.scrape.visible = a.q > 0 && !!o.scrape && !o.bang; a.hand.bandage.visible = a.q > 0 && !!o.bang;
     a.hand.foam.visible = o.foam > .02; a.hand.foam.count = max(1, floor(a.hand.foamN * min(1, o.foam || 0)));
   });
   c.cheekMud.visible = o.dirt > .5;

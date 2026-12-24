@@ -50,6 +50,11 @@ const conf = [...Array(46).keys()].map(i => { const c = mat(['#ffd23f', '#ff6f8d
 
 const vun = grp(...[...Array(16).keys()].map(i => ball(mat(i % 3 ? '#e9ab5c' : '#6b3f27', .7), [0, 0, 0], .04))); vun.visible = false; scene.add(vun);
 const bunv = grp(...[...Array(18).keys()].map(i => ball(mat('#8a5a34', .35), [0, 0, 0], .06))); bunv.visible = false; scene.add(bunv);
+const wt = mat('#8fdcff', .05, { transparent: true, opacity: .6 }), tia = grp(ball(wt, [0, .4, 0], [.035, .42, .035]), ...[...Array(14).keys()].map(() => ball(mat('#cdf0ff', .05), [0, 0, 0], .022))); tia.visible = false; scene.add(tia);
+const khanT = PROP.khan(); khanT.visible = false; scene.add(khanT);
+const heart = (() => { const h = new THREE.Shape(); h.moveTo(0, -1); h.bezierCurveTo(-1.6, .1, -.9, 1.3, 0, .45); h.bezierCurveTo(.9, 1.3, 1.6, .1, 0, -1); return new THREE.ExtrudeGeometry(h, { depth: .25, bevelEnabled: true, bevelSize: .15, bevelThickness: .15 }); })();
+const tims = [...Array(9).keys()].map(i => { const o = new THREE.Mesh(heart, mat(i % 2 ? '#ff5f86' : '#ff8fb8', .35)); o.visible = false; scene.add(o); return o; });
+const saos = [...Array(4).keys()].map(i => { const o = star(mat(i % 2 ? '#ffd23f' : '#ffec80', .4), [0, 0, 0], .17); o.visible = false; scene.add(o); return o; });
 const val = (v, who, u, d = 0) => { if (v && typeof v === 'object' && !Array.isArray(v)) v = v[who]; if (v == null) return d; return Array.isArray(v) ? lerp(v[0], v[1], ease(u)) : v; };   // số | [đầu, cuối] | {nhân vật: ...}
 function layout(L) {
   const n = L.cast.length, gap = n > 3 ? 1.95 : n === 3 ? 2.15 : 2.3;
@@ -68,7 +73,7 @@ function pose3d(L, t, b) {
     const c = getChar(who), acts = L.seq ? [L.seq[Math.floor(max(0, b0) / 2) % L.seq.length]] : L.act; c.root.visible = true; let x = xs[i], act = acts[i % acts.length], y = set.y || 0, turn = L.turn?.[who] ?? (L.cast.length === 2 && !(L.bg === 'phong_tam' && L.bon !== false && !i) ? -Math.sign(x || -xs[1]) * .3 : -x * .05);
     if (L.vao === who) { const e = min(1, b0 / 3); if (e < 1) { x += (x >= 0 ? 1 : -1) * 4.2 * (1 - ease(e)); y += .16 * abs(sin(b0 * PI * 1.5)); turn = (x >= 0 ? -1 : 1) * .9 * (1 - e * .6); act = 'vay'; } }
     c.root.position.set(x, y, L.z?.[who] ?? (L.cast.length > 3 && i % 2 ? -.5 : !i && c.k.s > 1 && L.bg === 'phong_tam' && L.bon !== false ? -.16 : 0));
-    poseChar(c, act, b, u, { mouth: singers.includes(who) ? sing : null, alt: L.cast.length > 2 ? i % 2 : 0, dirt: val(L.dirt, who, u), foam: val(L.foam, who, u), bot: val(L.bot, who, u), face: typeof L.face === 'string' ? L.face : L.face?.[who], turn, cry: L.khoc === who, hands: L.tay_to, gaze: L.your_turn ? [0, 0] : undefined });
+    poseChar(c, act, b, u, { mouth: singers.includes(who) ? sing : null, alt: L.cast.length > 2 ? i % 2 : 0, dirt: val(L.dirt, who, u), foam: val(L.foam, who, u), bot: val(L.bot, who, u), face: typeof L.face === 'string' ? L.face : L.face?.[who], turn, cry: L.khoc === who, hands: L.tay_to, scrape: val(L.dau, who, u), bang: val(L.bang, who, u), gaze: L.your_turn ? [0, 0] : undefined });
     const hp = typeof L.hold === 'string' ? (i ? null : L.hold) : L.hold?.[who];
     if (hp) {
       if (!PROP[hp]) throw new Error(`không có đạo cụ: ${hp}`);
@@ -94,6 +99,11 @@ function pose3d(L, t, b) {
   const fx = L.fx || [];
   if (fx.includes('vun_banh')) { c0.mouthPt.getWorldPosition(vun.position); vun.visible = true; vun.children.forEach((o, i) => { const v = (b / 2 + rnd(i) * .15) % 1, a = rnd(i + 5) * TAU; o.position.set(cos(a) * (.2 + .9 * v), sin(a) * .5 * v - 1.1 * v * v, .12 + .2 * rnd(i + 9)); o.scale.setScalar((.03 + .03 * rnd(i + 2)) * max(.05, 1 - v)); }); } else vun.visible = false;   // vụn bánh bắn ra
   if (fx.includes('vun_bun')) { bunv.visible = true; c0.arms[0].hand.getWorldPosition(bunv.position); bunv.position.x = c0.root.position.x; bunv.children.forEach((o, i) => { const v = (b / 2 + rnd(i) * .12) % 1, s = i % 2 ? 1 : -1; o.position.set(s * (.35 + 1.4 * v * (.4 + rnd(i + 5))), 1.5 * v * (.3 + rnd(i + 8)) - 1.5 * v * v, .2 + .3 * rnd(i + 9)); o.scale.setScalar(.035 * (.6 + rnd(i + 2)) * max(.05, 1 - v)); }); } else bunv.visible = false;   // bùn bắn ra
+  const tayP = () => c0.arms[1].hand.getWorldPosition(new THREE.Vector3());   // bàn tay phải của người đầu
+  tia.visible = !!L.nuoc_tay; if (tia.visible) { tia.position.copy(tayP()).add(new THREE.Vector3(0, .12, .12)); tia.children[0].scale.x = tia.children[0].scale.z = .035 * (1 + .2 * sin(b * 40)); tia.children.slice(1).forEach((o, i) => { const v = (b * 1.5 + rnd(i)) % 1, q = i % 2 ? 1 : -1; o.position.set(q * v * (.12 + .3 * rnd(i + 4)), .1 + .35 * v - .8 * v * v, .05 * rnd(i + 8)); }); }
+  khanT.visible = !!L.khan_tham; if (khanT.visible) { khanT.position.copy(tayP()).add(new THREE.Vector3(-.06, .2 + .24 * abs(sin(b * PI)), .14)); khanT.scale.setScalar(.6 * c0.k.s); khanT.rotation.set(-.3, 0, .2 * sin(b * PI)); }
+  tims.forEach((o, i) => { o.visible = fx.includes('tim'); if (!o.visible) return; const v = (b * .22 + rnd(i + 70)) % 1, p = tayP(); o.position.set(c0.root.position.x + (i % 2 ? 1 : -1) * (.75 + .6 * rnd(i + 71)) * c0.k.s, p.y + .1 + 1.3 * v, p.z); o.scale.setScalar(.085 * ease(v * 4) * (1 - ease((v - .7) / .3)) + .001); o.rotation.set(0, .5 * sin(b + i), .2 * sin(b * PI + i)); });
+  saos.forEach((o, i) => { const u = (t - L.start) / (L.end - L.start); o.visible = fx.includes('sao') && u > .32; if (!o.visible) return; const a = b * PI + i * TAU / 4, h = c0.mouthPt.getWorldPosition(new THREE.Vector3()); o.position.set(h.x + .85 * c0.k.s * cos(a), h.y + .95 * c0.k.s + .12 * sin(a), h.z + .35 * sin(a)); o.rotation.set(0, 0, b + i); });   // sao quay quanh đầu khi ngã
   bubs.forEach((o, i) => { o.visible = fx.includes('bong_bong'); const v = (b * (.045 + .04 * rnd(i + 40)) + rnd(i)) % 1; o.position.set(-4.6 + 9.2 * rnd(i + 7) + .25 * sin(b * .7 + i), .3 + 5 * v, -1.2 + 2.6 * rnd(i + 19)); });
   conf.forEach((o, i) => { o.visible = fx.includes('phao_giay'); const v = (b * (.05 + .035 * rnd(i + 3)) + rnd(i + 60)) % 1; o.position.set(-5.6 + 11.2 * rnd(i + 11) + .3 * sin(b + i), 6 - 6.2 * v, -2 + 3.6 * rnd(i + 29)); o.rotation.set(b * (.6 + rnd(i)), b * .8 + i, i); });
   // máy quay
