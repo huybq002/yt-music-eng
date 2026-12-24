@@ -203,9 +203,10 @@ def add_sfx(mix, lines, times, bpm):
 def arrange(song, lines, x, rows_at, bpm, off):
     """x: tiếng stereo gốc; rows_at: (đầu, cuối, chữ) của các câu hát theo giờ gốc. Trả (tiếng mới, mốc của mọi câu)."""
     b = 60 / bpm
+    words = [l["text"] for l in lines if not l.get("break")]
     first = next((ws[0][1] for _, _, ws in rows_at if ws), 0)
     cut = max(0, int((first - 2) // (4 * b))) * 4 * b if song.get("short_intro") else 0   # cắt nguyên ô nhịp, hát vào sau 2 giây trở lên
-    pieces, times, pos, added, sung = [], [], cut, 0.0, iter(rows_at)
+    pieces, times, pos, added, j = [], [], cut, 0.0, -1
     fade, sang = int(.012 * SR), 0.0          # sang: giây (gốc) chữ cuối cùng đã hát
 
     def take(a, z):
@@ -221,7 +222,19 @@ def arrange(song, lines, x, rows_at, bpm, off):
             pending = pending or []
             pending.append(ln)
             continue
-        a, z, ws = next(sung)
+        j += 1
+        a, z, ws = rows_at[j]
+        if ln.get("copy"):       # máy hát sót câu này: chép đoạn cùng lời đã hát rõ ở trên, chèn trước câu kế
+            a0, z0, ws0 = rows_at[words.index(ln["text"])]
+            s0, n = ws0[0][1] - .02, max(1, round((z0 - a0) / (4 * b))) * 4 * b
+            after_a, _, after_ws = rows_at[j + 1]
+            p = s0 + math.floor(((after_ws[0][1] if after_ws else after_a) - .1 - s0) / b) * b   # cùng vị trí trong phách
+            start = p - cut + added
+            times[-1] = (times[-1][0], start, times[-1][2])
+            pieces += [take(pos, p), take(s0, s0 + n)]
+            pos, added = p, added + len(pieces[-1]) / SR
+            times.append((start, after_a - cut + added, [[w, round(t - s0 + start, 3), round(min(e - s0, n) + start, 3)] for w, t, e in ws0]))
+            continue
         if pending:
             p = off + math.floor((a - off) / b) * b          # chèn đúng phách, sau chữ cuối của câu trước
             p = p if p >= sang - .35 else a
