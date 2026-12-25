@@ -53,5 +53,6 @@
   {"id": "ket", "kind": "outro", "bg": "san_khau", "lines": [
    {"text": "Shiny, shiny, hip hip hooray!", "cast": ["ong", "me", "nghe", "bo", "ba"], "act": "nhay_cao", "cam": "toan", "fx": ["phao_giay"]},
    {"text": "Night, night, friends, sweet dreams to you!", "cast": ["ong", "me", "nghe", "bo", "ba"], "act": "vay", "cam": "toan", "bg": "phong_ngu"}]}
- ]
+ ],
+  "shorts_video": [{"tu": 3, "den": 6, "hook": "WAIT! DID YOU\nBRUSH?", "full": "FULL SONG\nBRUSH TEETH", "title": "Wait! Did You Brush? 🦷 Bedtime for Boo Boo #shorts", "desc": "Yawn, story, bed... but the sugar bugs are still there. What did Boo Boo forget?"}, {"tu": 13, "den": 16, "hook": "GRANDPA\nFORGOT!", "full": "FULL SONG\nBRUSH TEETH", "title": "Grandpa Forgot to Brush! 🍪 Boo Boo Shows Him #shorts", "desc": "Grandpa had a cookie and headed to bed. Now the little one is the teacher."}]
 }

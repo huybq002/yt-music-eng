@@ -20,6 +20,9 @@ playwright install chromium`; máy có sẵn Chromium thì đặt `CHROME_PATH`)
 ## Quy trình
 Dừng cho người dùng duyệt sau bước 1 và bước 4: sửa lời và ảnh tĩnh rẻ hơn dựng lại.
 
+0. **Không trùng lặp (quy tắc của người dùng).** YouTube không trả tiền cho kênh có các video "thay được cho nhau". Mỗi bài mới phải có cốt truyện, bối cảnh,
+   cảnh quay và kiểu nhạc (nhịp, giọng điệu, `style`) riêng; giữ nhân vật và giọng hát. Cảnh mới viết trong `scenes.js` cạnh bài. Viết json xong chạy
+   `python scripts/trung_lap.py <bài>.json` và sửa đến khi `ĐẠT` (ngưỡng là của ta, không phải của YouTube; đạt không có nghĩa là chắc chắn được duyệt).
 1. **Lời bài hát.** Đọc `references/bai-hat.md`. Đưa lời + ý tưởng thumbnail + 3 tiêu đề, chờ duyệt.
 2. **Dự án.** Tạo `songs/<bài>/<bài>.json`, chép từ `assets/song.example.json` rồi sửa. Mỗi câu hát là một cảnh.
 3. **Bản nháp.** `python scripts/audio.py <bài>.json`: tổng hợp nhạc nền và giọng đọc theo nhịp, để có mốc giờ mà xem
@@ -55,6 +58,12 @@ Dừng cho người dùng duyệt sau bước 1 và bước 4: sửa lời và �
 **Bản tiếng Anh:** chép thành tên mới, đổi `lang: "en"`, `title`, `logo`, `card` và lời (viết lại cho hợp nhịp, không dịch từng chữ); cảnh giữ nguyên.
 **Xem nhanh cử động:** `SCALE3D=.4` trước lệnh `render.cjs` để dựng bản nhẹ.
 
+## Shorts kéo người xem sang video dài
+
+Mỗi video dài làm 2 Short dọc 1080×1920, mỗi Short một đoạn chuyện riêng (15-30 giây), lời mở riêng; 3 giây cuối hiện tên bài đầy đủ.
+Trong json: `"shorts_video": [{"tu": câu đầu, "den": câu cuối, "hook": "2\nDÒNG", "full": "FULL SONG\nTÊN", "title", "desc", "doc": {"chỉ số câu": {"cx", "rong"}}}]`.
+`render.cjs <bài>.json --short-stills` (xem khung, `doc` sửa câu bị cắt nhân vật) → `--short` (cần `out/<bài>.mp4` để lấy tiếng) → `shorts_doc.py <bài>.json`.
+
 ## song.json
 | Trường | Ý nghĩa |
 |---|---|
@@ -89,6 +98,7 @@ Mỗi câu trong `lines`:
 | `thap` | tháp khối gỗ: số khối hoặc `[đầu, cuối]` để xếp dần trong câu |
 | `vuon`, `mam` | vườn rau (dong_que); đĩa rau thay trái cây trên bàn (phong_bep) |
 | `card_mau`, `vun_mau` | màu chữ to một dòng (tên màu); màu vụn khi cắn (`fx` vun_banh) |
+| `dem`, `ha` | số to nảy theo chữ số tiếng Anh đang hát; hạ/nâng từng nhân vật `{ai: y}` để nấp sau vật |
 | `bg`, `x`, `turn`, `card` | đè nền; vị trí ngang `[..]`; góc xoay `{ai: radian}`; chữ to (xuống dòng bằng `\n`) |
 
 - **bg:** dong_que phong_tam phong_bep phong_choi phong_ngu san_khau

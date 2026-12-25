@@ -1,0 +1,1245 @@
+{
+ "audio": "where-is-lulu.mp3",
+ "lrc": "where-is-lulu.lrc",
+ "title": "Where Is Lulu? Hide and Seek with Boo Boo & Friends",
+ "lang": "en",
+ "bpm": 100,
+ "key": "F",
+ "logo": "Boo Boo & Friends",
+ "short_intro": true,
+ "sfx": true,
+ "style": "playful tiptoe hide-and-seek game song for preschoolers, sneaky bouncy swing groove, pizzicato strings, upright bass, woodblock, finger snaps, xylophone, clarinet, warm bright young female lead vocal with clear diction, group of kids counting and calling along, call and response, simple catchy melody, clean mix",
+ "thumbnail": {
+  "text": "WHERE IS\nLULU?",
+  "bg": "rung",
+  "cast": [
+   "lulu"
+  ],
+  "x": [
+   -2.5
+  ],
+  "z": {
+   "lulu": -1.4
+  },
+  "ha": {
+   "lulu": -0.15
+  },
+  "act": "suyt",
+  "cam": "trung",
+  "hoi": [
+   -1.3,
+   2.3,
+   -0.2
+  ],
+  "why": "Lulu ló đầu sau bụi cây với câu hỏi: bé muốn chỉ tay trả lời ngay. Hợp với tiêu đề 1."
+ },
+ "thumbnail_more": [
+  {
+   "text": "PEEK-A-\nBOO!",
+   "bg": "rung",
+   "cast": [
+    "bo"
+   ],
+   "x": [
+    0
+   ],
+   "nam": 0,
+   "z": {
+    "bo": -0.9
+   },
+   "ha": {
+    "bo": -0.55
+   },
+   "act": "suyt",
+   "cam": "trung",
+   "why": "Bố to đùng nấp sau cây nấm tí hon: chuyện buồn cười, khác hẳn hai tấm còn lại. Hợp với tiêu đề 2."
+  },
+  {
+   "text": "FIND\nHIM!",
+   "bg": "rung_dom",
+   "cast": [
+    "nghe"
+   ],
+   "x": [
+    2.4
+   ],
+   "z": {
+    "nghe": -1.25
+   },
+   "ha": {
+    "nghe": -0.25
+   },
+   "act": "suyt",
+   "cam": "trung",
+   "hoi": [
+    3.6,
+    2.2,
+    -0.2
+   ],
+   "why": "Rừng đêm, đom đóm, Boo Boo trong khúc gỗ: nổi bật giữa các ảnh nền xanh ban ngày. Hợp với tiêu đề 3."
+  }
+ ],
+ "sections": [
+  {
+   "id": "mo",
+   "kind": "intro",
+   "bg": "rung",
+   "card": "Where Is Lulu?",
+   "lines": [
+    {
+     "cast": [
+      "nghe",
+      "lulu"
+     ],
+     "x": [
+      -0.9,
+      0.9
+     ],
+     "act": [
+      "vay",
+      "nhay"
+     ],
+     "cam": "trung",
+     "card_low": true
+    }
+   ]
+  },
+  {
+   "id": "bui",
+   "bg": "rung",
+   "lines": [
+    {
+     "text": "One, two, three, I close my eyes,",
+     "cast": [
+      "nghe",
+      "lulu"
+     ],
+     "x": [
+      0.9,
+      -1.0
+     ],
+     "act": [
+      "che_mat",
+      "suyt"
+     ],
+     "cam": "trung",
+     "dem": true,
+     "turn": {
+      "nghe": 0,
+      "lulu": 0,
+      "ong": 0,
+      "bo": 0
+     },
+     "sfx": [
+      [
+       "pop",
+       0
+      ],
+      [
+       "pop",
+       2
+      ],
+      [
+       "pop",
+       4
+      ]
+     ]
+    },
+    {
+     "text": "Four, five, six, run and hide!",
+     "cast": [
+      "nghe",
+      "lulu"
+     ],
+     "x": [
+      1.0,
+      -1.0
+     ],
+     "act": [
+      "che_mat",
+      "ron"
+     ],
+     "cam": "toan",
+     "dem": true,
+     "turn": {
+      "nghe": 0,
+      "lulu": 0,
+      "ong": 0,
+      "bo": 0
+     },
+     "z": {
+      "lulu": -1.4
+     },
+     "di": {
+      "lulu": [
+       -1.0,
+       -2.5
+      ]
+     },
+     "sfx": [
+      [
+       "pop",
+       0
+      ],
+      [
+       "pop",
+       2
+      ],
+      [
+       "pop",
+       4
+      ]
+     ]
+    },
+    {
+     "text": "Where, oh where, oh where are you?",
+     "cast": [
+      "nghe"
+     ],
+     "x": [
+      0.2
+     ],
+     "act": [
+      "tim"
+     ],
+     "cam": "can"
+    },
+    {
+     "text": "Are you hiding by the rock?",
+     "cast": [
+      "nghe"
+     ],
+     "x": [
+      0.7
+     ],
+     "act": [
+      "chi"
+     ],
+     "cam": "trung",
+     "turn": {
+      "nghe": 0.5
+     },
+     "hoi": [
+      2.5,
+      1.95,
+      -0.2
+     ]
+    },
+    {
+     "cast": [
+      "nghe",
+      "lulu"
+     ],
+     "x": [
+      0.7,
+      -2.5
+     ],
+     "act": [
+      "tim",
+      "suyt"
+     ],
+     "cam": "toan",
+     "turn": {
+      "nghe": 0,
+      "lulu": 0,
+      "ong": 0,
+      "bo": 0
+     },
+     "z": {
+      "lulu": -1.4
+     },
+     "ha": {
+      "lulu": -0.5
+     },
+     "hoi": [
+      2.5,
+      1.95,
+      -0.2
+     ],
+     "break": true,
+     "beats": 4,
+     "your_turn": "Can you see her?",
+     "sfx": [
+      [
+       "ting",
+       1
+      ],
+      [
+       "ting",
+       2
+      ]
+     ]
+    },
+    {
+     "text": "No! A bunny! Hop, hop, hop!",
+     "cast": [
+      "nghe"
+     ],
+     "x": [
+      0.8
+     ],
+     "act": [
+      "nhay"
+     ],
+     "cam": "cheo",
+     "con": [
+      "tho"
+     ],
+     "face": "ngac_nhien",
+     "sfx": [
+      [
+       "boing",
+       0
+      ],
+      [
+       "boing",
+       2
+      ],
+      [
+       "boing",
+       4
+      ]
+     ]
+    },
+    {
+     "text": "Something pink is in the bush!",
+     "cast": [
+      "lulu",
+      "nghe"
+     ],
+     "x": [
+      -2.5,
+      -0.2
+     ],
+     "act": [
+      "suyt",
+      "chi"
+     ],
+     "cam": "trung",
+     "turn": {
+      "lulu": 0.1,
+      "nghe": -0.6
+     },
+     "z": {
+      "lulu": -1.4
+     },
+     "ha": {
+      "lulu": -0.35
+     },
+     "hoi": [
+      -3.7,
+      1.5,
+      -0.2
+     ]
+    },
+    {
+     "text": "Peek-a-boo! I see you!",
+     "cast": [
+      "lulu",
+      "nghe"
+     ],
+     "x": [
+      -1.9,
+      0.1
+     ],
+     "act": [
+      "nhay_cao",
+      "vo_tay"
+     ],
+     "cam": "trung",
+     "fx": [
+      "phao_giay"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ao",
+   "bg": "ao",
+   "lines": [
+    {
+     "text": "One, two, three, I close my eyes,",
+     "cast": [
+      "nghe",
+      "ong"
+     ],
+     "x": [
+      0.6,
+      -1.0
+     ],
+     "act": [
+      "che_mat",
+      "vay"
+     ],
+     "cam": "toan",
+     "dem": true,
+     "turn": {
+      "nghe": 0,
+      "lulu": 0,
+      "ong": 0,
+      "bo": 0
+     },
+     "sfx": [
+      [
+       "pop",
+       0
+      ],
+      [
+       "pop",
+       2
+      ],
+      [
+       "pop",
+       4
+      ]
+     ]
+    },
+    {
+     "text": "Seven, eight, nine, ten, here I come!",
+     "cast": [
+      "nghe",
+      "ong"
+     ],
+     "x": [
+      0.6,
+      -1.0
+     ],
+     "act": [
+      "che_mat",
+      "ron"
+     ],
+     "cam": "trung",
+     "dem": true,
+     "turn": {
+      "nghe": 0,
+      "lulu": 0,
+      "ong": 0,
+      "bo": 0
+     },
+     "z": {
+      "ong": -1.4
+     },
+     "di": {
+      "ong": [
+       -1.0,
+       -2.3
+      ]
+     },
+     "sfx": [
+      [
+       "pop",
+       0
+      ],
+      [
+       "pop",
+       2
+      ],
+      [
+       "pop",
+       4
+      ]
+     ]
+    },
+    {
+     "text": "Where, oh where, oh where are you?",
+     "cast": [
+      "nghe"
+     ],
+     "x": [
+      -0.2
+     ],
+     "act": [
+      "tim"
+     ],
+     "cam": "trung"
+    },
+    {
+     "text": "Are you swimming in the pond?",
+     "cast": [
+      "nghe"
+     ],
+     "x": [
+      0.1
+     ],
+     "act": [
+      "chi"
+     ],
+     "cam": "toan",
+     "turn": {
+      "nghe": 0.5
+     },
+     "hoi": [
+      2.5,
+      1.9,
+      0.1
+     ]
+    },
+    {
+     "cast": [
+      "nghe",
+      "ong"
+     ],
+     "x": [
+      0.2,
+      -1.95
+     ],
+     "act": [
+      "tim",
+      "suyt"
+     ],
+     "cam": "trung",
+     "turn": {
+      "nghe": 0,
+      "lulu": 0,
+      "ong": 0,
+      "bo": 0
+     },
+     "z": {
+      "ong": -1.4
+     },
+     "hoi": [
+      2.5,
+      1.9,
+      0.1
+     ],
+     "break": true,
+     "beats": 4,
+     "your_turn": "Where is Grandpa?",
+     "sfx": [
+      [
+       "ting",
+       1
+      ],
+      [
+       "ting",
+       2
+      ]
+     ]
+    },
+    {
+     "text": "No! A froggy! Ribbit, splash!",
+     "cast": [
+      "nghe"
+     ],
+     "x": [
+      0.9
+     ],
+     "act": [
+      "nhay"
+     ],
+     "cam": "trung",
+     "con": [
+      "ech"
+     ],
+     "face": "ngac_nhien",
+     "sfx": [
+      [
+       "splash",
+       1
+      ],
+      [
+       "splash",
+       3
+      ],
+      [
+       "splash",
+       5
+      ]
+     ]
+    },
+    {
+     "text": "Two round glasses by the tree!",
+     "cast": [
+      "ong",
+      "nghe"
+     ],
+     "x": [
+      -2.0,
+      0.2
+     ],
+     "act": [
+      "vay",
+      "chi"
+     ],
+     "cam": "trung",
+     "turn": {
+      "ong": 0.1,
+      "nghe": -0.6
+     },
+     "z": {
+      "ong": -1.3
+     }
+    },
+    {
+     "text": "Peek-a-boo! I see you!",
+     "cast": [
+      "ong",
+      "nghe"
+     ],
+     "x": [
+      -1.4,
+      0.5
+     ],
+     "act": [
+      "vo_tay",
+      "nhay_cao"
+     ],
+     "cam": "toan",
+     "fx": [
+      "phao_giay"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nam",
+   "bg": "rung",
+   "lines": [
+    {
+     "text": "One, two, three, I close my eyes,",
+     "cast": [
+      "nghe",
+      "bo"
+     ],
+     "x": [
+      1.6,
+      -0.6
+     ],
+     "act": [
+      "che_mat",
+      "vay"
+     ],
+     "cam": "trung",
+     "dem": true,
+     "turn": {
+      "nghe": 0,
+      "lulu": 0,
+      "ong": 0,
+      "bo": 0
+     },
+     "nam": -1.3,
+     "sfx": [
+      [
+       "pop",
+       0
+      ],
+      [
+       "pop",
+       2
+      ],
+      [
+       "pop",
+       4
+      ]
+     ]
+    },
+    {
+     "text": "Four, five, six, run and hide!",
+     "cast": [
+      "nghe",
+      "bo"
+     ],
+     "x": [
+      1.7,
+      0.2
+     ],
+     "act": [
+      "che_mat",
+      "ron"
+     ],
+     "cam": "toan",
+     "dem": true,
+     "turn": {
+      "nghe": 0,
+      "lulu": 0,
+      "ong": 0,
+      "bo": 0
+     },
+     "nam": -1.3,
+     "z": {
+      "bo": -0.85
+     },
+     "di": {
+      "bo": [
+       0.2,
+       -1.3
+      ]
+     },
+     "sfx": [
+      [
+       "pop",
+       0
+      ],
+      [
+       "pop",
+       2
+      ],
+      [
+       "pop",
+       4
+      ]
+     ]
+    },
+    {
+     "text": "Where, oh where, oh where are you?",
+     "cast": [
+      "nghe"
+     ],
+     "x": [
+      1.4
+     ],
+     "act": [
+      "tim"
+     ],
+     "cam": "can",
+     "nam": -1.3
+    },
+    {
+     "text": "Tiny mushroom? Tiny stone?",
+     "cast": [
+      "bo",
+      "nghe"
+     ],
+     "x": [
+      -1.3,
+      1.2
+     ],
+     "act": [
+      "suyt",
+      "chi"
+     ],
+     "cam": "toan",
+     "turn": {
+      "nghe": 0,
+      "lulu": 0,
+      "ong": 0,
+      "bo": 0
+     },
+     "nam": -1.3,
+     "z": {
+      "bo": -0.85
+     },
+     "ha": {
+      "bo": -0.65
+     }
+    },
+    {
+     "cast": [
+      "bo",
+      "nghe"
+     ],
+     "x": [
+      -1.3,
+      1.2
+     ],
+     "act": [
+      "suyt",
+      "tim"
+     ],
+     "cam": "trung",
+     "turn": {
+      "nghe": 0,
+      "lulu": 0,
+      "ong": 0,
+      "bo": 0
+     },
+     "nam": -1.3,
+     "z": {
+      "bo": -0.85
+     },
+     "ha": {
+      "bo": -0.65
+     },
+     "break": true,
+     "beats": 4,
+     "your_turn": "Can you see Daddy?",
+     "sfx": [
+      [
+       "ting",
+       1
+      ],
+      [
+       "ting",
+       2
+      ]
+     ]
+    },
+    {
+     "text": "I can see your horns and toes!",
+     "cast": [
+      "bo",
+      "nghe"
+     ],
+     "x": [
+      -1.3,
+      0.9
+     ],
+     "act": [
+      "suyt",
+      "chi"
+     ],
+     "cam": "cheo2",
+     "turn": {
+      "bo": 0.1,
+      "nghe": -0.6
+     },
+     "nam": -1.3,
+     "z": {
+      "bo": -0.85
+     },
+     "ha": {
+      "bo": -0.45
+     }
+    },
+    {
+     "text": "Ha, ha, Daddy, you're too big!",
+     "cast": [
+      "bo",
+      "nghe"
+     ],
+     "x": [
+      -1.3,
+      0.9
+     ],
+     "act": [
+      "vo_tay",
+      "nhay"
+     ],
+     "cam": "toan",
+     "turn": {
+      "nghe": 0,
+      "lulu": 0,
+      "ong": 0,
+      "bo": 0
+     },
+     "nam": -1.3,
+     "z": {
+      "bo": -0.85
+     },
+     "face": "cuoi"
+    },
+    {
+     "text": "Peek-a-boo! I see you!",
+     "cast": [
+      "bo",
+      "nghe"
+     ],
+     "x": [
+      -1.0,
+      1.0
+     ],
+     "act": [
+      "nhay_cao",
+      "vo_tay"
+     ],
+     "cam": "trung",
+     "nam": -1.3,
+     "fx": [
+      "phao_giay"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dem",
+   "bg": "rung_dom",
+   "lines": [
+    {
+     "text": "Now it's my turn, shh, shh, shh!",
+     "cast": [
+      "nghe"
+     ],
+     "x": [
+      0
+     ],
+     "act": "suyt",
+     "cam": "trung"
+    },
+    {
+     "cast": [
+      "nghe"
+     ],
+     "x": [
+      0
+     ],
+     "act": "ron",
+     "cam": "toan",
+     "di": {
+      "nghe": [
+       -1.4,
+       1.3
+      ]
+     }
+    },
+    {
+     "text": "Now it's my turn, shh, shh, shh!",
+     "cast": [
+      "nghe"
+     ],
+     "x": [
+      0
+     ],
+     "act": [
+      "suyt"
+     ],
+     "cam": "trung"
+    },
+    {
+     "text": "One, two, three, they close their eyes,",
+     "cast": [
+      "lulu",
+      "nghe"
+     ],
+     "x": [
+      -0.6,
+      0.8
+     ],
+     "act": [
+      "che_mat",
+      "ron"
+     ],
+     "cam": "toan",
+     "dem": true,
+     "turn": {
+      "nghe": 0,
+      "lulu": 0,
+      "ong": 0,
+      "bo": 0
+     },
+     "z": {
+      "nghe": -1.25
+     },
+     "di": {
+      "nghe": [
+       0.8,
+       2.4
+      ]
+     },
+     "sfx": [
+      [
+       "pop",
+       0
+      ],
+      [
+       "pop",
+       2
+      ],
+      [
+       "pop",
+       4
+      ]
+     ]
+    },
+    {
+     "text": "Where, oh where, oh where are you?",
+     "cast": [
+      "lulu",
+      "bo"
+     ],
+     "x": [
+      -1.1,
+      0.9
+     ],
+     "act": [
+      "tim",
+      "tim"
+     ],
+     "cam": "trung",
+     "turn": {
+      "nghe": 0,
+      "lulu": 0,
+      "ong": 0,
+      "bo": 0
+     }
+    },
+    {
+     "text": "Are you up there with the owl?",
+     "cast": [
+      "lulu"
+     ],
+     "x": [
+      -0.5
+     ],
+     "act": [
+      "chi"
+     ],
+     "cam": "toan",
+     "turn": {
+      "lulu": -0.5
+     },
+     "hoi": [
+      0.75,
+      2.0,
+      0.2
+     ],
+     "con": [
+      "cu"
+     ]
+    },
+    {
+     "cast": [
+      "lulu",
+      "nghe"
+     ],
+     "x": [
+      -0.6,
+      2.4
+     ],
+     "act": [
+      "tim",
+      "suyt"
+     ],
+     "cam": "trung",
+     "turn": {
+      "nghe": 0,
+      "lulu": 0,
+      "ong": 0,
+      "bo": 0
+     },
+     "z": {
+      "nghe": -1.25
+     },
+     "ha": {
+      "nghe": -0.3
+     },
+     "con": [
+      "cu"
+     ],
+     "break": true,
+     "beats": 4,
+     "your_turn": "Can you see Boo Boo?",
+     "sfx": [
+      [
+       "ting",
+       1
+      ],
+      [
+       "ting",
+       2
+      ]
+     ]
+    },
+    {
+     "text": "Hoo, hoo! No, he isn't here!",
+     "cast": [
+      "lulu"
+     ],
+     "x": [
+      -0.2
+     ],
+     "act": [
+      "lo_lang"
+     ],
+     "cam": "toan",
+     "con": [
+      "cu"
+     ],
+     "sfx": [
+      [
+       "toot",
+       0
+      ],
+      [
+       "toot",
+       2
+      ]
+     ]
+    },
+    {
+     "text": "Who is giggling in the log?",
+     "cast": [
+      "lulu",
+      "nghe"
+     ],
+     "x": [
+      0.2,
+      2.4
+     ],
+     "act": [
+      "chi",
+      "suyt"
+     ],
+     "cam": "trung",
+     "turn": {
+      "lulu": 0.6,
+      "nghe": -0.1
+     },
+     "z": {
+      "nghe": -1.25
+     },
+     "ha": {
+      "nghe": -0.2
+     },
+     "hoi": [
+      2.4,
+      3.15,
+      -0.2
+     ]
+    },
+    {
+     "text": "Peek-a-boo! You found me!",
+     "cast": [
+      "lulu",
+      "nghe"
+     ],
+     "x": [
+      -0.1,
+      1.9
+     ],
+     "act": [
+      "vo_tay",
+      "nhay_cao"
+     ],
+     "cam": "toan",
+     "z": {
+      "nghe": 0.5
+     },
+     "fx": [
+      "phao_giay"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ket",
+   "kind": "outro",
+   "bg": "rung_dom",
+   "lines": [
+    {
+     "text": "Little fireflies light the way,",
+     "cast": [
+      "bo",
+      "lulu",
+      "nghe",
+      "ong"
+     ],
+     "x": [
+      -3.0,
+      -1.0,
+      0.9,
+      3.0
+     ],
+     "act": [
+      "vay"
+     ],
+     "cam": "toan"
+    },
+    {
+     "text": "Hide and seek was fun today!",
+     "cast": [
+      "ong",
+      "nghe",
+      "lulu",
+      "bo"
+     ],
+     "x": [
+      -3.0,
+      -1.0,
+      0.9,
+      3.0
+     ],
+     "act": [
+      "nhay"
+     ],
+     "cam": "toan",
+     "fx": [
+      "bong_bong"
+     ]
+    },
+    {
+     "text": "Shall we play it once again?",
+     "cast": [
+      "nghe",
+      "lulu"
+     ],
+     "x": [
+      -0.9,
+      0.9
+     ],
+     "act": [
+      "suyt",
+      "vay"
+     ],
+     "cam": "trung",
+     "turn": {
+      "nghe": 0,
+      "lulu": 0,
+      "ong": 0,
+      "bo": 0
+     }
+    }
+   ]
+  }
+ ],
+ "publish": {
+  "main_keyword": "hide and seek song",
+  "titles": [
+   "Hide and Seek Song 🌳 Where Is Lulu? | Counting 1 to 10 for Toddlers | Boo Boo & Friends",
+   "Hide and Seek Song for Kids 🍄 Daddy Is Too Big to Hide! | Boo Boo & Friends",
+   "Peek-a-Boo! Hide and Seek Song in the Night Forest 🦉 | Boo Boo & Friends"
+  ],
+  "hook": "Ready, set, count! Play this hide and seek song with Boo Boo & Friends and guess who is hiding. 🌳",
+  "summary": "Boo Boo counts to ten in the forest while Lulu, Grandpa and Daddy take turns hiding. Is it a bunny by the rock? A frog in the pond? Daddy tries to hide behind a tiny mushroom, but he is much too big! Then it is Boo Boo's turn, and Lulu searches the night forest past the owl and the fireflies. Each round stops for a moment so your child can point and answer.",
+  "learn": [
+   "Counting from 1 to 10",
+   "Words for where: by the rock, in the pond, by the tree, in the log",
+   "Animals: bunny, frog and owl",
+   "Big and tiny",
+   "Taking turns in a game"
+  ],
+  "cta": "Parents: pause at each question and let your child point. When you play at home, agree on safe hiding places first, and keep cars, appliances, chests and water off limits. Subscribe to play again with Boo Boo & Friends! 💛",
+  "chapters": {
+   "mo": "Where is Lulu?",
+   "ao": "Where is Grandpa?",
+   "nam": "Daddy is too big",
+   "dem": "Boo Boo's turn to hide",
+   "ket": "Fireflies and goodbye"
+  },
+  "tags": [
+   "hide and seek song",
+   "hide and seek for kids",
+   "hide and seek song for toddlers",
+   "peek a boo song",
+   "counting song",
+   "count to 10 song",
+   "numbers song for toddlers",
+   "where is it song",
+   "guessing game for kids",
+   "finding game",
+   "forest animals for kids",
+   "frog owl bunny",
+   "big and small for kids",
+   "position words",
+   "game song for preschoolers",
+   "interactive kids song",
+   "boo boo and friends"
+  ],
+  "hashtags": [
+   "HideAndSeek",
+   "CountingSong",
+   "BooBooAndFriends"
+  ],
+  "shorts": [
+   "0:17 đến 0:38, tìm Lulu: gặp thỏ rồi mới thấy. Chữ mở đầu: \"Can you find Lulu?\"",
+   "1:19 đến 1:40, Bố nấp sau nấm tí hon. Chữ mở đầu: \"Daddy is too big!\""
+  ]
+ },
+ "shorts_video": [
+  {
+   "tu": 4,
+   "den": 8,
+   "hook": "CAN YOU FIND\nLULU?",
+   "full": "FULL SONG\nWHERE IS LULU?",
+   "title": "Can You Find Lulu? 🌳 Rock, Bunny or Bush #shorts",
+   "desc": "Lulu is hiding in the forest. Point to her before Boo Boo finds her!"
+  },
+  {
+   "tu": 20,
+   "den": 24,
+   "hook": "DADDY IS\nTOO BIG!",
+   "full": "FULL SONG\nWHERE IS LULU?",
+   "title": "Daddy Is Too Big to Hide! 🍄 Peek-a-Boo #shorts",
+   "desc": "A tiny mushroom and a very big Daddy. What can you still see?"
+  }
+ ]
+}

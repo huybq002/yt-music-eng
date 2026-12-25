@@ -53,5 +53,6 @@
   {"id": "ket", "kind": "outro", "bg": "san_khau", "lines": [
    {"text": "Sharing, sharing, it's so fun", "cast": ["ong", "me", "nghe", "lulu", "bo"], "act": "nhay", "cam": "toan", "fx": ["bong_bong"]},
    {"text": "Bye-bye, friends, go share today!", "cast": ["ong", "me", "nghe", "lulu", "bo"], "act": "vay", "cam": "toan", "fx": ["phao_giay"]}]}
- ]
+ ],
+  "shorts_video": [{"tu": 1, "den": 5, "hook": "IT'S ALL\nMINE?", "full": "FULL SONG\nSHARING SONG", "title": "It's All Mine! 🔴 Will Boo Boo Share the Ball? #shorts", "desc": "A new friend asks to play and Boo Boo says no. What would you say to Lulu?"}, {"tu": 14, "den": 18, "hook": "TWO APPLES,\nTWO FRIENDS", "full": "FULL SONG\nSHARING SONG", "title": "Two Apples, Two Friends 🍎 One for You, One for Me #shorts", "desc": "Count with Boo Boo and Lulu: one apple for you and one for me."}]
 }

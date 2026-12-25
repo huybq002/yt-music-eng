@@ -52,5 +52,6 @@
   {"id": "ket", "kind": "outro", "bg": "san_khau", "lines": [
    {"text": "Boo boo, boo boo, all gone now!", "cast": ["ong", "me", "nghe", "bo", "ba"], "act": "nhay_cao", "cam": "toan", "bang": {"nghe": 1, "bo": 1}, "fx": ["phao_giay"]},
    {"text": "Bye-bye, friends, be safe and play!", "cast": ["ong", "me", "nghe", "bo", "ba"], "act": "vay", "cam": "toan", "bang": {"nghe": 1, "bo": 1}, "fx": ["phao_giay"]}]}
- ]
+ ],
+  "shorts_video": [{"tu": 2, "den": 5, "hook": "OH NO!\nBOOM!", "full": "FULL SONG\nBOO BOO SONG", "title": "Oh No, a Boo Boo! 🩹 Mommy, Help Me Please #shorts", "desc": "Hop, hop, bump! A little fall, and Mommy is right there with a hug."}, {"tu": 13, "den": 16, "hook": "DADDY GOT\nA BOO BOO", "full": "FULL SONG\nBOO BOO SONG", "title": "Daddy Got a Boo Boo! 🔨 Who Can Help Him? #shorts", "desc": "Daddy hurts his hand fixing the garden gate. This time Boo Boo is the helper."}]
 }

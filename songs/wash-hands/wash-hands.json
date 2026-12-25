@@ -54,5 +54,6 @@
   {"id": "ket", "kind": "outro", "bg": "san_khau", "lines": [
    {"text": "Clean hands, clean hands, hip hip hooray!", "cast": ["ong", "me", "nghe", "bo", "ba"], "act": "nhay_cao", "cam": "toan", "fx": ["phao_giay"]},
    {"text": "Bye-bye, friends, wash your hands!", "cast": ["ong", "me", "nghe", "bo", "ba"], "act": "vay", "cam": "toan", "fx": ["phao_giay"]}]}
- ]
+ ],
+  "shorts_video": [{"tu": 2, "den": 6, "hook": "MUDDY HANDS!\nSTOP!", "full": "FULL SONG\nWASH HANDS", "title": "Muddy Hands, Stop! 🍌 Before the Banana #shorts", "desc": "Boo Boo is hungry and reaches for a banana with muddy hands. What comes first?"}, {"tu": 7, "den": 11, "hook": "CAN YOU\nSCRUB TOO?", "full": "FULL SONG\nWASH HANDS", "title": "Scrub, Scrub, Scrub! 🧼 Copy Boo Boo's Hands #shorts", "desc": "Palm to palm, the backs, the thumbs. Scrub along with Boo Boo."}]
 }

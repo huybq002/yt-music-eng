@@ -63,5 +63,6 @@
   {"id": "ket", "kind": "outro", "bg": "san_khau", "lines": [
    {"text": "Squeaky, squeaky, squeaky clean,", "cast": ["ong", "me", "nghe", "lulu", "bo"], "act": "nhay", "cam": "toan", "fx": ["bong_bong"]},
    {"text": "Bye-bye, friends, enjoy your bath!", "cast": ["ong", "me", "nghe", "lulu", "bo"], "act": "vay", "cam": "toan", "fx": ["phao_giay"]}]}
- ]
+ ],
+  "shorts_video": [{"tu": 1, "den": 4, "hook": "NO BATH\nFOR ME?", "full": "FULL SONG\nBATH TIME", "doc": {"4": {"cx": 0, "rong": 8.2}}, "title": "No Bath for Me! 🛁 Muddy Boo Boo Runs Away #shorts", "desc": "Boo Boo loves the mud, until Mommy says it is bath time. Can you say \"No, no, no\" with him?"}, {"tu": 18, "den": 21, "hook": "WHAT IS IN\nTHE TUB?", "full": "FULL SONG\nBATH TIME", "title": "What Is in the Tub? 🦆 Duck, Boat and Ball #shorts", "desc": "Quack, toot, boing! Guess the bath toy and name its color: yellow, blue or red."}]
 }
