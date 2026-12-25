@@ -6,6 +6,7 @@ const { spawn, execFileSync } = require('child_process');
 const { createRequire } = require('module');
 let pw; for (const r of [require, createRequire(path.join(process.cwd(), 'x.js'))]) { try { pw = pw || r('playwright'); } catch (e) {} }
 if (!pw) { console.error('LỖI: thiếu Playwright. Chạy: npm install playwright && npx playwright install chromium'); process.exit(1); }
+const Q = process.env.HD === '1' || ['--stills', '--at', '--thumb', '--logo'].some(f => process.argv.includes(f)) && process.env.HD !== '0' ? 1 : 4 / 3;   // video mặc định 2K (2560x1440); HD=1 thì 1080p
 const FPS = 30, file = process.argv.slice(2).find(a => a.endsWith('.json')), has = f => process.argv.includes(f);
 if (!file) { console.error('Dùng: node render.cjs <song.json> [--stills|--thumb]'); process.exit(1); }
 (async () => {
@@ -24,7 +25,7 @@ if (!file) { console.error('Dùng: node render.cjs <song.json> [--stills|--thumb
   const page = async () => {
     const p = await (await launch()).newPage(), errs = []; p.on('pageerror', e => errs.push(e.message));
     await p.route('**/*', r => { const u = new URL(r.request().url()).pathname; if (u === '/') return r.fulfill({ contentType: 'text/html', body: html }); return files[u] && fs.existsSync(files[u]) ? r.fulfill({ path: files[u], contentType: u.endsWith('.js') ? 'text/javascript' : u.endsWith('.png') ? 'image/png' : 'font/woff2' }) : r.fulfill({ status: 404 }); });
-    await p.goto('http://nghe.localhost/' + (process.env.SCALE3D ? '?scale=' + process.env.SCALE3D : ''));
+    await p.goto(`http://nghe.localhost/?q=${Q}&scale=${process.env.SCALE3D || (Q > 1 ? Q : .8)}`);
     for (let i = 0; !(await p.evaluate(() => window.ok)); i++) { if (errs.length || i > 300) throw new Error('mã vẽ lỗi: ' + (errs.join('; ') || 'quá 30 giây')); await new Promise(r => setTimeout(r, 100)); }
     await p.evaluate(x => { window.T = x; }, T); return p;
   };

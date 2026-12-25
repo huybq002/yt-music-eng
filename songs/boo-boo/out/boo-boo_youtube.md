@@ -4,23 +4,23 @@ Video: `boo-boo.mp4`
 
 ## Tiêu đề
 
-1. **Nên dùng.** (81 ký tự)
+1. **Nên dùng.** (86 ký tự)
 
    ```text
    Boo Boo Song 🩹 Wash, Pat, Bandage, Kiss! | Healthy Habits for Kids | Boo Boo & Friends
    ```
-2. (59 ký tự)
+2. (64 ký tự)
 
    ```text
    Ouch, Ouch, My Hand! 🐃 Boo Boo Song for Kids | Boo Boo & Friends
    ```
-3. (58 ký tự)
+3. (63 ký tự)
 
    ```text
    All Better Now! 💕 Boo Boo Song for Toddlers | Boo Boo & Friends
    ```
 
-## Mô tả (2067/5000 ký tự)
+## Mô tả (2071/5000 ký tự)
 
 ```text
 Sing the Boo Boo Song with Boo Boo & Friends! Wash, pat, bandage, kiss, and it's all better! 🩹
@@ -84,7 +84,7 @@ Bye-bye, friends, be safe and play!
 #BooBooSong #KidsSongs #NurseryRhymes
 ```
 
-## Tag (400/500 ký tự)
+## Tag (407/500 ký tự)
 
 ```text
 boo boo song, boo boo song for kids, boo boo song for toddlers, ouch song, i got a boo boo, getting hurt song, first aid song for kids, bandage song, healthy habits song, healthy habits for kids, safety songs for kids, good habits song, preschool songs, kindergarten songs, toddler songs, kids songs, nursery rhymes, sing along songs for kids, family songs for kids, boo boo and friends

@@ -4,23 +4,23 @@ Video: `wash-hands.mp4`
 
 ## Tiêu đề
 
-1. **Nên dùng.** (84 ký tự)
+1. **Nên dùng.** (89 ký tự)
 
    ```text
    Wash Your Hands Song 🧼 Scrub, Scrub, Scrub! | Healthy Habits for Kids | Boo Boo & Friends
    ```
-2. (66 ký tự)
+2. (71 ký tự)
 
    ```text
    Oh No, Muddy Hands! 🐃 Wash Your Hands Song for Kids | Boo Boo & Friends
    ```
-3. (65 ký tự)
+3. (70 ký tự)
 
    ```text
    Bye-Bye Germs! 🫧 Wash Your Hands Song for Toddlers | Boo Boo & Friends
    ```
 
-## Mô tả (2183/5000 ký tự)
+## Mô tả (2187/5000 ký tự)
 
 ```text
 Sing along to the Wash Your Hands Song with Boo Boo & Friends! Scrub, scrub, scrub, and bye-bye germs! 🧼
@@ -86,7 +86,7 @@ Bye-bye, friends, wash your hands!
 #WashYourHands #KidsSongs #NurseryRhymes
 ```
 
-## Tag (453/500 ký tự)
+## Tag (460/500 ký tự)
 
 ```text
 wash your hands song, wash your hands, hand washing song, hand washing song for kids, wash your hands song for kids, washing hands song for toddlers, how to wash your hands for kids, healthy habits song, healthy habits for kids, good habits song, germs song for kids, scrub scrub scrub, wash hands before eating, preschool songs, kindergarten songs, toddler songs, kids songs, nursery rhymes, sing along songs for kids, boo boo and friends

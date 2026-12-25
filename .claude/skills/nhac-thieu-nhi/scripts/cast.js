@@ -66,7 +66,7 @@ function makeHand(k) {   // ngón chỉ +y, lòng bàn tay quay về +z, ngón c
   g.scrape = grp([[-.035, .035], [.005, .005], [.045, -.025]].map(([x, y]) => pill(red, [x * .7, y * .7, .091], .007, .038, [0, 0, -.7])));
   g.bandage = grp(rbox(tape, [0, 0, 0], [.32, .095, .2], .045), rbox(pad, [0, 0, .092], [.12, .08, .03], .012), ...[-.11, .11].map(x => ball('#fff3da', [x, 0, .102], [.012, .012, .006])));
   g.scrape.visible = g.bandage.visible = false; g.add(g.scrape, g.bandage);
-  g.dirt = grp([[.005, .068, .083, .036], [.05, .056, .079, .024], [-.045, .05, .08, .022], [-.03, .16, .028, .034], [.035, .2, .022, .03], [.02, .03, -.066, .07], [-.07, .07, -.05, .045], [.16, .05, .03, .03]].map(([x, y, z, r]) => ball(MUD, [x, y, z], [r * 1.1, r * .9, r * (z > .07 ? .55 : .3)])));   // ba cục đầu: một mảng bùn nổi trên lòng bàn tay, tránh đệm hồng
+  g.dirt = grp([[.005, .078, .08, .05], [.072, .05, .074, .036], [-.07, .042, .076, .038], [-.034, .17, .036, .034], [.036, .19, .034, .03], [.02, .03, -.066, .07], [-.07, .07, -.05, .045], [.16, .05, .03, .03]].map(([x, y, z, r]) => ball(MUD, [x, y, z], [r * 1.1, r * .9, r * (z > .07 ? .55 : .3)])));   // ba cục đầu: một mảng bùn nổi trên lòng bàn tay, tránh đệm hồng
   const N = 90, f = g.foam = new THREE.InstancedMesh(BUB, SOAP, N), M = new THREE.Matrix4(); f.castShadow = f.receiveShadow = true; f.frustumCulled = false; g.foamN = N;
   for (let i = 0; i < N; i++) { const y = 1 - 2 * rnd(i + 3), a = i * 2.4, q = sqrt(1 - y * y), R = .9 + .3 * rnd(i + 50), r = .016 + .045 * rnd(i + 9) ** 2.2; M.makeScale(r, r, r).setPosition(cos(a) * q * .15 * R, .06 + y * .19 * R, sin(a) * q * .105 * R); f.setMatrixAt(i, M); }
   g.add(g.dirt, f); return g;

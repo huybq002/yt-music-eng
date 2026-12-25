@@ -4,23 +4,23 @@ Video: `sharing.mp4`
 
 ## Tiêu đề
 
-1. **Nên dùng.** (85 ký tự)
+1. **Nên dùng.** (90 ký tự)
 
    ```text
    Sharing Is Caring Song 🤝 Take Turns and Share! | Good Manners for Kids | Boo Boo & Friends
    ```
-2. (63 ký tự)
+2. (68 ký tự)
 
    ```text
    No, It's Mine! 🔴 Sharing Is Caring Song for Kids | Boo Boo & Friends
    ```
-3. (76 ký tự)
+3. (81 ký tự)
 
    ```text
    One for You, One for Me 🍎 Sharing Is Caring Song for Toddlers | Boo Boo & Friends
    ```
 
-## Mô tả (1937/5000 ký tự)
+## Mô tả (1926/5000 ký tự)
 
 ```text
 Sing the Sharing Is Caring Song with Boo Boo & Friends! Share, take turns and be a good friend. 🤝
@@ -84,7 +84,7 @@ Bye-bye, friends, go share today!
 #SharingIsCaring #KidsSongs #NurseryRhymes
 ```
 
-## Tag (410/500 ký tự)
+## Tag (417/500 ký tự)
 
 ```text
 sharing is caring song, sharing is caring, sharing song for kids, sharing song for toddlers, take turns song, taking turns for kids, good manners song, friendship song for kids, social skills for toddlers, kindness song for kids, good habits song, preschool songs, kindergarten songs, toddler songs, kids songs, nursery rhymes, sing along songs for kids, family songs for kids, boo boo and friends

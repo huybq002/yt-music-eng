@@ -5,7 +5,7 @@ description: Làm video nhạc thiếu nhi hoạt hình 3D kiểu đồ chơi (k
 
 # Nhạc thiếu nhi
 
-Video ngang 1920×1080, hoạt hình 3D kiểu đồ chơi dựng bằng code (three.js): nhân vật giống hệt nhau ở mọi tập, nhún
+Video ngang 2K (2560×1440, hình 3D dựng đúng từng điểm ảnh), hoạt hình 3D kiểu đồ chơi dựng bằng code (three.js): nhân vật giống hệt nhau ở mọi tập, nhún
 đúng phách, bàn tay làm được động tác thật, không tốn tiền tạo ảnh. Dàn nhân vật mặc định là **gia đình Nghé** (trâu con): `nghe`, `me`, `bo`, `ba`, `ong`; bạn của Nghé: `lulu`.
 
 Repo này làm bài **tiếng Anh**: `lang: "en"`, lời viết thẳng bằng tiếng Anh; trao đổi với người dùng bằng tiếng Việt.
@@ -33,7 +33,7 @@ Dừng cho người dùng duyệt sau bước 1 và bước 4: sửa lời và �
    - Bản họ thích mà hát sai hoặc sót câu: sửa json theo đúng lời đã hát rồi `sing.py <bài>.json --file bản-đó.wav`. Lệnh này cũng
      dùng cho bài có sẵn từ Gemini / Suno (`prompt.py` viết prompt).
    - Giọng đọc theo nhịp (chỉ khi được yêu cầu): `sing.py --instrumental` rồi `audio.py`. Edge TTS không có giấy phép thương mại rõ ràng.
-6. **Dựng.** `node scripts/render.cjs <bài>.json` → `out/<bài>.mp4` (chạy nền; máy 4 nhân không có card đồ họa mất khoảng 22 phút cho bài 2 phút 17; máy có card: đặt `GPU=1`). File gốc khoảng 137 MB (tải lên YouTube dùng file này); GitHub chặn trên 100 MB nên bản đưa lên repo nén lại: `ffmpeg -i vao.mp4 -c:v libx264 -crf 25 -preset medium -c:a copy -movflags +faststart ra.mp4`.
+6. **Dựng.** `node scripts/render.cjs <bài>.json` → `out/<bài>.mp4` ở 2K; thêm `HD=1` trước lệnh thì ra 1080p, nhanh gần gấp đôi (chạy nền; máy 4 nhân không có card đồ họa mất khoảng 22 phút cho bài 2 phút 17; máy có card: đặt `GPU=1`). File gốc khoảng 137 MB (tải lên YouTube dùng file này); GitHub chặn trên 100 MB nên bản đưa lên repo nén lại: `ffmpeg -i vao.mp4 -vf scale=1920:-2:flags=lanczos -c:v libx264 -crf 25 -preset medium -c:a copy -movflags +faststart ra.mp4`.
 7. **Kiểm tra.** `python scripts/qa.py <bài>.json`. Sửa hết `LỖI`, xem contact sheet. Bạn không nghe được âm thanh, nên
    nhờ người dùng nghe thử và đừng khẳng định nhạc đã hay.
 **Góc nhìn của bé (bắt buộc, người dùng đã duyệt).** Trước khi dựng, đóng vai bé 2 tuổi xem ảnh stills và kiểm đủ 6 điểm:

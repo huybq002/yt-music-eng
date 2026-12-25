@@ -4,23 +4,23 @@ Video: `brush-teeth.mp4`
 
 ## Tiêu đề
 
-1. **Nên dùng.** (85 ký tự)
+1. **Nên dùng.** (90 ký tự)
 
    ```text
    Brush Your Teeth Song 🪥 Brush, Brush, Brush! | Healthy Habits for Kids | Boo Boo & Friends
    ```
-2. (66 ký tự)
+2. (71 ký tự)
 
    ```text
    Oh No, Sugar Bugs! 🍪 Brush Your Teeth Song for Kids | Boo Boo & Friends
    ```
-3. (64 ký tự)
+3. (69 ký tự)
 
    ```text
    Shiny Smile! ✨ Brush Your Teeth Song for Toddlers | Boo Boo & Friends
    ```
 
-## Mô tả (2210/5000 ký tự)
+## Mô tả (2214/5000 ký tự)
 
 ```text
 Sing along to the Brush Your Teeth Song with Boo Boo & Friends! Brush, brush, brush, and smile so bright! 🪥
@@ -85,7 +85,7 @@ Night, night, friends, sweet dreams to you!
 #BrushYourTeeth #KidsSongs #NurseryRhymes
 ```
 
-## Tag (438/500 ký tự)
+## Tag (445/500 ký tự)
 
 ```text
 brush your teeth song, brush your teeth, toothbrush song, tooth brushing song, brush your teeth song for kids, brushing teeth song for toddlers, how to brush your teeth for kids, healthy habits song, healthy habits for kids, good habits song, bedtime routine song, dental health for kids, brush brush brush, sugar bugs song, preschool songs, kindergarten songs, toddler songs, kids songs, nursery rhymes, boo boo and friends

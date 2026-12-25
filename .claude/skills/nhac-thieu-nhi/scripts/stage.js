@@ -2,7 +2,8 @@
 import { THREE, SET, PROP, ACT, CAST, FACE, makeChar, poseChar, makeGerm, viseme, bubble, ball, cyl, star, mat, grp, tex, rnd, ease, lerp } from '/world.js';
 import { logo } from '/logo.js';
 const { sin, cos, abs, max, min, sqrt, PI } = Math, W = 1920, H = 1080, TAU = PI * 2;
-const R3 = +(new URLSearchParams(location.search).get('scale') || .8);      // cỡ hình 3D so với 1920x1080; chữ luôn nét đủ
+const QS = new URLSearchParams(location.search), Q = +(QS.get('q') || 1);      // cỡ khung xuất: 1 = 1080p, 4/3 = 2K; mọi toạ độ vẽ vẫn tính theo 1920x1080
+const R3 = +(QS.get('scale') || .8);      // cỡ hình 3D so với 1920x1080; chữ luôn nét đủ
 const gl = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true });
 gl.setSize(W * R3, H * R3); gl.shadowMap.enabled = true; gl.shadowMap.type = THREE.PCFShadowMap;
 const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(30, W / H, .5, 60);
@@ -157,7 +158,7 @@ function pose3d(L, t, b) {
 }
 
 // ---------- chữ ----------
-const cv = document.querySelector('canvas'), g = cv.getContext('2d'); cv.width = W; cv.height = H;
+const cv = document.querySelector('canvas'), g = cv.getContext('2d'); cv.width = Math.round(W * Q); cv.height = Math.round(H * Q); g.scale(Q, Q);
 const F = s => `800 ${s}px Baloo`;
 const text = (s, x, y, size, fill, stroke, w = size * .22) => { g.font = F(size); g.lineJoin = 'round'; if (stroke) { g.strokeStyle = stroke; g.lineWidth = w; g.strokeText(s, x, y); } g.fillStyle = fill; g.fillText(s, x, y); };
 const PAL = { doan: '#ffd23f', dk: '#ff8fc0', outro: '#8be8ff', intro: '#ffd23f' };
