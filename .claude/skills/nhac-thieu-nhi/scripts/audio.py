@@ -53,6 +53,39 @@ def find_beat(x, bpm=None):
     return bpm, (fit(bpm, low)[1] + n / 2 / SR) % (60 / bpm)                  # khung phân tích lấy tâm ở giữa cửa sổ
 
 
+def beat_times(x, bpm):
+    """Giây của từng phách, bám theo nhạc: bài do máy hát nhanh chậm chút ít chứ không đều tăm tắp như bpm đã đặt."""
+    hop, n = 480, 2048
+    k = (len(x) - n) // hop
+    win = np.hanning(n)
+    mag = np.log1p(20 * np.abs(np.fft.rfft(np.stack([x[i * hop:i * hop + n] * win for i in range(k)]), axis=1)[:, :400]))
+    env = 0
+    for m in (mag, mag[:, :7]):
+        y = np.maximum(0, np.diff(m, axis=0)).sum(1)
+        y = np.maximum(0, y - np.convolve(y, np.ones(50) / 50, "same"))
+        env = env + y / (y.std() or 1)
+    p = 6000 / bpm                                          # số khung 10 ms mỗi phách
+    score, back = env.copy(), np.full(len(env), -1)
+    for t in range(int(p / 2) + 1, len(env)):
+        r = np.arange(max(0, t - int(2 * p)), t - int(p / 2))
+        v = score[r] - 100 * np.log((t - r) / p) ** 2
+        j = int(np.argmax(v))
+        score[t] += v[j]
+        back[t] = r[j]
+    i = len(env) - int(p) + int(np.argmax(score[-int(p):]))
+    out = []
+    while i >= 0:
+        out.append(round(i * .01 + n / 2 / SR, 3))
+        i = back[i]
+    out = out[::-1]
+    step = float(np.median(np.diff(out)))
+    while out[0] - step > 0:
+        out.insert(0, round(out[0] - step, 3))
+    while out[-1] + step < len(x) / SR + step:
+        out.append(round(out[-1] + step, 3))
+    return out
+
+
 def read_lrc(path):
     rows = [(int(m) * 60 + float(s), t.strip()) for m, s, t in
             re.findall(r"^\[(\d+):(\d+(?:\.\d+)?)\](.*)$", path.read_text(encoding="utf-8"), re.M)]
@@ -229,12 +262,13 @@ def add_sfx(mix, lines, times, bpm):
 
 
 # ---------- sắp lại bài hát: rút mở đầu, chèn khoảng cho bé làm theo ----------
-def arrange(song, lines, x, rows_at, bpm, off):
+def arrange(song, lines, x, rows_at, bpm, beats):
     """x: tiếng stereo gốc; rows_at: (đầu, cuối, chữ) của các câu hát theo giờ gốc. Trả (tiếng mới, mốc của mọi câu)."""
     b = 60 / bpm
     words = [l["text"] for l in lines if not l.get("break")]
     first = next((ws[0][1] for _, _, ws in rows_at if ws), 0)
-    cut = max(0, int((first - 2) // (4 * b))) * 4 * b if song.get("short_intro") else 0   # cắt nguyên ô nhịp, hát vào sau 2 giây trở lên
+    early = sum(t <= first - 2 for t in beats)              # cắt nguyên ô nhịp, hát vào sau 2 giây trở lên
+    cut = beats[(early - 1) // 4 * 4] - beats[0] if song.get("short_intro") and early else 0
     pieces, times, pos, added, j = [], [], cut, 0.0, -1
     fade, sang = int(.012 * SR), 0.0          # sang: giây (gốc) chữ cuối cùng đã hát
 
@@ -253,29 +287,36 @@ def arrange(song, lines, x, rows_at, bpm, off):
             continue
         j += 1
         a, z, ws = rows_at[j]
-        if ln.get("copy"):       # máy hát sót câu này: chép đoạn cùng lời đã hát rõ ở trên, chèn trước câu kế
+        if ln.get("copy") == "thay":   # hát dở câu này: bỏ đoạn hát dở, thay bằng cả cảnh cùng lời đã hát đủ (không thì nghe lặp, vấp)
             a0, z0, ws0 = rows_at[words.index(ln["text"])]
-            s0, n = ws0[0][1] - .02, max(1, round((z0 - a0) / (4 * b))) * 4 * b
-            after_a, _, after_ws = rows_at[j + 1]
-            p = s0 + math.floor(((after_ws[0][1] if after_ws else after_a) - .1 - s0) / b) * b   # cùng vị trí trong phách
-            start = p - cut + added
+            start = a - cut + added
             times[-1] = (times[-1][0], start, times[-1][2])
-            pieces += [take(pos, p), take(s0, s0 + n)]
-            pos, added = p, added + len(pieces[-1]) / SR
-            times.append((start, after_a - cut + added, [[w, round(t - s0 + start, 3), round(min(e - s0, n) + start, 3)] for w, t, e in ws0]))
+            pieces += [take(pos, a), take(a0, z0)]
+            pos = rows_at[j + 1][0]
+            n = len(pieces[-1]) / SR
+            added = start + n - pos + cut
+            times.append((start, start + n, [[w, round(t - a0 + start, 3), round(e - a0 + start, 3)] for w, t, e in ws0]))
+            continue
+        if ln.get("copy"):       # máy hát sót câu này: chép cả cảnh cùng lời đã hát rõ ở trên, chèn đúng chỗ cắt cảnh trước câu kế
+            a0, z0, ws0 = rows_at[words.index(ln["text"])]
+            after_a = rows_at[j + 1][0]
+            start = after_a - cut + added
+            times[-1] = (times[-1][0], start, times[-1][2])
+            pieces += [take(pos, after_a), take(a0, z0)]
+            pos, added = after_a, added + len(pieces[-1]) / SR
+            times.append((start, after_a - cut + added, [[w, round(t - a0 + start, 3), round(e - a0 + start, 3)] for w, t, e in ws0]))
             continue
         if pending:
-            p = off + math.floor((a - off) / b) * b          # chèn đúng phách, sau chữ cuối của câu trước
-            p = p if p >= sang - .35 else a
+            p = a                                            # chỗ cắt cảnh: đúng phách và sau chữ cuối của câu trước
             start = p - cut + added
             if times:
                 times[-1] = (times[-1][0], start, times[-1][2])
             pieces.append(take(pos, p))
             pos = p
             for br in pending:
-                n = br["beats"] * b
-                m = max(0, math.floor((first - .1 - off - n) / b))   # mượn đoạn nhạc dạo ngay trước câu hát đầu
-                seg = take(off + m * b, off + m * b + n)
+                k = br["beats"]                              # mượn đoạn nhạc dạo ngay trước câu hát đầu
+                m = max([i for i in range(len(beats) - k) if beats[i + k] <= first - .1], default=0)
+                seg = take(beats[m], beats[m + k])
                 pieces.append(seg)
                 times.append((start, start + len(seg) / SR, []))
                 start += len(seg) / SR
@@ -428,14 +469,15 @@ def from_file(song, lines, f):
     for ln, a, z, row in zip(lines, ts, ts[1:], (r[1] for r in rows)):
         marks = [(int(m) * 60 + float(s), w) for m, s, w in re.findall(r"<(\d+):([\d.]+)>(\S+)", row)]    # lrc do sing.py ghi: giờ từng chữ
         if marks and [w for _, w in marks] == ln["text"].split():
-            ends = [t for t, _ in marks[1:]] + [min(z, marks[-1][0] + 1.2)]
+            last = re.search(r">\S+ <(\d+):([\d.]+)>\s*$", row)          # sing.py ghi thêm giây chữ cuối hát xong
+            ends = [t for t, _ in marks[1:]] + [int(last[1]) * 60 + float(last[2]) if last else min(z, marks[-1][0] + 1.2)]
             out.append((a, z, [[w, round(t, 3), round(min(e, t + 1.2), 3)] for (t, w), e in zip(marks, ends)]))
             continue
         sung = min(z - .1, a + max(2.0, .75 * len(ln["text"].split()) * 60 / bpm))
         out.append((a, z, spread(ln["text"], a, sung) if ln["text"] else []))
     if not (song.get("short_intro") or song.get("sfx") or len(every) != len(lines)):
         return bpm, off, total, out, x
-    y, out = arrange(song, every, read_stereo(src), out, bpm, off)
+    y, out = arrange(song, every, read_stereo(src), out, bpm, beat_times(x, bpm))
     out[-1] = (out[-1][0], len(y) / SR, out[-1][2])
     if song.get("sfx"):
         y = add_sfx(y, every, out, bpm)
@@ -454,11 +496,12 @@ def main(path):
     src = str(f.parent / song["audio"]) if song.get("audio") and mix.ndim == 1 else str(raw)   # giữ stereo của bài hát gốc
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", src, "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", str(SR), "-ac", "2",
                     str(build / "mix.wav")], check=True)
+    beats = beat_times(read_audio(build / "mix.wav"), bpm) if song.get("audio") else None
     for ln, (a, z, ws) in zip(lines, times):
         ln.update(start=round(a, 3), end=round(z, 3), words=ws)
     (build / "timeline.json").write_text(json.dumps(
         {"title": song["title"], "logo": song.get("logo", ""), "bpm": bpm, "offset": off, "dur": round(total, 3),
-         "draft_voice": not (song.get("audio") or song.get("music")), "lines": lines}, ensure_ascii=False, indent=1), encoding="utf-8")
+         "beats": beats, "draft_voice": not (song.get("audio") or song.get("music")), "lines": lines}, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"XONG: {len(lines)} câu, {total:.1f} giây, {bpm} BPM")
 
 

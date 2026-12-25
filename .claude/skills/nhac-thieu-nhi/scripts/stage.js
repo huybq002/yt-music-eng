@@ -194,9 +194,14 @@ function iris(q, c) { // chuyển cảnh: vòng tròn khép/mở; q = 0 kín, 1 
   if (q >= 1) return; const r = 1150 * ease(q); g.fillStyle = c; g.beginPath(); g.rect(0, 0, W, H); g.arc(W / 2, H * .46, r, 0, TAU, true); g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 22; g.beginPath(); g.arc(W / 2, H * .46, r, 0, TAU); g.stroke();
 }
 let ready;
-function prep(T) { if (ready === T) return; ready = T; T.lines.forEach((L, i) => { L.i = i; L.b0 = (L.start - T.offset) * T.bpm / 60; }); }
+const nhip = (T, t) => { // số phách tại giây t; bài hát thật thì bám từng phách đo được, không tính đều theo bpm
+  const B = T.beats; if (!B) return (t - T.offset) * T.bpm / 60;
+  let a = 0, z = B.length - 1; while (z - a > 1) { const m = (a + z) >> 1; if (B[m] <= t) a = m; else z = m; }
+  return a + (t - B[a]) / (B[z] - B[a]);
+};
+function prep(T) { if (ready === T) return; ready = T; T.lines.forEach((L, i) => { L.i = i; L.b0 = nhip(T, L.start); }); }
 window.frame = (T, t, q = .93) => {
-  prep(T); const i = max(0, T.lines.findLastIndex(L => t >= L.start)), L = T.lines[i], next = T.lines[i + 1], b = (t - T.offset) * T.bpm / 60;
+  prep(T); const i = max(0, T.lines.findLastIndex(L => t >= L.start)), L = T.lines[i], next = T.lines[i + 1], b = nhip(T, t);
   try { pose3d(L, t, b); } catch (e) { throw new Error(`đoạn '${L.section}', câu '${L.text}': ${e.message}`); }
   draw(); g.imageSmoothingQuality = 'high'; g.drawImage(gl.domElement, 0, 0, W, H); overlay(T, L, t, b);
   const D = .3, o = L.wipe && t - L.start < D ? (t - L.start) / D : 1, z = next?.wipe && L.end - t < D ? (L.end - t) / D : 1;

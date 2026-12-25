@@ -39,7 +39,7 @@
   {"id": "dk2", "kind": "dk", "bg": "phong_bep", "lines": [
    {"text": "Share, share, you can share", "cast": ["nghe", "lulu"], "act": ["dua", "xin"], "cam": "trung", "vat": [{"do": "tao", "tu": "nghe", "den": "lulu", "at": [0.3, 0.75], "cao": 0.22}], "ban": false, "sfx": [["ting", 6.0]]},
    {"text": "First your turn and then my turn", "cast": ["nghe", "lulu"], "act": ["xin", "dua"], "cam": "toan", "vat": [{"do": "tao", "tu": "lulu", "den": "nghe", "at": [0.4, 0.85], "cao": 0.22}], "ban": false, "sfx": [["ting", 6.8]]},
-   {"text": "Sharing is caring, yes it is", "cast": ["nghe", "lulu"], "act": ["dua", "xin"], "cam": "trung", "vat": [{"do": "tao", "tu": "nghe", "den": "lulu", "at": [0.2, 0.65], "cao": 0.22}], "ban": false, "fx": ["tim"], "sfx": [["ting", 5.2]], "copy": true},
+   {"text": "Sharing is caring, yes it is", "cast": ["nghe", "lulu"], "act": ["dua", "xin"], "cam": "trung", "vat": [{"do": "tao", "tu": "nghe", "den": "lulu", "at": [0.2, 0.65], "cao": 0.22}], "ban": false, "fx": ["tim"], "sfx": [["ting", 5.2]], "copy": "thay"},
    {"text": "Happy, happy, you and me!", "cast": ["nghe", "lulu"], "act": ["nhay", "nhay"], "cam": "toan", "ban": false, "fx": ["bong_bong"]}]},
   {"id": "khoi", "bg": "phong_choi", "lines": [
    {"text": "Daddy brings a box of blocks", "cast": ["nghe", "lulu", "bo"], "act": ["vay", "vay", "cam_do"], "cam": "toan", "vao": "bo", "vat": [{"do": "khoi", "o": "bo", "co": 1.5}], "hat": ["bo"]},

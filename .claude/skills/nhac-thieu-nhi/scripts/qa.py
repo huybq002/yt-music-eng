@@ -22,6 +22,15 @@ if not any(n >= 3 for n in Counter(t.lower() for t in texts).values()):
 first = next((l["start"] for l in T["lines"] if l["words"]), 99)
 if first > 8:
     err.append(f"lời đầu tiên ở giây {first:.1f}, cần trước giây 8")
+sang = 0.0                                        # cắt cảnh phải nằm giữa hai câu hát, không xa tiếng hát kế
+for l in T["lines"]:
+    if T.get("beats") and l["words"]:
+        cho = l["words"][0][1] - l["start"]
+        if l["start"] < sang - .02:
+            err.append(f"cắt cảnh khi đang hát, giây {l['start']:.1f} (trước '{l['text']}')")
+        if cho < 0 or cho > 1.2:
+            warn.append(f"'{l['text']}': chữ đầu cách lúc đổi cảnh {cho:.1f}s, xem lại mốc giờ")
+        sang = l["words"][-1][2]
 for l in T["lines"]:
     if l["end"] - l["start"] > 8.1:
         warn.append(f"cảnh '{l['text'] or l['section']}' dài {l['end'] - l['start']:.1f}s, nên đổi cảnh trong 8s")

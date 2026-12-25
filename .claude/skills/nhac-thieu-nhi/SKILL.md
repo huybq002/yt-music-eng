@@ -30,6 +30,9 @@ Dừng cho người dùng duyệt sau bước 1 và bước 4: sửa lời và �
    marimba. Đây là kiểu nhạc và giọng người dùng đã chọn, đừng đổi nếu họ không yêu cầu. Lệnh tạo 3 bản, tự chấm bằng nhận dạng
    giọng nói, báo câu nào bị bỏ sót, chọn bản đúng lời nhất, ghi mp3 + mốc giờ từng chữ. Rồi chạy lại `audio.py`.
    - **Gửi mp3 cho người dùng nghe trước khi dựng.** Không ưng thì đổi `--seed`. Mỗi bản khoảng 3 phút (4 nhân, 16 GB RAM).
+   - **Mốc giờ bài tiếng Anh do ép khớp chữ (CTC) đo, không dùng giờ của Whisper** (với giọng hát nó sớm hơn thật cả giây, cảnh và phụ đề
+     chạy trước tiếng hát). Đo lại bài có sẵn: `sing.py <bài>.json --retime`. Cảnh đổi ở phách ngay trước câu hát; nhân vật nhún theo
+     phách đo được vì nhạc máy hát không đều tuyệt đối. Câu hát sót: `"copy": true` (không hát) hoặc `"copy": "thay"` (hát dở).
    - Bản họ thích mà hát sai hoặc sót câu: sửa json theo đúng lời đã hát rồi `sing.py <bài>.json --file bản-đó.wav`. Lệnh này cũng
      dùng cho bài có sẵn từ Gemini / Suno (`prompt.py` viết prompt).
    - Giọng đọc theo nhịp (chỉ khi được yêu cầu): `sing.py --instrumental` rồi `audio.py`. Edge TTS không có giấy phép thương mại rõ ràng.
