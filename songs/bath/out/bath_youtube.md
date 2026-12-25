@@ -38,11 +38,11 @@ Parents: sing it at your next bath and let your child point to each part before 
 
 Chapters:
 0:00 Muddy play time
-0:27 Splish, splash, bath time fun
-0:44 Wash my hair and ears
-0:57 Bubble beard and bath toys
-1:40 Shake, shake, towel time
-1:58 Uh-oh, Daddy is muddy!
+0:29 Splish, splash, bath time fun
+0:46 Wash my hair and ears
+0:59 Bubble beard and bath toys
+1:43 Shake, shake, towel time
+2:00 Uh-oh, Daddy is muddy!
 
 Lyrics:
 Splish, splash, mud is fun!

@@ -38,10 +38,10 @@ Parents: after the song, pick one toy and practise together. Say "my turn", coun
 
 Chapters:
 0:00 Boo Boo's red ball
-0:37 Share, share, take turns
-0:58 One apple for you
-1:38 Building blocks together
-1:51 The whole family shares
+0:35 Share, share, take turns
+0:56 One apple for you
+1:34 Building blocks together
+1:47 The whole family shares
 
 Lyrics:
 I have a big red ball

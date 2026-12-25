@@ -20,7 +20,7 @@ Video: `boo-boo.mp4`
    All Better Now! 💕 Boo Boo Song for Toddlers | Boo Boo & Friends
    ```
 
-## Mô tả (2071/5000 ký tự)
+## Mô tả (2052/5000 ký tự)
 
 ```text
 Sing the Boo Boo Song with Boo Boo & Friends! Wash, pat, bandage, kiss, and it's all better! 🩹
@@ -39,10 +39,9 @@ Parents: for a small graze, rinse it gently with clean water, pat it dry and cov
 Chapters:
 0:00 Playtime
 0:29 Wash, pat, bandage, kiss
-0:53 Daddy's boo boo
-1:12 Baby Buffalo helps Daddy
-1:34 Little helper
-1:44 The whole family sings
+0:52 Daddy's boo boo
+1:13 Baby Buffalo helps Daddy
+1:43 The whole family sings
 
 Lyrics:
 Baby Buffalo runs and jumps all day
