@@ -38,10 +38,10 @@ Parents: brush twice a day with fluoride toothpaste for about two minutes, help 
 
 Chapters:
 0:00 Cookie time
-0:27 Brush, brush, brush!
-0:54 Grandpa's turn
-1:10 Show Grandpa how
-1:32 Morning and night
+0:25 Brush, brush, brush!
+0:51 Grandpa's turn
+1:08 Show Grandpa how
+1:30 Morning and night
 1:47 The whole family brushes
 
 Lyrics:

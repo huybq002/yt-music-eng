@@ -41,8 +41,8 @@ Chapters:
 0:29 Scrub, scrub, scrub!
 0:55 Daddy's turn
 1:12 6 steps to clean hands
-1:35 Banana time
-1:49 The whole family scrubs
+1:36 Banana time
+1:48 The whole family scrubs
 
 Lyrics:
 Baby Buffalo plays in the mud
