@@ -258,6 +258,7 @@ export const ACT = {
   nhay: b => { const s = sin(b * PI / 1); return { R: [1.02, 1.3 + .3 * s, .42, 0, 0, -.35], L: [-1.02, 1.3 - .3 * s, .42, 0, 0, .35], y: .14 * bn(b), roll: .09 * s, legs: s, face: 'cuoi' }; },
   vay: b => ({ R: [1.04, 1.5, .45, 0, 0, -.25 + .4 * sin(b * PI)], L: [-.62, .62, .16, PI - .2, 0, -.25], y: .04 * bn(b), roll: .04 * sin(b * PI / 2), face: 'vui' }),
   vo_tay: b => { const o = .1 + .26 * bn(b); return { R: [o, 1.12, .66, -.35, -PI / 2, 0], y: .05 * bn(b), roll: .04 * sin(b * PI / 2), face: 'cuoi' }; },
+  lon: (b, u) => { const k = ease(u * 1.6); return { R: mix([.42, .78, .66, .5, 0, -.2], [1.12, 1.84, .4, 0, 0, -.32], k), y: -.2 * (1 - k) + .12 * k * bn(b), crouch: k < .3 ? 1 : 0, face: 'cuoi' }; },
   nhay_cao: b => ({ R: [1.08, 1.62, .42, 0, 0, -.35], y: .5 * bn(b / 2), legs: .3 * sin(b * PI), face: 'cuoi' }),
   goi_dau: b => { const s = sin(b * TAU); return { R: [.76 + .04 * s, 1.88 + .09 * s, .56, 0, -PI / 2, .35, .35], L: [-.76 + .04 * s, 1.88 - .09 * s, .56, 0, PI / 2, -.35, .35], spread: 1, y: .02 * bn(b), roll: .05 * sin(b * PI / 2), nod: .08, face: 'cuoi' }; },
   rua_tai: b => { const s = .08 * sin(b * TAU); return { R: [.86, 1.9 + s, .5, 0, -PI / 2, .3, .4], L: [-.86, 1.9 - s, .5, 0, PI / 2, -.3, .4], roll: .12 * sin(b * PI / 2), y: .02 * bn(b), face: 'cuoi' }; },

@@ -45,7 +45,7 @@ const germs = [...Array(6).keys()].map(i => { const g = makeGerm(i); g.visible =
 const bubs = [...Array(26).keys()].map(i => { const o = bubble([0, 0, 0], .07 + .16 * rnd(i) ** 2); scene.add(o); return o; });
 const conf = [...Array(46).keys()].map(i => { const c = mat(['#ffd23f', '#ff6f8d', '#5cc4ff', '#7fdc7a', '#c58bf2'][i % 5], .45), o = i % 3 ? ball(c, [0, 0, 0], [.07, .1, .02]) : star(c, [0, 0, 0], .11); o.castShadow = false; scene.add(o); return o; });
 
-const vun = grp(...[...Array(16).keys()].map(i => ball(mat(i % 3 ? '#e9ab5c' : '#6b3f27', .7), [0, 0, 0], .04))); vun.visible = false; scene.add(vun);
+const vun = grp(...[...Array(16).keys()].map(i => ball(mat(i % 3 ? '#e9ab5c' : '#6b3f27', .7), [0, 0, 0], .04))); vun.visible = false; scene.add(vun); const vunMau = {};
 const bunv = grp(...[...Array(18).keys()].map(i => ball(mat('#8a5a34', .35), [0, 0, 0], .06))); bunv.visible = false; scene.add(bunv);
 const wt = mat('#8fdcff', .05, { transparent: true, opacity: .6 }), tia = grp(ball(wt, [0, .4, 0], [.035, .42, .035]), ...[...Array(14).keys()].map(() => ball(mat('#cdf0ff', .05), [0, 0, 0], .022))); tia.visible = false; scene.add(tia);
 const sen = grp(cyl(mat('#d7dee8', .2, { metalness: .5 }), [0, .34, 0], [.05, .6, .05]), cyl(mat('#ff8fb8', .25), [0, 0, 0], [.3, .12, .3]), cyl(mat('#ffffff', .3), [0, -.07, 0], [.27, .03, .27])); sen.visible = false; scene.add(sen);
@@ -114,7 +114,8 @@ function pose3d(L, t, b) {
         else { o.position.copy(hand).add(new THREE.Vector3(0, .5 * c.k.s, .12)); o.rotation.set(0, 0, -PI / 2); }
       } else if (hp === 'khan') { const a = c.arms[0].hand.getWorldPosition(new THREE.Vector3()); h.getWorldPosition(o.position).add(a).multiplyScalar(.5); o.position.y -= .02; o.position.z += .1; o.scale.setScalar(.95 * c.k.s); o.rotation.set(-.15, .15 * sin(b * TAU), .12 * sin(b * TAU)); }
       else if (hp === 'mut') { o.position.copy(h.localToWorld(new THREE.Vector3(0, .03, .13))); h.getWorldQuaternion(o.quaternion); o.scale.setScalar(.95 * c.k.s); }   // áp sát lòng bàn tay
-      else { if (hp === 'chuoi_boc') h.getWorldPosition(o.position).add(new THREE.Vector3(0, .13 * c.k.s, .1)); else o.position.copy(h.localToWorld(new THREE.Vector3(0, .13, .12))); if (hp === 'banh') o.position.z += .06; o.scale.setScalar(.95 * c.k.s); o.rotation.set(hp === 'chuoi_boc' ? -.25 : 0, 0, hp === 'chuoi_boc' ? 0 : .5 + .1 * sin(b * PI)); }
+      else { if (hp === 'chuoi_boc') h.getWorldPosition(o.position).add(new THREE.Vector3(0, .13 * c.k.s, .1)); else o.position.copy(h.localToWorld(new THREE.Vector3(0, .13, .12))); if (hp === 'banh') o.position.z += .06; o.scale.setScalar(.95 * c.k.s * (/^(ca_rot|ca_chua|bong_cai|bap)$/.test(hp) ? 1.3 : 1)); o.rotation.set(hp === 'chuoi_boc' ? -.25 : 0, 0, hp === 'chuoi_boc' ? 0 : .5 + .1 * sin(b * PI)); }
+      if (hp === 'ca_rot') { o.position.copy(h.localToWorld(new THREE.Vector3(0, .03, .13))); o.rotation.set(0, 0, PI - .45); }   // cắn đầu nhọn, lá quay xuống
     }
   });
   if (L.vat || L.thap != null) for (const who of L.cast) chars[who].root.updateMatrixWorld(true);
@@ -136,7 +137,7 @@ function pose3d(L, t, b) {
       if (L.sen) o.position.set(x + cos(a) * r * (.25 + .7 * v), top - .12 - 2.3 * v * v - .2 * v, .55 + sin(a) * r * (.25 + .5 * v));
       else if (te) { o.position.set(x + q * (.75 + (.2 + 1.3 * r) * v) * S0, 1 + (3 + 2.6 * rnd(i + 93)) * v - 5.2 * v * v, .5 + .9 * sin(a) * v); o.scale.setScalar(.03 + .035 * rnd(i + 94)); }   // té nước theo nhịp
       else { o.position.set(x + cos(a) * (.8 + 2.4 * v) * S0, (2 + sin(a) * (.5 + 1.3 * v)) * S0 - 1.2 * v * v, .5 + 2.2 * r * v); o.scale.setScalar(.03 + .035 * rnd(i + 94)); } }); }
-  if (fx.includes('vun_banh')) { c0.mouthPt.getWorldPosition(vun.position); vun.visible = true; vun.children.forEach((o, i) => { const v = (b / 2 + rnd(i) * .15) % 1, a = rnd(i + 5) * TAU; o.position.set(cos(a) * (.2 + .9 * v), sin(a) * .5 * v - 1.1 * v * v, .12 + .2 * rnd(i + 9)); o.scale.setScalar((.03 + .03 * rnd(i + 2)) * max(.05, 1 - v)); }); } else vun.visible = false;   // vụn bánh bắn ra
+  if (fx.includes('vun_banh')) { c0.mouthPt.getWorldPosition(vun.position); vun.visible = true; vun.children.forEach((o, i) => { o.material = vunMau[L.vun_mau || (i % 3 ? '#e9ab5c' : '#6b3f27')] ||= mat(L.vun_mau || (i % 3 ? '#e9ab5c' : '#6b3f27'), .7); const v = (b / 2 + rnd(i) * .15) % 1, a = rnd(i + 5) * TAU; o.position.set(cos(a) * (.2 + .9 * v), sin(a) * .5 * v - 1.1 * v * v, .12 + .2 * rnd(i + 9)); o.scale.setScalar((.03 + .03 * rnd(i + 2)) * max(.05, 1 - v)); }); } else vun.visible = false;   // vụn bánh bắn ra
   if (fx.includes('vun_bun')) { bunv.visible = true; c0.arms[0].hand.getWorldPosition(bunv.position); bunv.position.x = c0.root.position.x; bunv.children.forEach((o, i) => { const v = (b / 2 + rnd(i) * .12) % 1, s = i % 2 ? 1 : -1; o.position.set(s * (.35 + 1.4 * v * (.4 + rnd(i + 5))), 1.5 * v * (.3 + rnd(i + 8)) - 1.5 * v * v, .2 + .3 * rnd(i + 9)); o.scale.setScalar(.035 * (.6 + rnd(i + 2)) * max(.05, 1 - v)); }); } else bunv.visible = false;   // bùn bắn ra
   const tayP = () => c0.arms[1].hand.getWorldPosition(new THREE.Vector3());   // bàn tay phải của người đầu
   tia.visible = !!L.nuoc_tay; if (tia.visible) { tia.position.copy(tayP()).add(new THREE.Vector3(0, .12, .12)); tia.children[0].scale.x = tia.children[0].scale.z = .035 * (1 + .2 * sin(b * 40)); tia.children.slice(1).forEach((o, i) => { const v = (b * 1.5 + rnd(i)) % 1, q = i % 2 ? 1 : -1; o.position.set(q * v * (.12 + .3 * rnd(i + 4)), .1 + .35 * v - .8 * v * v, .05 * rnd(i + 8)); }); }
@@ -151,7 +152,7 @@ function pose3d(L, t, b) {
   const C = { toan: [max(9.6, (span + 3.5) / .93), 1.42 * k.s, 1.0], trung: [max(7.1 * k.s, one ? 0 : (span + 2.7) / .93), 1.42 * k.s, .6], can: [5.6 * k.s, 1.62 * k.s, .3], tay: [4.6 * k.s, 1.4 * k.s, .8 * k.s], mat: [4 * k.s, 1.72 * k.s, .1], tren: [6.6 * k.s, 1.25 * k.s, 3.7], thap: [5.6 * k.s, 1.7 * k.s, -.75], cheo: [5.7 * k.s, 1.6 * k.s, .7], cheo2: [6.2 * k.s, 1.5 * k.s, .5] }[L.cam];
   if (!C) throw new Error(`không có cam: ${L.cam}`);
   // năm kiểu máy thay phiên nhau: tiến vào, lùi ra, lượn trái, lượn phải, hạ từ trên cao; cộng nhịp thở rất nhẹ
-  const [d0, ly0, up] = C, e = ease(u), kind = L.i % 5, close = L.cam === 'tay' || L.cam === 'mat' ? .5 : 1, ly = ly0 + (L.card && !L.card_low ? .95 : 0), y0 = set.y || 0, q = (e - .5) * close;
+  const [d0, ly0, up] = C, e = ease(u), kind = L.i % 5, close = L.cam === 'tay' || L.cam === 'mat' ? .5 : 1, ly = ly0 + (L.card && !L.card_low ? (L.card_mau ? .3 : .95) : 0), y0 = set.y || 0, q = (e - .5) * close;
   const goc = { cheo: .5, cheo2: -.5 }[L.cam] || 0, d = d0 * (1 + [-.09, .08, -.03, -.03, -.05][kind] * q), ang = goc + [.015, -.015, .17, -.17, .03][kind] * q + .006 * sin(b * PI / 8), h = up + [0, .1, 0, 0, -.7][kind] * q + .02 * sin(b * PI / 4);
   cam.position.set(cx + sin(ang) * d, ly + h + y0, cos(ang) * d); cam.lookAt(cx, ly - .045 * d0 + y0, 0); cam.rotateZ(.004 * sin(b * PI / 4));
   sun.target.position.set(cx, 1, 0); sun.position.set(cx + 4.5, 9, 7);
@@ -182,7 +183,7 @@ function overlay(T, L, t, b) {
     g.beginPath(); g.arc(0, 0, 88, 0, TAU); g.fillStyle = '#fff'; g.fill(); g.beginPath(); g.arc(0, 0, 74, 0, TAU); g.fillStyle = ['#ff6f8d', '#ff9f43', '#3dbb6c', '#3aa0f2', '#9b6bf0', '#ff6f8d'][(L.buoc - 1) % 6]; g.fill();
     g.textAlign = 'center'; text(String(L.buoc), 0, 38, 112, '#fff'); g.restore();
   }
-  if (L.card) { const e = t - L.start, a = ease(e / .5) * ease((L.end - t) / .35), ws = L.card.split('\n'); ws.forEach((s, k) => { g.save(); g.translate(W / 2, (L.card_low ? 850 : 205) + k * (L.card_low ? 130 : 150) - 30 * (1 - a) + 6 * sin(b * PI / 2 + k)); g.scale(.6 + .4 * a, .6 + .4 * a); g.globalAlpha = a; g.textAlign = 'center'; g.shadowColor = 'rgba(59,42,107,.35)'; g.shadowOffsetY = 10; text(s, 0, 0, k ? 118 : 150, '#fff', '#fff', 62); g.shadowColor = 'transparent'; text(s, 0, 0, k ? 118 : 150, k ? '#ff6f8d' : '#ffb400', k ? '#8a1f4d' : '#8a3d00', 26); g.fillStyle = k ? '#ff7f9d' : '#ffc929'; g.fillText(s, 0, 0); g.restore(); }); }
+  if (L.card) { const e = t - L.start, a = ease(e / .5) * ease((L.end - t) / .35), ws = L.card.split('\n'); ws.forEach((s, k) => { g.save(); g.translate(W / 2, (L.card_low ? 850 : 205) + k * (L.card_low ? 130 : 150) - 30 * (1 - a) + 6 * sin(b * PI / 2 + k)); g.scale(.6 + .4 * a, .6 + .4 * a); g.globalAlpha = a; g.textAlign = 'center'; g.shadowColor = 'rgba(59,42,107,.35)'; g.shadowOffsetY = 10; text(s, 0, 0, k ? 118 : 150, '#fff', '#fff', 62); g.shadowColor = 'transparent'; text(s, 0, 0, k ? 118 : 150, L.card_mau || (k ? '#ff6f8d' : '#ffb400'), L.card_mau ? '#3b2a6b' : k ? '#8a1f4d' : '#8a3d00', 26); g.fillStyle = L.card_mau || (k ? '#ff7f9d' : '#ffc929'); g.fillText(s, 0, 0); g.restore(); }); }
   if (L.your_turn) { // tới lượt bé: chữ to nảy theo nhịp, hàng chấm đếm phách
     const e = ease((t - L.start) / .3), s = e * (1 + .05 * sin(b * PI)), N = L.beats || 8, k = Math.floor(max(0, (t - L.start) / (L.end - L.start)) * N);
     g.save(); g.translate(W / 2, 150); g.scale(s + .001, s + .001); g.textAlign = 'center'; text(L.your_turn, 0, 40, 150, '#ffd23f', '#3b2a6b', 34); g.restore();

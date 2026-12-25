@@ -154,22 +154,30 @@ def force_align(f, lines):
 
 def write_lrc(path, lines, at, dur, beats):
     fmt = lambda t: f"{int(t // 60):02d}:{t % 60:05.2f}"
-    rows, prev, sang = [], -1.0, 0.0                       # sang: giây chữ gần nhất hát xong
+    rows, chep, prev, sang = [], [], -1.0, 0.0             # sang: giây chữ gần nhất hát xong
     for i, l in enumerate(lines):
         ws = l["text"].split()
         sung = ws and (i, 0) in at
+        if l.get("copy") is True and not sung:             # câu sẽ chép từ chỗ khác: chỉ giữ chỗ, không đẩy mốc câu kế
+            chep.append((len(rows), prev, ws))
+            rows.append(None)
+            continue
         if i == 0:
             t = 0.0
         elif sung:                                         # đổi cảnh ở phách cuối cùng trước tiếng hát, không cắt chữ câu trước
             first = at[i, 0][0]
             t = max([b for b in beats if sang + .02 <= b <= first - .08 and b > prev + .4], default=max(sang + .02, first - .12, prev + .5))
-        else:                                              # câu không lời, hoặc câu sẽ chép từ chỗ khác
+        else:                                              # câu không lời
             t = next((b for b in beats if b >= max(sang + .2, prev + .5)), max(sang + .2, prev + .5))
         prev = t
         marks = [at[i, j] if sung else (t + .1 + .2 * j, t + .3 + .2 * j) for j in range(len(ws))]
-        rows.append(f"[{fmt(t)}]" + " ".join(f"<{fmt(m[0])}>{w}" for m, w in zip(marks, ws)) + (f" <{fmt(marks[-1][1])}>" if ws else ""))
+        rows.append((t, marks, ws))
         if sung:
             sang = marks[-1][1]
+    for k, truoc, ws in chep:                              # mốc giữ chỗ nằm giữa hai câu hát thật
+        t = (truoc + (rows[k + 1][0] if k + 1 < len(rows) and rows[k + 1] else dur - .5)) / 2
+        rows[k] = t, [(t + .1 + .2 * j, t + .3 + .2 * j) for j in range(len(ws))], ws
+    rows = [f"[{fmt(t)}]" + " ".join(f"<{fmt(m[0])}>{w}" for m, w in zip(marks, ws)) + (f" <{fmt(marks[-1][1])}>" if ws else "") for t, marks, ws in rows]
     if prev > dur - .5:
         die("mốc giờ vượt quá độ dài bài hát")
     path.write_text("\n".join(rows) + "\n", encoding="utf-8")

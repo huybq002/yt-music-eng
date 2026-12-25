@@ -1,0 +1,798 @@
+{
+ "audio": "veggies.mp3",
+ "lrc": "veggies.lrc",
+ "title": "Yummy Veggie Song with Boo Boo & Friends",
+ "lang": "en",
+ "bpm": 112,
+ "key": "C",
+ "logo": "Boo Boo & Friends",
+ "short_intro": true,
+ "sfx": true,
+ "thumbnail": {
+  "text": "YUMMY\nVEGGIES!",
+  "bg": "dong_que",
+  "vuon": true,
+  "cast": [
+   "nghe"
+  ],
+  "act": "cam_do",
+  "cam": "can",
+  "face": "cuoi",
+  "why": "Boo Boo ôm củ cà rốt to, mặt vui, hai chữ đúng từ khóa. Hợp với tiêu đề 1.",
+  "vat": [
+   {
+    "do": "ca_rot",
+    "o": "nghe",
+    "co": 1.7,
+    "dy": -0.02
+   }
+  ]
+ },
+ "thumbnail_more": [
+  {
+   "text": "TRY\nONE BITE!",
+   "bg": "phong_bep",
+   "mam": true,
+   "cast": [
+    "nghe"
+   ],
+   "act": "lo_lang",
+   "cam": "can",
+   "face": "lo",
+   "vat": [
+    {
+     "do": "bong_cai",
+     "o": "nghe",
+     "co": 1.6,
+     "dy": -0.1
+    }
+   ],
+   "why": "Mặt lo nhìn bông cải: bé kén ăn nhận ra mình. Hợp với tiêu đề 2."
+  },
+  {
+   "text": "CRUNCH!",
+   "bg": "san_khau",
+   "cast": [
+    "nghe"
+   ],
+   "act": "cam_do",
+   "cam": "can",
+   "face": "cuoi",
+   "vat": [
+    {
+     "do": "bap",
+     "o": "nghe",
+     "co": 1.6,
+     "dy": -0.1
+    }
+   ],
+   "why": "Bắp vàng trên nền cầu vồng, một chữ to dễ đọc trên điện thoại. Hợp với tiêu đề 3."
+  }
+ ],
+ "sections": [
+  {
+   "id": "mo",
+   "kind": "intro",
+   "bg": "phong_bep",
+   "card": "Yummy Veggie Song\nwith Boo Boo & Friends",
+   "lines": [
+    {
+     "cast": [
+      "nghe"
+     ],
+     "act": "vay",
+     "cam": "trung",
+     "mam": true,
+     "card_low": true
+    }
+   ]
+  },
+  {
+   "id": "bua",
+   "bg": "phong_bep",
+   "lines": [
+    {
+     "text": "Rumble, rumble, lunch is here!",
+     "cast": [
+      "nghe"
+     ],
+     "act": "doi",
+     "cam": "toan",
+     "mam": true,
+     "face": "cuoi"
+    },
+    {
+     "text": "Peas and carrots? Oh dear, oh dear!",
+     "cast": [
+      "nghe"
+     ],
+     "act": "lo_lang",
+     "cam": "can",
+     "mam": true,
+     "face": "lo"
+    },
+    {
+     "text": "No, no, no! No veggies for me!",
+     "cast": [
+      "nghe"
+     ],
+     "act": "lac",
+     "cam": "cheo",
+     "mam": true,
+     "face": "buon"
+    },
+    {
+     "text": "Mommy says, Come out and see!",
+     "cast": [
+      "nghe",
+      "me"
+     ],
+     "act": [
+      "dung",
+      "chi"
+     ],
+     "cam": "toan",
+     "mam": true,
+     "vao": "me",
+     "hat": [
+      "me"
+     ],
+     "face": {
+      "nghe": "ngac_nhien"
+     }
+    }
+   ]
+  },
+  {
+   "id": "vuon",
+   "bg": "dong_que",
+   "lines": [
+    {
+     "text": "Pull, pull, pull, an orange carrot!",
+     "cast": [
+      "nghe"
+     ],
+     "act": "cam_do",
+     "cam": "trung",
+     "vuon": true,
+     "card": "ORANGE",
+     "card_mau": "#ff8a1f",
+     "vat": [
+      {
+       "do": "ca_rot",
+       "o": "nghe",
+       "co": 1.8,
+       "len": true,
+       "dy": 0.0
+      }
+     ],
+     "sfx": [
+      [
+       "pop",
+       0
+      ],
+      [
+       "pop",
+       1
+      ],
+      [
+       "pop",
+       2
+      ]
+     ]
+    },
+    {
+     "text": "Pick, pick, pick, a red tomato!",
+     "cast": [
+      "nghe"
+     ],
+     "act": "cam_do",
+     "cam": "cheo",
+     "vuon": true,
+     "card": "RED",
+     "card_mau": "#f0453c",
+     "vat": [
+      {
+       "do": "ca_chua",
+       "o": "nghe",
+       "co": 2.0,
+       "len": true,
+       "dy": 0.15
+      }
+     ],
+     "sfx": [
+      [
+       "pop",
+       0
+      ],
+      [
+       "pop",
+       1
+      ],
+      [
+       "pop",
+       2
+      ]
+     ]
+    },
+    {
+     "text": "Snip, snip, snip, a broccoli tree!",
+     "cast": [
+      "nghe",
+      "me"
+     ],
+     "act": [
+      "cam_do",
+      "vo_tay"
+     ],
+     "cam": "toan",
+     "vuon": true,
+     "card": "GREEN",
+     "card_mau": "#35a84a",
+     "vat": [
+      {
+       "do": "bong_cai",
+       "o": "nghe",
+       "co": 1.8,
+       "len": true,
+       "dy": 0.08
+      }
+     ],
+     "sfx": [
+      [
+       "clack",
+       0
+      ],
+      [
+       "clack",
+       1
+      ],
+      [
+       "clack",
+       2
+      ]
+     ]
+    },
+    {
+     "text": "Pop, pop, yellow corn for me!",
+     "cast": [
+      "nghe"
+     ],
+     "act": "cam_do",
+     "cam": "trung",
+     "vuon": true,
+     "card": "YELLOW",
+     "card_mau": "#f5b800",
+     "vat": [
+      {
+       "do": "bap",
+       "o": "nghe",
+       "co": 1.7,
+       "len": true,
+       "dy": 0.12
+      }
+     ],
+     "sfx": [
+      [
+       "pop",
+       0
+      ],
+      [
+       "pop",
+       1
+      ],
+      [
+       "pop",
+       4
+      ],
+      [
+       "pop",
+       5
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dk",
+   "kind": "dk",
+   "bg": "san_khau",
+   "lines": [
+    {
+     "text": "Crunch, crunch, try one bite,",
+     "cast": [
+      "nghe"
+     ],
+     "act": "an",
+     "cam": "can",
+     "hold": {
+      "nghe": "ca_rot"
+     },
+     "fx": [
+      "vun_banh"
+     ],
+     "vun_mau": "#ff8a1f"
+    },
+    {
+     "text": "Colors make you big and bright!",
+     "cast": [
+      "nghe"
+     ],
+     "act": "nhay",
+     "cam": "thap",
+     "fx": [
+      "bong_bong"
+     ]
+    },
+    {
+     "text": "Chew, chew, nice and slow,",
+     "cast": [
+      "nghe"
+     ],
+     "act": "an",
+     "cam": "cheo",
+     "hold": {
+      "nghe": "ca_chua"
+     },
+     "face": "cuoi"
+    },
+    {
+     "text": "Eat your veggies, watch you grow!",
+     "cast": [
+      "nghe"
+     ],
+     "act": "lon",
+     "cam": "toan",
+     "fx": [
+      "sao"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "turn",
+   "kind": "dk",
+   "bg": "san_khau",
+   "lines": [
+    {
+     "cast": [
+      "nghe"
+     ],
+     "act": "vo_tay",
+     "cam": "can",
+     "break": true,
+     "beats": 8,
+     "seq": [
+      "vo_tay",
+      "vo_tay",
+      "lon",
+      "lon"
+     ],
+     "your_turn": "Your turn!",
+     "sfx": [
+      [
+       "crunch",
+       0
+      ],
+      [
+       "crunch",
+       1
+      ],
+      [
+       "crunch",
+       2
+      ],
+      [
+       "crunch",
+       3
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nem",
+   "bg": "phong_bep",
+   "lines": [
+    {
+     "text": "Orange carrot, crunch, crunch, crunch!",
+     "cast": [
+      "nghe"
+     ],
+     "act": "an",
+     "cam": "trung",
+     "mam": true,
+     "hold": "ca_rot",
+     "fx": [
+      "vun_banh"
+     ],
+     "vun_mau": "#ff8a1f",
+     "card": "ORANGE",
+     "card_mau": "#ff8a1f",
+     "card_low": false
+    },
+    {
+     "text": "Red tomato, squish, squish, munch!",
+     "cast": [
+      "me",
+      "nghe"
+     ],
+     "act": [
+      "vo_tay",
+      "an"
+     ],
+     "cam": "toan",
+     "mam": true,
+     "hold": {
+      "nghe": "ca_chua"
+     },
+     "hat": [
+      "nghe"
+     ],
+     "sfx": [
+      [
+       "splat",
+       2
+      ],
+      [
+       "splat",
+       3
+      ]
+     ]
+    },
+    {
+     "text": "Green broccoli, chomp, chomp, chomp!",
+     "cast": [
+      "nghe"
+     ],
+     "act": "an",
+     "cam": "cheo2",
+     "mam": true,
+     "hold": "bong_cai",
+     "fx": [
+      "vun_banh"
+     ],
+     "vun_mau": "#35a84a"
+    },
+    {
+     "text": "Yellow corn, nom, nom, nom!",
+     "cast": [
+      "nghe",
+      "me"
+     ],
+     "act": [
+      "an",
+      "an"
+     ],
+     "cam": "trung",
+     "mam": true,
+     "hold": {
+      "nghe": "bap",
+      "me": "ca_rot"
+     },
+     "fx": [
+      "vun_banh"
+     ],
+     "vun_mau": "#ffd23f"
+    }
+   ]
+  },
+  {
+   "id": "dk2",
+   "kind": "dk",
+   "bg": "dong_que",
+   "lines": [
+    {
+     "text": "Crunch, crunch, try one bite,",
+     "cast": [
+      "nghe",
+      "me"
+     ],
+     "act": "an",
+     "cam": "toan",
+     "hold": {
+      "nghe": "ca_rot",
+      "me": "bong_cai"
+     },
+     "fx": [
+      "vun_banh"
+     ],
+     "vun_mau": "#ff8a1f",
+     "vuon": true
+    },
+    {
+     "text": "Colors make you big and bright!",
+     "cast": [
+      "nghe",
+      "me"
+     ],
+     "act": "nhay",
+     "cam": "toan",
+     "fx": [
+      "bong_bong"
+     ],
+     "vuon": true
+    },
+    {
+     "text": "Chew, chew, nice and slow,",
+     "cast": [
+      "nghe",
+      "me"
+     ],
+     "act": "an",
+     "cam": "trung",
+     "hold": {
+      "nghe": "ca_chua",
+      "me": "ca_rot"
+     },
+     "face": "cuoi",
+     "vuon": true,
+     "copy": true
+    },
+    {
+     "text": "Eat your veggies, watch you grow!",
+     "cast": [
+      "nghe",
+      "me"
+     ],
+     "act": "lon",
+     "cam": "toan",
+     "fx": [
+      "phao_giay"
+     ],
+     "vuon": true
+    }
+   ]
+  },
+  {
+   "id": "bo",
+   "bg": "phong_bep",
+   "lines": [
+    {
+     "text": "Daddy says, No peas for me!",
+     "cast": [
+      "bo",
+      "nghe"
+     ],
+     "act": [
+      "om_do",
+      "dung"
+     ],
+     "cam": "toan",
+     "mam": true,
+     "vao": "bo",
+     "face": {
+      "nghe": "ngac_nhien"
+     },
+     "vat": [
+      {
+       "do": "dau_qua",
+       "o": "bo",
+       "co": 1.6,
+       "dy": -0.05
+      }
+     ]
+    },
+    {
+     "text": "Daddy, Daddy, try with me!",
+     "cast": [
+      "nghe",
+      "bo"
+     ],
+     "act": [
+      "dua",
+      "lo_lang"
+     ],
+     "cam": "cheo",
+     "mam": true,
+     "vat": [
+      {
+       "do": "bong_cai",
+       "o": "nghe",
+       "co": 1.2
+      }
+     ],
+     "face": {
+      "bo": "lo"
+     }
+    },
+    {
+     "text": "One small bite, and chew it slow,",
+     "cast": [
+      "bo"
+     ],
+     "act": "an",
+     "cam": "can",
+     "mam": true,
+     "hold": "bong_cai",
+     "hat": [
+      "bo"
+     ],
+     "fx": [
+      "vun_banh"
+     ],
+     "vun_mau": "#35a84a"
+    },
+    {
+     "text": "Yum! says Daddy, Watch me grow!",
+     "cast": [
+      "bo",
+      "nghe"
+     ],
+     "act": [
+      "lon",
+      "vo_tay"
+     ],
+     "cam": "toan",
+     "mam": true,
+     "face": "cuoi",
+     "fx": [
+      "phao_giay"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dk3",
+   "kind": "dk",
+   "bg": "san_khau",
+   "lines": [
+    {
+     "text": "Crunch, crunch, try one bite,",
+     "cast": [
+      "bo",
+      "nghe",
+      "me"
+     ],
+     "act": "an",
+     "cam": "toan",
+     "hold": {
+      "bo": "ca_rot",
+      "nghe": "bong_cai",
+      "me": "bap"
+     },
+     "fx": [
+      "vun_banh"
+     ],
+     "vun_mau": "#ff8a1f"
+    },
+    {
+     "text": "Colors make you big and bright!",
+     "cast": [
+      "bo",
+      "nghe",
+      "me"
+     ],
+     "act": "nhay",
+     "cam": "toan",
+     "fx": [
+      "bong_bong"
+     ]
+    },
+    {
+     "text": "Chew, chew, nice and slow,",
+     "cast": [
+      "bo",
+      "nghe",
+      "me"
+     ],
+     "act": "an",
+     "cam": "trung",
+     "hold": {
+      "bo": "ca_chua",
+      "nghe": "ca_rot",
+      "me": "bong_cai"
+     },
+     "face": "cuoi"
+    },
+    {
+     "text": "Eat your veggies, watch you grow!",
+     "cast": [
+      "bo",
+      "nghe",
+      "me"
+     ],
+     "act": "lon",
+     "cam": "toan",
+     "fx": [
+      "phao_giay"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ket",
+   "kind": "outro",
+   "bg": "dong_que",
+   "lines": [
+    {
+     "text": "Rainbow veggies, yum, yum, yum!",
+     "cast": [
+      "ong",
+      "me",
+      "nghe",
+      "lulu",
+      "bo"
+     ],
+     "act": "nhay",
+     "cam": "toan",
+     "fx": [
+      "bong_bong"
+     ]
+    },
+    {
+     "text": "Bye-bye, friends, come eat some!",
+     "cast": [
+      "ong",
+      "me",
+      "nghe",
+      "lulu",
+      "bo"
+     ],
+     "act": "vay",
+     "cam": "toan",
+     "fx": [
+      "phao_giay"
+     ]
+    }
+   ]
+  }
+ ],
+ "publish": {
+  "main_keyword": "veggie song",
+  "titles": [
+   "Veggie Song 🥕 Crunch, Crunch, Try One Bite! | Healthy Eating Songs for Kids | Boo Boo & Friends",
+   "No Veggies for Me! 🥦 Veggie Song for Toddlers | Kids Songs | Boo Boo & Friends",
+   "Veggie Song 🌽 Learn Colors with Carrot, Tomato, Broccoli and Corn | Boo Boo & Friends"
+  ],
+  "hook": "Crunch, crunch! Sing the Veggie Song with Boo Boo & Friends and try one colorful bite. 🥕",
+  "summary": "Boo Boo says no to veggies, until Mommy takes him out to the garden. He pulls an orange carrot, picks a red tomato, snips a green broccoli tree and pops yellow corn, then tastes them one by one. Then Daddy says no peas, and it is Boo Boo's turn to help Daddy try. A cheerful healthy eating song for toddlers, preschoolers and kindergarten kids, with words on screen to sing along.",
+  "learn": [
+   "Four colors: orange, red, green and yellow",
+   "Four veggies: carrot, tomato, broccoli and corn",
+   "Trying one small bite and chewing slowly",
+   "A Your Turn break to clap along",
+   "Helping someone else try something new"
+  ],
+  "cta": "Parents: offer small, soft pieces that suit your child's age, stay with them while they eat, and never force a bite. Whole raw carrot, corn kernels and whole cherry tomatoes can be a choking risk for little ones, so cook or cut them first. Subscribe to sing more with Boo Boo & Friends! 💛",
+  "chapters": {
+   "mo": "No veggies for me",
+   "vuon": "In the veggie garden",
+   "dk": "Crunch, crunch, try one bite",
+   "nem": "Taste the colors",
+   "bo": "Daddy says no peas",
+   "dk3": "Everyone sings together"
+  },
+  "tags": [
+   "veggie song",
+   "vegetable song",
+   "vegetable song for kids",
+   "veggie song for toddlers",
+   "healthy eating song",
+   "healthy food song for kids",
+   "try new food song",
+   "eat your veggies",
+   "picky eater song",
+   "colors song for toddlers",
+   "learn colors",
+   "carrot song",
+   "broccoli song",
+   "good habits song",
+   "preschool songs",
+   "toddler songs",
+   "kids songs",
+   "nursery rhymes",
+   "boo boo and friends"
+  ],
+  "hashtags": [
+   "VeggieSong",
+   "KidsSongs",
+   "NurseryRhymes"
+  ],
+  "shorts": [
+   "0:19 đến 0:36, hái cà rốt, cà chua, bông cải, bắp, mỗi thứ một chữ màu to. Chữ mở đầu: \"What color is it?\"",
+   "0:36 đến 0:57, điệp khúc và Your turn để bé làm theo. Chữ mở đầu: \"Crunch, crunch, try one bite!\"",
+   "1:30 đến 1:48, Bố chê đậu, Boo Boo mời Bố thử. Chữ mở đầu: \"Daddy says no peas!\""
+  ]
+ }
+}

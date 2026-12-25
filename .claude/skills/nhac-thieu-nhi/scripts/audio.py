@@ -302,7 +302,9 @@ def arrange(song, lines, x, rows_at, bpm, beats):
             after_a = rows_at[j + 1][0]
             start = after_a - cut + added
             times[-1] = (times[-1][0], start, times[-1][2])
-            pieces += [take(pos, after_a), take(a0, z0)]
+            i0 = min(range(len(beats)), key=lambda i: abs(beats[i] - a0))     # chép đúng số phách của câu, không thì nhạc lệch ô nhịp
+            z1 = a0 + beats[min(i0 + ln.get("beats", 8), len(beats) - 1)] - beats[i0]
+            pieces += [take(pos, after_a), take(a0, z1 if not ws0 or z1 >= ws0[-1][2] + .05 else z0)]
             pos, added = after_a, added + len(pieces[-1]) / SR
             times.append((start, after_a - cut + added, [[w, round(t - a0 + start, 3), round(e - a0 + start, 3)] for w, t, e in ws0]))
             continue
