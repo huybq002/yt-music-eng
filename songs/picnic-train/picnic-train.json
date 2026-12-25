@@ -1,0 +1,1697 @@
+{
+ "audio": "picnic-train.mp3",
+ "lrc": "picnic-train.lrc",
+ "title": "Chugga Choo! Picnic Train Song with Boo Boo & Friends",
+ "lang": "en",
+ "bpm": 124,
+ "key": "G",
+ "logo": "Boo Boo & Friends",
+ "short_intro": true,
+ "sfx": true,
+ "style": "cheerful train song for preschoolers, light brushed snare chugging rhythm, soft banjo and tuba bass, sparse arrangement, warm bright young female lead vocal loud and upfront, very clear diction, sings every word, a few kids joining on the chorus, simple catchy melody, clean mix",
+ "thumbnail": {
+  "text": "CHOO\nCHOO!",
+  "bg": "ray",
+  "cast": [
+   "nghe",
+   "ong"
+  ],
+  "x": [
+   0.6,
+   2.8
+  ],
+  "act": [
+   "chugga",
+   "coi"
+  ],
+  "cam": "trung",
+  "chay": 1.4,
+  "turn": {
+   "nghe": 0,
+   "ong": 0
+  },
+  "why": "Boo Boo và Ông trên tàu đỏ vàng, khói trắng: nhìn là biết bài tàu hỏa. Hợp với tiêu đề 1."
+ },
+ "thumbnail_more": [
+  {
+   "text": "PUSH,\nPUSH!",
+   "bg": "doc",
+   "cast": [
+    "lulu",
+    "nghe",
+    "bo"
+   ],
+   "x": [
+    -8.5,
+    -7.1,
+    -5.45
+   ],
+   "act": [
+    "day",
+    "day",
+    "day"
+   ],
+   "cam": "trung",
+   "turn": {
+    "lulu": 1.15,
+    "nghe": 1.15,
+    "bo": 1.15
+   },
+   "ha": {
+    "lulu": -0.5,
+    "nghe": -0.5,
+    "bo": -0.44
+   },
+   "gio": true,
+   "binh": true,
+   "vit": true,
+   "why": "Cả nhà đẩy tàu lên dốc: có chuyện đang xảy ra, bé muốn xem tiếp. Hợp với tiêu đề 2."
+  },
+  {
+   "text": "PICNIC\nTIME!",
+   "bg": "dinh",
+   "cast": [
+    "lulu",
+    "nghe"
+   ],
+   "x": [
+    -1.05,
+    0.95
+   ],
+   "act": [
+    "vay",
+    "vo_tay"
+   ],
+   "cam": "trung",
+   "hold": {
+    "lulu": "gio_dau"
+   },
+   "turn": {
+    "lulu": 0,
+    "nghe": 0
+   },
+   "why": "Giỏ dâu trên khăn trải giữa đồi hoàng hôn: màu hồng cam khác hẳn hai tấm kia. Hợp với tiêu đề 3."
+  }
+ ],
+ "sections": [
+  {
+   "id": "mo",
+   "kind": "intro",
+   "bg": "ray",
+   "card": "Chugga Choo!",
+   "lines": [
+    {
+     "cast": [
+      "nghe",
+      "ong"
+     ],
+     "x": [
+      0.6,
+      2.8
+     ],
+     "act": [
+      "vay",
+      "coi"
+     ],
+     "cam": "trung",
+     "chay": 1.4,
+     "card_low": true,
+     "turn": {
+      "ong": 0,
+      "nghe": 0,
+      "lulu": 0,
+      "bo": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "dk",
+   "kind": "dk",
+   "bg": "ray",
+   "lines": [
+    {
+     "text": "Chugga, chugga, choo, choo, choo!",
+     "cast": [
+      "nghe",
+      "ong"
+     ],
+     "x": [
+      0.6,
+      2.8
+     ],
+     "act": [
+      "chugga",
+      "coi"
+     ],
+     "cam": "toan",
+     "chay": 1.4,
+     "turn": {
+      "ong": 0,
+      "nghe": 0,
+      "lulu": 0,
+      "bo": 0
+     }
+    },
+    {
+     "text": "Little train is coming through!",
+     "cast": [
+      "nghe",
+      "ong"
+     ],
+     "x": [
+      0.6,
+      2.8
+     ],
+     "act": [
+      "vay",
+      "coi"
+     ],
+     "cam": "trung",
+     "chay": 1.4,
+     "sfx": [
+      [
+       "pop",
+       0
+      ],
+      [
+       "pop",
+       2
+      ]
+     ],
+     "focus": "ong",
+     "turn": {
+      "ong": 0,
+      "nghe": 0,
+      "lulu": 0,
+      "bo": 0
+     }
+    },
+    {
+     "text": "Round and round the wheels all go,",
+     "cast": [
+      "nghe",
+      "ong"
+     ],
+     "x": [
+      0.6,
+      2.8
+     ],
+     "act": [
+      "chugga",
+      "coi"
+     ],
+     "cam": "cheo2",
+     "chay": 1.6,
+     "turn": {
+      "ong": 0,
+      "nghe": 0,
+      "lulu": 0,
+      "bo": 0
+     }
+    },
+    {
+     "text": "Chugga fast and chugga slow!",
+     "cast": [
+      "nghe",
+      "ong"
+     ],
+     "x": [
+      0.6,
+      2.8
+     ],
+     "act": [
+      "chugga",
+      "coi"
+     ],
+     "cam": "trung",
+     "chay": 1.6,
+     "focus": "nghe",
+     "turn": {
+      "ong": 0,
+      "nghe": 0,
+      "lulu": 0,
+      "bo": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "trai",
+   "bg": "ga_trai",
+   "lines": [
+    {
+     "text": "Stop, stop! Who is waiting here?",
+     "cast": [
+      "lulu",
+      "nghe",
+      "ong"
+     ],
+     "x": [
+      -1.6,
+      0.6,
+      2.8
+     ],
+     "act": [
+      "vay",
+      "chi",
+      "coi"
+     ],
+     "cam": "toan",
+     "heo": -3.8,
+     "hold": {
+      "lulu": "gio_dau"
+     },
+     "turn": {
+      "ong": 0,
+      "nghe": 0,
+      "lulu": 0,
+      "bo": 0
+     },
+     "z": {
+      "lulu": -1.75
+     },
+     "ha": {
+      "lulu": 0.4
+     },
+     "san": -1.6
+    },
+    {
+     "text": "Lulu's got a berry treat!",
+     "cast": [
+      "lulu",
+      "nghe",
+      "ong"
+     ],
+     "x": [
+      -1.6,
+      0.6,
+      2.8
+     ],
+     "act": [
+      "vay",
+      "vo_tay",
+      "dung"
+     ],
+     "cam": "trung",
+     "heo": -3.2,
+     "hold": {
+      "lulu": "gio_dau"
+     },
+     "focus": "lulu",
+     "turn": {
+      "ong": 0,
+      "nghe": 0,
+      "lulu": 0,
+      "bo": 0
+     },
+     "z": {
+      "lulu": -1.75
+     },
+     "ha": {
+      "lulu": 0.4
+     },
+     "san": -1.6
+    },
+    {
+     "text": "Hop on, Lulu, take a seat!",
+     "cast": [
+      "lulu",
+      "nghe",
+      "ong"
+     ],
+     "x": [
+      -1.6,
+      0.6,
+      2.8
+     ],
+     "act": [
+      "nhay_cao",
+      "vo_tay",
+      "coi"
+     ],
+     "cam": "trung",
+     "fx": [
+      "phao_giay"
+     ],
+     "heo": -3.9,
+     "sfx": [
+      [
+       "boing",
+       0
+      ]
+     ],
+     "gio": true,
+     "turn": {
+      "ong": 0,
+      "nghe": 0,
+      "lulu": 0,
+      "bo": 0
+     }
+    },
+    {
+     "text": "Hop on, Lulu, take a seat!",
+     "cast": [
+      "lulu",
+      "nghe",
+      "ong"
+     ],
+     "x": [
+      -1.6,
+      0.6,
+      2.8
+     ],
+     "act": [
+      "vay",
+      "vay",
+      "coi"
+     ],
+     "cam": "toan",
+     "heo": -3.9,
+     "sfx": [
+      [
+       "pop",
+       0
+      ],
+      [
+       "pop",
+       2
+      ]
+     ],
+     "gio": true,
+     "turn": {
+      "ong": 0,
+      "nghe": 0,
+      "lulu": 0,
+      "bo": 0
+     }
+    },
+    {
+     "cast": [
+      "lulu",
+      "nghe",
+      "ong"
+     ],
+     "x": [
+      -1.6,
+      0.6,
+      2.8
+     ],
+     "act": [
+      "vay",
+      "vay",
+      "vay"
+     ],
+     "cam": "toan",
+     "heo": -3.9,
+     "gio": true,
+     "turn": {
+      "ong": 0,
+      "nghe": 0,
+      "lulu": 0,
+      "bo": 0
+     },
+     "break": true,
+     "beats": 4,
+     "your_turn": "Say: All aboard!",
+     "sfx": [
+      [
+       "ting",
+       1
+      ],
+      [
+       "ting",
+       2
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "song",
+   "bg": "ga_song",
+   "lines": [
+    {
+     "text": "Stop, stop! By the river blue,",
+     "cast": [
+      "lulu",
+      "nghe",
+      "ong"
+     ],
+     "x": [
+      -1.6,
+      0.6,
+      2.8
+     ],
+     "act": [
+      "dung",
+      "chi",
+      "coi"
+     ],
+     "cam": "toan",
+     "vit_doi": -3.9,
+     "san": -3.9,
+     "gio": true,
+     "turn": {
+      "ong": 0,
+      "nghe": 0,
+      "lulu": 0,
+      "bo": 0
+     }
+    },
+    {
+     "text": "Quack, quack! Duck is coming too!",
+     "cast": [
+      "lulu",
+      "nghe",
+      "ong"
+     ],
+     "x": [
+      -1.6,
+      0.6,
+      2.8
+     ],
+     "act": [
+      "vo_tay",
+      "vay",
+      "dung"
+     ],
+     "cam": "trung",
+     "vit_doi": -3.3,
+     "san": -3.3,
+     "sfx": [
+      [
+       "pop",
+       1
+      ],
+      [
+       "pop",
+       3
+      ]
+     ],
+     "gio": true,
+     "focus": "lulu",
+     "turn": {
+      "ong": 0,
+      "nghe": 0,
+      "lulu": 0,
+      "bo": 0
+     }
+    },
+    {
+     "text": "Splish and splash, she flaps her wings,",
+     "cast": [
+      "lulu",
+      "nghe",
+      "ong"
+     ],
+     "x": [
+      -1.6,
+      0.6,
+      2.8
+     ],
+     "act": [
+      "nhay",
+      "vo_tay",
+      "dung"
+     ],
+     "cam": "toan",
+     "vit_doi": -3.9,
+     "san": -3.9,
+     "sfx": [
+      [
+       "splash",
+       1
+      ],
+      [
+       "splash",
+       3
+      ]
+     ],
+     "gio": true,
+     "turn": {
+      "ong": 0,
+      "nghe": 0,
+      "lulu": 0,
+      "bo": 0
+     }
+    },
+    {
+     "text": "Hop up, ducky, while we sing!",
+     "cast": [
+      "lulu",
+      "nghe",
+      "ong"
+     ],
+     "x": [
+      -1.6,
+      0.6,
+      2.8
+     ],
+     "act": [
+      "vo_tay",
+      "nhay_cao",
+      "coi"
+     ],
+     "cam": "trung",
+     "fx": [
+      "phao_giay"
+     ],
+     "sfx": [
+      [
+       "boing",
+       0
+      ]
+     ],
+     "gio": true,
+     "vit": true,
+     "focus": "nghe",
+     "turn": {
+      "ong": 0,
+      "nghe": 0,
+      "lulu": 0,
+      "bo": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "vuon",
+   "bg": "ga_vuon",
+   "lines": [
+    {
+     "text": "Stop, stop! Who's beneath the tree?",
+     "cast": [
+      "bo",
+      "lulu",
+      "nghe",
+      "ong"
+     ],
+     "x": [
+      -3.9,
+      -1.6,
+      0.6,
+      2.8
+     ],
+     "act": [
+      "vay",
+      "chi",
+      "vay",
+      "coi"
+     ],
+     "cam": "toan",
+     "hold": {
+      "bo": "binh_chanh"
+     },
+     "gio": true,
+     "vit": true,
+     "turn": {
+      "ong": 0,
+      "nghe": 0,
+      "lulu": 0,
+      "bo": 0
+     },
+     "z": {
+      "bo": -1.75
+     },
+     "ha": {
+      "bo": 0.4
+     },
+     "san": -3.9
+    },
+    {
+     "text": "Daddy's holding lemonade!",
+     "cast": [
+      "bo",
+      "lulu",
+      "nghe",
+      "ong"
+     ],
+     "x": [
+      -3.9,
+      -1.6,
+      0.6,
+      2.8
+     ],
+     "act": [
+      "vay",
+      "vo_tay",
+      "chi",
+      "dung"
+     ],
+     "cam": "trung",
+     "hold": {
+      "bo": "binh_chanh"
+     },
+     "gio": true,
+     "vit": true,
+     "focus": "bo",
+     "turn": {
+      "ong": 0,
+      "nghe": 0,
+      "lulu": 0,
+      "bo": 0
+     },
+     "z": {
+      "bo": -1.75
+     },
+     "ha": {
+      "bo": 0.4
+     },
+     "san": -3.9
+    },
+    {
+     "text": "Big, big Daddy, squeeze in tight!",
+     "cast": [
+      "bo",
+      "lulu",
+      "nghe",
+      "ong"
+     ],
+     "x": [
+      -3.9,
+      -1.6,
+      0.6,
+      2.8
+     ],
+     "act": [
+      "nhay",
+      "vay",
+      "vo_tay",
+      "coi"
+     ],
+     "cam": "trung",
+     "sfx": [
+      [
+       "boing",
+       0
+      ],
+      [
+       "boing",
+       2
+      ]
+     ],
+     "gio": true,
+     "vit": true,
+     "binh": true,
+     "focus": "bo",
+     "turn": {
+      "ong": 0,
+      "nghe": 0,
+      "lulu": 0,
+      "bo": 0
+     }
+    },
+    {
+     "text": "Now the train is full, all right!",
+     "cast": [
+      "bo",
+      "lulu",
+      "nghe",
+      "ong"
+     ],
+     "x": [
+      -3.9,
+      -1.6,
+      0.6,
+      2.8
+     ],
+     "act": [
+      "vay",
+      "nhay_cao",
+      "vo_tay",
+      "coi"
+     ],
+     "cam": "toan",
+     "fx": [
+      "phao_giay"
+     ],
+     "gio": true,
+     "vit": true,
+     "binh": true,
+     "turn": {
+      "ong": 0,
+      "nghe": 0,
+      "lulu": 0,
+      "bo": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "dk2",
+   "kind": "dk",
+   "bg": "ray",
+   "lines": [
+    {
+     "text": "Chugga, chugga, choo, choo, choo!",
+     "cast": [
+      "bo",
+      "lulu",
+      "nghe",
+      "ong"
+     ],
+     "x": [
+      -3.9,
+      -1.6,
+      0.6,
+      2.8
+     ],
+     "act": [
+      "chugga",
+      "chugga",
+      "chugga",
+      "coi"
+     ],
+     "cam": "toan",
+     "chay": 1.4,
+     "gio": true,
+     "vit": true,
+     "binh": true,
+     "turn": {
+      "ong": 0,
+      "nghe": 0,
+      "lulu": 0,
+      "bo": 0
+     }
+    },
+    {
+     "text": "Little train is coming through!",
+     "cast": [
+      "bo",
+      "lulu",
+      "nghe",
+      "ong"
+     ],
+     "x": [
+      -3.9,
+      -1.6,
+      0.6,
+      2.8
+     ],
+     "act": [
+      "vay",
+      "vay",
+      "vay",
+      "coi"
+     ],
+     "cam": "trung",
+     "chay": 1.4,
+     "sfx": [
+      [
+       "pop",
+       0
+      ],
+      [
+       "pop",
+       2
+      ]
+     ],
+     "gio": true,
+     "vit": true,
+     "binh": true,
+     "focus": "ong",
+     "turn": {
+      "ong": 0,
+      "nghe": 0,
+      "lulu": 0,
+      "bo": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "doc",
+   "bg": "doc",
+   "lines": [
+    {
+     "text": "Uh-oh, look! A great big hill!",
+     "cast": [
+      "bo",
+      "lulu",
+      "nghe",
+      "ong"
+     ],
+     "x": [
+      -3.9,
+      -1.6,
+      0.6,
+      2.8
+     ],
+     "act": [
+      "chi",
+      "chi",
+      "chi",
+      "dung"
+     ],
+     "cam": "toan",
+     "face": "ngac_nhien",
+     "gio": true,
+     "vit": true,
+     "binh": true,
+     "turn": {
+      "ong": 0,
+      "nghe": 0,
+      "lulu": 0,
+      "bo": 0
+     },
+     "ha": {
+      "bo": 0.21,
+      "lulu": 0.44,
+      "nghe": 0.66,
+      "ong": 0.88
+     }
+    },
+    {
+     "text": "Slow, slow, the train stands still.",
+     "cast": [
+      "bo",
+      "lulu",
+      "nghe",
+      "ong"
+     ],
+     "x": [
+      -3.9,
+      -1.6,
+      0.6,
+      2.8
+     ],
+     "act": [
+      "dung",
+      "nhin_tay",
+      "dung",
+      "coi"
+     ],
+     "cam": "trung",
+     "face": "lo",
+     "met": true,
+     "gio": true,
+     "vit": true,
+     "binh": true,
+     "focus": "ong",
+     "turn": {
+      "ong": 0,
+      "nghe": 0,
+      "lulu": 0,
+      "bo": 0
+     },
+     "ha": {
+      "bo": 0.21,
+      "lulu": 0.44,
+      "nghe": 0.66,
+      "ong": 0.88
+     }
+    },
+    {
+     "text": "Everybody out, let's go!",
+     "cast": [
+      "lulu",
+      "nghe",
+      "bo"
+     ],
+     "x": [
+      -8.5,
+      -7.1,
+      -5.45
+     ],
+     "act": [
+      "vay",
+      "nhay",
+      "vay"
+     ],
+     "cam": "trung",
+     "turn": {
+      "lulu": 1.15,
+      "nghe": 1.15,
+      "bo": 1.15
+     },
+     "gio": true,
+     "binh": true,
+     "vit": true,
+     "ha": {
+      "lulu": -0.5,
+      "nghe": -0.5,
+      "bo": -0.45
+     }
+    },
+    {
+     "cast": [
+      "lulu",
+      "nghe",
+      "bo"
+     ],
+     "x": [
+      -8.5,
+      -7.1,
+      -5.45
+     ],
+     "act": [
+      "day",
+      "day",
+      "day"
+     ],
+     "cam": "trung",
+     "turn": {
+      "lulu": 1.15,
+      "nghe": 1.15,
+      "bo": 1.15
+     },
+     "gio": true,
+     "binh": true,
+     "vit": true,
+     "ha": {
+      "lulu": -0.5,
+      "nghe": -0.5,
+      "bo": -0.45
+     },
+     "break": true,
+     "beats": 4,
+     "your_turn": "Push with me!",
+     "sfx": [
+      [
+       "ting",
+       1
+      ],
+      [
+       "ting",
+       2
+      ]
+     ]
+    },
+    {
+     "text": "Push, push, to the top we go!",
+     "cast": [
+      "lulu",
+      "nghe",
+      "bo"
+     ],
+     "x": [
+      -8.5,
+      -7.1,
+      -5.45
+     ],
+     "act": [
+      "day",
+      "day",
+      "day"
+     ],
+     "cam": "trung",
+     "turn": {
+      "lulu": 1.15,
+      "nghe": 1.15,
+      "bo": 1.15
+     },
+     "gio": true,
+     "binh": true,
+     "vit": true,
+     "sfx": [
+      [
+       "boing",
+       0
+      ],
+      [
+       "boing",
+       2
+      ],
+      [
+       "boing",
+       4
+      ],
+      [
+       "boing",
+       6
+      ]
+     ],
+     "ha": {
+      "lulu": -0.5,
+      "nghe": -0.5,
+      "bo": -0.45
+     }
+    },
+    {
+     "cast": [
+      "bo",
+      "lulu",
+      "nghe",
+      "ong"
+     ],
+     "x": [
+      -3.9,
+      -1.6,
+      0.6,
+      2.8
+     ],
+     "act": [
+      "nhay_cao",
+      "nhay_cao",
+      "nhay_cao",
+      "coi"
+     ],
+     "cam": "toan",
+     "fx": [
+      "phao_giay"
+     ],
+     "gio": true,
+     "vit": true,
+     "binh": true,
+     "turn": {
+      "ong": 0,
+      "nghe": 0,
+      "lulu": 0,
+      "bo": 0
+     },
+     "ha": {
+      "bo": 0.21,
+      "lulu": 0.44,
+      "nghe": 0.66,
+      "ong": 0.88
+     },
+     "break": true,
+     "beats": 4,
+     "card": "Hooray!",
+     "card_low": true,
+     "sfx": [
+      [
+       "pop",
+       0
+      ],
+      [
+       "ting",
+       1
+      ],
+      [
+       "pop",
+       2
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ham",
+   "bg": "ham",
+   "lines": [
+    {
+     "text": "Into the tunnel, round and long,",
+     "cast": [
+      "bo",
+      "lulu",
+      "nghe",
+      "ong"
+     ],
+     "x": [
+      -3.9,
+      -1.6,
+      0.6,
+      2.8
+     ],
+     "act": [
+      "chi",
+      "vay",
+      "chi",
+      "coi"
+     ],
+     "cam": "toan",
+     "chay": 1.4,
+     "gio": true,
+     "vit": true,
+     "binh": true,
+     "turn": {
+      "ong": 0,
+      "nghe": 0,
+      "lulu": 0,
+      "bo": 0
+     }
+    },
+    {
+     "text": "Into the tunnel, round and long,",
+     "cast": [
+      "bo",
+      "lulu",
+      "nghe",
+      "ong"
+     ],
+     "x": [
+      -3.9,
+      -1.6,
+      0.6,
+      2.8
+     ],
+     "act": [
+      "vay",
+      "vo_tay",
+      "vay",
+      "coi"
+     ],
+     "cam": "trung",
+     "chay": 1.6,
+     "gio": true,
+     "vit": true,
+     "binh": true,
+     "focus": "ong",
+     "turn": {
+      "ong": 0,
+      "nghe": 0,
+      "lulu": 0,
+      "bo": 0
+     }
+    },
+    {
+     "text": "Hear the echo of our song,",
+     "cast": [
+      "bo",
+      "lulu",
+      "nghe",
+      "ong"
+     ],
+     "x": [
+      -3.9,
+      -1.6,
+      0.6,
+      2.8
+     ],
+     "act": [
+      "nghe_ngong",
+      "nghe_ngong",
+      "nghe_ngong",
+      "dung"
+     ],
+     "cam": "trung",
+     "chay": 1.4,
+     "gio": true,
+     "vit": true,
+     "binh": true,
+     "focus": "lulu",
+     "turn": {
+      "ong": 0,
+      "nghe": 0,
+      "lulu": 0,
+      "bo": 0
+     }
+    },
+    {
+     "text": "Choo, choo! Choo, choo!",
+     "cast": [
+      "bo",
+      "lulu",
+      "nghe",
+      "ong"
+     ],
+     "x": [
+      -3.9,
+      -1.6,
+      0.6,
+      2.8
+     ],
+     "act": [
+      "coi",
+      "coi",
+      "coi",
+      "coi"
+     ],
+     "cam": "trung",
+     "chay": 1.4,
+     "vong": true,
+     "sfx": [
+      [
+       "pop",
+       0
+      ],
+      [
+       "pop",
+       2
+      ]
+     ],
+     "gio": true,
+     "vit": true,
+     "binh": true,
+     "focus": "nghe",
+     "turn": {
+      "ong": 0,
+      "nghe": 0,
+      "lulu": 0,
+      "bo": 0
+     }
+    },
+    {
+     "cast": [
+      "bo",
+      "lulu",
+      "nghe",
+      "ong"
+     ],
+     "x": [
+      -3.9,
+      -1.6,
+      0.6,
+      2.8
+     ],
+     "act": [
+      "coi",
+      "coi",
+      "coi",
+      "coi"
+     ],
+     "cam": "toan",
+     "chay": 1.4,
+     "vong": true,
+     "gio": true,
+     "vit": true,
+     "binh": true,
+     "turn": {
+      "ong": 0,
+      "nghe": 0,
+      "lulu": 0,
+      "bo": 0
+     },
+     "break": true,
+     "beats": 4,
+     "your_turn": "Echo: choo, choo!",
+     "sfx": [
+      [
+       "ting",
+       1
+      ],
+      [
+       "ting",
+       2
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dk3",
+   "kind": "dk",
+   "bg": "ray",
+   "lines": [
+    {
+     "text": "Chugga, chugga, choo, choo, choo!",
+     "cast": [
+      "bo",
+      "lulu",
+      "nghe",
+      "ong"
+     ],
+     "x": [
+      -3.9,
+      -1.6,
+      0.6,
+      2.8
+     ],
+     "act": [
+      "chugga",
+      "chugga",
+      "chugga",
+      "coi"
+     ],
+     "cam": "toan",
+     "chay": 1.4,
+     "gio": true,
+     "vit": true,
+     "binh": true,
+     "turn": {
+      "ong": 0,
+      "nghe": 0,
+      "lulu": 0,
+      "bo": 0
+     }
+    },
+    {
+     "text": "Little train is coming through!",
+     "cast": [
+      "bo",
+      "lulu",
+      "nghe",
+      "ong"
+     ],
+     "x": [
+      -3.9,
+      -1.6,
+      0.6,
+      2.8
+     ],
+     "act": [
+      "vay",
+      "vay",
+      "vay",
+      "coi"
+     ],
+     "cam": "trung",
+     "chay": 1.4,
+     "sfx": [
+      [
+       "pop",
+       0
+      ],
+      [
+       "pop",
+       2
+      ]
+     ],
+     "gio": true,
+     "vit": true,
+     "binh": true,
+     "focus": "nghe",
+     "turn": {
+      "ong": 0,
+      "nghe": 0,
+      "lulu": 0,
+      "bo": 0
+     }
+    },
+    {
+     "text": "Round and round the wheels all go,",
+     "cast": [
+      "bo",
+      "lulu",
+      "nghe",
+      "ong"
+     ],
+     "x": [
+      -3.9,
+      -1.6,
+      0.6,
+      2.8
+     ],
+     "act": [
+      "chugga",
+      "chugga",
+      "chugga",
+      "coi"
+     ],
+     "cam": "toan",
+     "chay": 1.6,
+     "gio": true,
+     "vit": true,
+     "binh": true,
+     "turn": {
+      "ong": 0,
+      "nghe": 0,
+      "lulu": 0,
+      "bo": 0
+     }
+    },
+    {
+     "text": "Chugga fast and chugga slow!",
+     "cast": [
+      "bo",
+      "lulu",
+      "nghe",
+      "ong"
+     ],
+     "x": [
+      -3.9,
+      -1.6,
+      0.6,
+      2.8
+     ],
+     "act": [
+      "chugga",
+      "chugga",
+      "chugga",
+      "coi"
+     ],
+     "cam": "can",
+     "chay": 1.8,
+     "gio": true,
+     "vit": true,
+     "binh": true,
+     "focus": "nghe",
+     "turn": {
+      "ong": 0,
+      "nghe": 0,
+      "lulu": 0,
+      "bo": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "dinh",
+   "kind": "outro",
+   "bg": "dinh",
+   "lines": [
+    {
+     "text": "Here's our picnic on the hill,",
+     "cast": [
+      "bo",
+      "lulu",
+      "nghe",
+      "ong"
+     ],
+     "x": [
+      -3.0,
+      -1.05,
+      0.95,
+      3.0
+     ],
+     "act": [
+      "vay",
+      "chi",
+      "vay",
+      "vay"
+     ],
+     "cam": "tren",
+     "turn": {
+      "bo": 0.15,
+      "lulu": 0.05,
+      "nghe": -0.05,
+      "ong": -0.15
+     }
+    },
+    {
+     "text": "Sweet red berries, eat your fill!",
+     "cast": [
+      "bo",
+      "lulu",
+      "nghe",
+      "ong"
+     ],
+     "x": [
+      -3.0,
+      -1.05,
+      0.95,
+      3.0
+     ],
+     "act": [
+      "an",
+      "vay",
+      "an",
+      "an"
+     ],
+     "cam": "trung",
+     "turn": {
+      "bo": 0.15,
+      "lulu": 0.05,
+      "nghe": -0.05,
+      "ong": -0.15
+     },
+     "hold": {
+      "lulu": "gio_dau"
+     }
+    },
+    {
+     "text": "Thank you, thank you, little train,",
+     "cast": [
+      "bo",
+      "lulu",
+      "nghe",
+      "ong"
+     ],
+     "x": [
+      -3.0,
+      -1.05,
+      0.95,
+      3.0
+     ],
+     "act": [
+      "vo_tay",
+      "vay",
+      "vay",
+      "vay"
+     ],
+     "cam": "trung",
+     "turn": {
+      "bo": 0.15,
+      "lulu": 0.05,
+      "nghe": -0.05,
+      "ong": -0.15
+     },
+     "focus": "nghe",
+     "fx": [
+      "bong_bong"
+     ]
+    },
+    {
+     "text": "Tomorrow we will ride again!",
+     "cast": [
+      "bo",
+      "lulu",
+      "nghe",
+      "ong"
+     ],
+     "x": [
+      -3.0,
+      -1.05,
+      0.95,
+      3.0
+     ],
+     "act": [
+      "nhay_cao",
+      "nhay_cao",
+      "vay",
+      "vay"
+     ],
+     "cam": "toan",
+     "turn": {
+      "bo": 0.15,
+      "lulu": 0.05,
+      "nghe": -0.05,
+      "ong": -0.15
+     },
+     "fx": [
+      "phao_giay"
+     ]
+    },
+    {
+     "cast": [
+      "bo",
+      "lulu",
+      "nghe",
+      "ong"
+     ],
+     "x": [
+      -3.9,
+      -1.6,
+      0.6,
+      2.8
+     ],
+     "act": [
+      "vay",
+      "vay",
+      "vay",
+      "coi"
+     ],
+     "cam": "toan",
+     "chay": 1.0,
+     "bg": "ray",
+     "card": "Bye-bye!",
+     "card_low": true,
+     "sfx": [
+      [
+       "pop",
+       0
+      ],
+      [
+       "pop",
+       2
+      ]
+     ],
+     "gio": true,
+     "vit": true,
+     "binh": true,
+     "turn": {
+      "ong": 0,
+      "nghe": 0,
+      "lulu": 0,
+      "bo": 0
+     }
+    }
+   ]
+  }
+ ],
+ "publish": {
+  "main_keyword": "train song",
+  "titles": [
+   "Train Song for Kids 🚂 Chugga Chugga Choo Choo! | The Picnic Train | Boo Boo & Friends",
+   "Train Song: Push, Push, Up the Hill! ⛰️ Choo Choo Songs for Toddlers | Boo Boo & Friends",
+   "Train Song with Animal Friends 🦆 All Aboard the Picnic Train | Boo Boo & Friends"
+  ],
+  "hook": "All aboard! Sing this train song and ride the little picnic train with Boo Boo & Friends. 🚂",
+  "summary": "Grandpa drives, Boo Boo rides, and the little train stops to pick up friends: Lulu with berries at the farm, a white duck by the river and Daddy with lemonade in the orchard. Then comes a great big hill and the train stands still. Can everyone push it to the top? Join in through the echo tunnel and finish with a picnic in the evening sun.",
+  "learn": [
+   "Train sounds: chugga chugga and choo choo",
+   "Fast and slow",
+   "Stop and go",
+   "Places: farm, river, orchard and tunnel",
+   "Helping each other when something is hard"
+  ],
+  "cta": "Parents: move your arms like train wheels and push along when the song asks. Around real trains, hold hands and stay well behind the line. Subscribe to ride again with Boo Boo & Friends! 💛",
+  "chapters": {
+   "mo": "Chugga, chugga, choo choo",
+   "trai": "Lulu at the farm",
+   "song": "Duck by the river",
+   "vuon": "Daddy in the orchard",
+   "doc": "Push up the big hill",
+   "ham": "Echo tunnel",
+   "dinh": "Picnic on top"
+  },
+  "tags": [
+   "train song",
+   "train song for kids",
+   "choo choo song",
+   "chugga chugga choo choo",
+   "train songs for toddlers",
+   "train cartoon for kids",
+   "all aboard song",
+   "vehicle songs for kids",
+   "transport songs",
+   "fast and slow song",
+   "action song for toddlers",
+   "teamwork song for kids",
+   "picnic song",
+   "animal friends song",
+   "preschool songs",
+   "toddler songs",
+   "boo boo and friends"
+  ],
+  "hashtags": [
+   "TrainSong",
+   "ChooChoo",
+   "BooBooAndFriends"
+  ],
+  "shorts": [
+   "đoạn lên dốc, tàu không leo nổi dốc, cả nhà xuống đẩy. Chữ mở đầu: \"The train is stuck!\"",
+   "đoạn bờ sông, đón vịt bên sông. Chữ mở đầu: \"Who wants a ride?\""
+  ]
+ },
+ "shorts_video": [
+  {
+   "tu": 20,
+   "den": 25,
+   "hook": "THE TRAIN\nIS STUCK!",
+   "full": "FULL SONG\nPICNIC TRAIN",
+   "title": "The Train Is Stuck! 🚂 Can You Help Push? #shorts",
+   "desc": "A great big hill stops the little train. Push along with Lulu, Boo Boo and Daddy!",
+   "doc": {
+    "20": {
+     "cx": 0.9,
+     "rong": 8
+    },
+    "25": {
+     "cx": 0.9,
+     "rong": 8
+    }
+   }
+  },
+  {
+   "tu": 10,
+   "den": 13,
+   "hook": "WHO WANTS\nA RIDE?",
+   "full": "FULL SONG\nPICNIC TRAIN",
+   "title": "Quack! Who Wants a Train Ride? 🦆 #shorts",
+   "desc": "The train stops by the river, and a little white duck is waiting. All aboard!",
+   "doc": {
+    "10": {
+     "cx": -0.4,
+     "rong": 8.8
+    },
+    "12": {
+     "cx": -0.4,
+     "rong": 8.8
+    }
+   }
+  }
+ ]
+}
