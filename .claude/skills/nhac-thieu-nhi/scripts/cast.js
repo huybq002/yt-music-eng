@@ -25,7 +25,7 @@ const BUB = new THREE.SphereGeometry(1, 12, 9);
 // Vệt giữa hai ngón và đệm hồng tô thẳng lên đỉnh. Mỗi dáng tay chỉ đúc một lần rồi nhớ lại.
 const handCache = new Map(), PINK = new THREE.Color('#ff9db0');
 function handGeo(k, curl, spread, point, thumbUp) {
-  const key = [k.light, curl, spread, point, thumbUp].join('|'); if (handCache.has(key)) return handCache.get(key);
+  const key = [k.light, k.skin, curl, spread, point, thumbUp].join('|'); if (handCache.has(key)) return handCache.get(key);
   const seg = (pos, rot, a, z, rad) => { const E = new THREE.Euler(...rot), P = new THREE.Vector3(...pos), A = new THREE.Vector3(0, a, 0).applyEuler(E).add(P), B = new THREE.Vector3(0, z, 0).applyEuler(E).add(P), pad = new THREE.Vector3(0, z - .004, .033).applyEuler(E).add(P); return { a: [A.x, A.y, A.z], d: [B.x - A.x, B.y - A.y, B.z - A.z], rad, pad: [pad.x, pad.y, pad.z] }; };
   const cap = [-.102, -.034, .034, .102].map((x, i) => { const L = [.08, .11, .105, .07][i]; return seg([x, .095 - abs(x) * .18, 0], [point && i === 2 ? 0 : 1.9 * curl + (curl ? 0 : .12), 0, [-1, -.35, .35, 1][i] * (spread ? -.24 : -.15)], .075 - L / 2 - .02, .075 + L / 2, .037); });
   cap.push(seg([.105, -.01, .02], [thumbUp ? 0 : curl * .8, 0, thumbUp ? -.25 : -.95], .0, .095, .043));
@@ -33,7 +33,7 @@ function handGeo(k, curl, spread, point, thumbUp) {
   const f = (x, y, z) => { const a = sqrt((x / .14) ** 2 + (y / .15) ** 2 + (z / .088) ** 2), b = sqrt((x / .0196) ** 2 + (y / .0225) ** 2 + (z / .007744) ** 2), palm = a * (a - 1) / (b || 1); let d = 9; for (const c of cap) d = min(d, dist(c, x, y, z)); const K = .03, h = max(0, K - abs(palm - d)) / K; return min(palm, d) - h * h * K * .25; };
   const H = .0072, lo = [-.245, -.19, -.135], N = [70, 76, 50], [nx, ny, nz] = N, V = new Float32Array(nx * ny * nz), id = (i, j, l) => i + nx * (j + ny * l);
   for (let l = 0; l < nz; l++) for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) V[id(i, j, l)] = f(lo[0] + i * H, lo[1] + j * H, lo[2] + l * H);
-  const pos = [], nor = [], col = [], tri = [], at = new Int32Array(nx * ny * nz).fill(-1), base = new THREE.Color(k.light), line = base.clone().lerp(new THREE.Color(k.dark), .55), E = .002;
+  const pos = [], nor = [], col = [], tri = [], at = new Int32Array(nx * ny * nz).fill(-1), base = new THREE.Color(k.light), line = base.clone().lerp(new THREE.Color(k.dark), .55), da = new THREE.Color(k.do === 'ong' ? k.light : k.skin), E = .002;
   for (let l = 0; l < nz - 1; l++) for (let j = 0; j < ny - 1; j++) for (let i = 0; i < nx - 1; i++) {
     const c = [...Array(8).keys()].map(n => V[id(i + (n & 1), j + (n >> 1 & 1), l + (n >> 2))]); if (c.every(v => v < 0) || c.every(v => v >= 0)) continue;
     let sx = 0, sy = 0, sz = 0, n = 0;
@@ -43,7 +43,7 @@ function handGeo(k, curl, spread, point, thumbUp) {
     const q = cap.map(c => dist(c, x, y, z)).sort((a, b) => a - b), seam = q[0] < .009 ? ease(1 - (q[1] - q[0]) / .016) * ease(1 - (q[1] - .004) / .012) : 0;   // chỗ hai ngón chạm nhau
     let pink = ease((1.12 - sqrt((x / .07) ** 2 + ((y + .037) / .06) ** 2)) / .24) * ease((gz - .35) / .3);
     for (const c of cap) pink = max(pink, ease((.031 - sqrt((x - c.pad[0]) ** 2 + (y - c.pad[1]) ** 2 + (z - c.pad[2]) ** 2)) / .009));
-    const C = base.clone().lerp(line, seam).lerp(PINK, pink);
+    const C = base.clone().lerp(line, seam).lerp(PINK, pink).lerp(da, ease((-.088 - y) / .035));
     at[id(i, j, l)] = pos.length / 3; pos.push(x, y, z); nor.push(gx, gy, gz); col.push(C.r, C.g, C.b);
   }
   for (let l = 1; l < nz - 1; l++) for (let j = 1; j < ny - 1; j++) for (let i = 1; i < nx - 1; i++) {
@@ -54,7 +54,7 @@ function handGeo(k, curl, spread, point, thumbUp) {
       if (a) tri.push(p, q, r, p, r, t); else tri.push(p, r, q, p, t, r);
     });
   }
-  const make = off => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(off ? pos.map((v, i) => v + nor[i] * off) : pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.setIndex(tri); return g; };
+  const make = off => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(off ? pos.map((v, i) => v + nor[i] * off * (1 - 1.6 * ease((-.06 - pos[i - i % 3 + 1]) / .04))) : pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.setIndex(tri); return g; };
   const out = [make(0), make(.0065)]; handCache.set(key, out); return out;
 }
 const SKIN = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .62 });
@@ -66,7 +66,7 @@ function makeHand(k) {   // ngón chỉ +y, lòng bàn tay quay về +z, ngón c
   g.scrape = grp([[-.035, .035], [.005, .005], [.045, -.025]].map(([x, y]) => pill(red, [x * .7, y * .7, .091], .007, .038, [0, 0, -.7])));
   g.bandage = grp(rbox(tape, [0, 0, 0], [.32, .095, .2], .045), rbox(pad, [0, 0, .092], [.12, .08, .03], .012), ...[-.11, .11].map(x => ball('#fff3da', [x, 0, .102], [.012, .012, .006])));
   g.scrape.visible = g.bandage.visible = false; g.add(g.scrape, g.bandage);
-  g.dirt = grp([[0, .03, .066, .085], [.07, -.05, .06, .06], [-.075, -.03, .055, .065], [-.03, .16, .028, .034], [.035, .2, .022, .03], [.02, .03, -.066, .07], [-.07, .07, -.05, .045], [.16, .05, .03, .03]].map(([x, y, z, r]) => ball(MUD, [x, y, z], [r * 1.1, r * .9, r * .3])));
+  g.dirt = grp([[.005, .068, .083, .036], [.05, .056, .079, .024], [-.045, .05, .08, .022], [-.03, .16, .028, .034], [.035, .2, .022, .03], [.02, .03, -.066, .07], [-.07, .07, -.05, .045], [.16, .05, .03, .03]].map(([x, y, z, r]) => ball(MUD, [x, y, z], [r * 1.1, r * .9, r * (z > .07 ? .55 : .3)])));   // ba cục đầu: một mảng bùn nổi trên lòng bàn tay, tránh đệm hồng
   const N = 90, f = g.foam = new THREE.InstancedMesh(BUB, SOAP, N), M = new THREE.Matrix4(); f.castShadow = f.receiveShadow = true; f.frustumCulled = false; g.foamN = N;
   for (let i = 0; i < N; i++) { const y = 1 - 2 * rnd(i + 3), a = i * 2.4, q = sqrt(1 - y * y), R = .9 + .3 * rnd(i + 50), r = .016 + .045 * rnd(i + 9) ** 2.2; M.makeScale(r, r, r).setPosition(cos(a) * q * .15 * R, .06 + y * .19 * R, sin(a) * q * .105 * R); f.setMatrixAt(i, M); }
   g.add(g.dirt, f); return g;
@@ -175,9 +175,9 @@ function makeArm(mUp, mLo, r0, r1) {
   for (let i = 0; i <= ALONG; i++) { if (i === half) continue; for (let j = 0; j < RING; j++) { const a = i * (RING + 1) + j, b = a + RING + 1; tri.push(a, a + 1, b, a + 1, b + 1, b); } }
   g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(tri); const cut = half * RING * 6; g.addGroup(0, cut, 0); g.addGroup(cut, tri.length - cut, 1);
   const o = mesh(g, [mUp, mLo]); o.frustumCulled = false;
-  o.shape = (S, C, W) => {
-    const curve = new THREE.QuadraticBezierCurve3(S, C, W), P = g.attributes.position, N = g.attributes.normal, side = new THREE.Vector3(0, 0, 1), up = new THREE.Vector3(), d = new THREE.Vector3();
-    rows.forEach((row, i) => { const p = curve.getPoint(row.t), T = curve.getTangent(row.t); side.addScaledVector(T, -side.dot(T)).normalize(); up.crossVectors(T, side); const rad = lerp(r0, r1, ease(row.t * 1.3 - .15));
+  o.shape = (S, C, W, Z, rz) => {
+    const curve = new THREE.CubicBezierCurve3(S, C, W, Z), P = g.attributes.position, N = g.attributes.normal, side = new THREE.Vector3(0, 0, 1), up = new THREE.Vector3(), d = new THREE.Vector3();
+    rows.forEach((row, i) => { const p = curve.getPoint(row.t), T = curve.getTangent(row.t); side.addScaledVector(T, -side.dot(T)).normalize(); up.crossVectors(T, side); const cap = max(0, (row.t - .9) / .1), rad = lerp(lerp(r0, r1, ease(row.t * 1.3 - .15)), rz, ease((row.t - .5) / .38)) * sqrt(max(0, 1 - cap * cap));   // bịt tròn đầu ống
       for (let j = 0; j <= RING; j++) { const a = j / RING * TAU; d.copy(side).multiplyScalar(cos(a)).addScaledVector(up, sin(a)); const v = i * (RING + 1) + j; P.setXYZ(v, p.x + d.x * rad, p.y + d.y * rad, p.z + d.z * rad); N.setXYZ(v, d.x, d.y, d.z); } });
     P.needsUpdate = N.needsUpdate = true; return curve;
   };
@@ -210,7 +210,7 @@ export function makeChar(who) {
     c.skirt = grp(lathe(d, [[.35, 0], [.44, -.12], [.6, -.32], [.76, -.5]], .9), mesh(new THREE.TorusGeometry(.757, .024, 8, 56), w, [0, -.5, 0], [1, .9, 1], [PI / 2, 0, 0]), mesh(new THREE.TorusGeometry(.355, .05, 10, 40), cloth('tron', '#ff7f9f'), [0, .0, 0], [1, .88, 1], [PI / 2, 0, 0])); c.skirt.position.y = .86; T.add(c.skirt); sleeve = 'puff'; c.puff = d; pant = dk;
   }
   if (k.do === 'bo') {
-    const s = cloth('caro', '#ff8a5c', '#fff1e0', [6, 4]), j = pant = cloth('bo', '#4a78c8', '#ffffff', [3, 3]); T.add(lathe(s, k.body, DEPTH), wrap(j, .305, .94, .03), wrap(j, .88, 1.15, .045, [0, .55]), ring(j, .94, .024, .03), ...strap(j, .42, 1.1), ...[-1, 1].map(q => btn(GOLD, q * .42, 1.1, .05, .09)), rbox(j, at(0, .96, .06), [.34, .2, .05], .05, [.02, 0, 0]), stitch([at(-.5, .92, .055), at(-.5, 1.12, .055), at(0, 1.135, .055), at(.5, 1.12, .055), at(.5, .92, .055)], '#ffd98a'),
+    const s = cloth('caro', '#ff8a5c', '#fff1e0', [6, 4]), j = pant = cloth('bo', '#4a78c8', '#ffffff', [3, 3]); const A = c.ao = new THREE.Group(); T.add(A, c.da = lathe(sk, k.body.map(([x, y]) => [x * .985, y]), DEPTH)); A.add(lathe(s, k.body, DEPTH), wrap(j, .305, .94, .03), wrap(j, .88, 1.15, .045, [0, .55]), ring(j, .94, .024, .03), ...strap(j, .42, 1.1), ...[-1, 1].map(q => btn(GOLD, q * .42, 1.1, .05, .09)), rbox(j, at(0, .96, .06), [.34, .2, .05], .05, [.02, 0, 0]), stitch([at(-.5, .92, .055), at(-.5, 1.12, .055), at(0, 1.135, .055), at(.5, 1.12, .055), at(.5, .92, .055)], '#ffd98a'),
       ring(cloth('tron', '#ffd23f'), 1.29, .07, .03), taper(cloth('tron', '#ffd23f'), [at(.3, 1.27, .06), at(.36, 1.12, .1), at(.42, .96, .1)], .075, .05)); sleeve = s; cuff = s;
   }
   if (k.do === 'ong') {
@@ -227,6 +227,7 @@ export function makeChar(who) {
   const puff = sleeve === 'puff', up = puff ? sk : sleeve, fur = (o, m) => m === sk ? furry(o) : o;
   c.arms = [-1, 1].map(q => { const m = x => x === sk ? furry({ material: sk }).material : x, r0 = up === sk ? .125 : .14, r1 = fore === sk ? .105 : .122;
     const a = { q, tube: makeArm(m(up), m(fore), r0, r1), sh: fur(orb(puff ? c.puff : up, [q * k.sh, 1.16, .05], puff ? .2 : r0 * 1.04), puff ? 0 : up), hand: makeHand(k) }; if (q < 0) a.flip = 1; if (cuff) { a.cuff = mesh(new THREE.TorusGeometry(.128, .032, 8, 24), cuff); T.add(a.cuff); } T.add(a.tube, a.sh, a.hand); return a; });
+  if (c.da) c.arms.forEach(a => { a.mac = a.tube.material; a.vai = a.sh.material; a.tran = [sk, sk]; });
   const H = c.head = new THREE.Group(); H.position.set(0, 1.42, k.stoop ? .07 : 0); T.add(H); makeHead(k, c, H, T);
   if (c.ao) {
     const [rx, ry, rz] = k.head, z = surf(k.head), vet = (p, r, ay = 0) => grp(...[[0, 0, 1], [.75, .35, .6], [-.55, -.6, .55]].map(([dx, dy, q]) => ball(MUD, [dx * r, dy * r, 0], [r * q, r * q * .8, .022]))).translateX(p[0]).translateY(p[1]).translateZ(p[2]).rotateY(ay);
@@ -238,6 +239,9 @@ export function makeChar(who) {
     const N = 130, im = c.botDau = new THREE.InstancedMesh(BUB, FOAM, N), M = new THREE.Matrix4(); im.frustumCulled = false; im.foamN = N; im.count = 0;
     for (let i = 0; i < N; i++) { const a = i * 2.4, q = sqrt(rnd(i + 21)), top = i % 3 === 0, x = cos(a) * q * (top ? .24 : .6), zz = sin(a) * q * (top ? .2 : .5), y = ry * sqrt(max(.04, 1 - (x / rx) ** 2 - (zz / rz) ** 2)) + (top ? .06 + .3 * rnd(i + 31) * (1 - q) : .015), r = .05 + .075 * rnd(i + 41) ** 1.6; M.makeScale(r, r, r).setPosition(x, y, zz); im.setMatrixAt(i, M); }
     F.add(im);
+    const NR = 110, rau = c.rau = new THREE.InstancedMesh(BUB, FOAM, NR), [mx, my, mz] = k.muz; rau.frustumCulled = false; rau.foamN = NR; rau.count = 0;
+    for (let i = 0; i < NR; i++) { const a = -PI * (.06 + .88 * rnd(i + 61)), q = .92 + .5 * rnd(i + 62) * -sin(a), x = cos(a) * mx * q, y = -.18 + sin(a) * my * q, r = .045 + .06 * rnd(i + 63) ** 1.5; M.makeScale(r, r, r).setPosition(x, y, rz * .6 + mz * (.35 + .5 * rnd(i + 64)) * (.5 + .5 * -sin(a))); rau.setMatrixAt(i, M); }
+    c.jaw.add(rau);
   }
   return c;
 }
@@ -256,7 +260,9 @@ export const ACT = {
   vo_tay: b => { const o = .1 + .26 * bn(b); return { R: [o, 1.12, .66, -.35, -PI / 2, 0], y: .05 * bn(b), roll: .04 * sin(b * PI / 2), face: 'cuoi' }; },
   nhay_cao: b => ({ R: [1.08, 1.62, .42, 0, 0, -.35], y: .5 * bn(b / 2), legs: .3 * sin(b * PI), face: 'cuoi' }),
   goi_dau: b => { const s = sin(b * TAU); return { R: [.76 + .04 * s, 1.88 + .09 * s, .56, 0, -PI / 2, .35, .35], L: [-.76 + .04 * s, 1.88 - .09 * s, .56, 0, PI / 2, -.35, .35], spread: 1, y: .02 * bn(b), roll: .05 * sin(b * PI / 2), nod: .08, face: 'cuoi' }; },
-  rua_tai: b => { const s = .08 * sin(b * TAU), trai = Math.floor(b / 4) % 2, tren = [.84, 1.9 + s, .45, 0, -PI / 2, .3, .4]; return { R: trai ? REST : tren, L: trai ? [-tren[0], tren[1], tren[2], 0, PI / 2, -.3, .4] : LREST, roll: (trai ? 1 : -1) * .1, y: .02 * bn(b), face: 'cuoi' }; },
+  rua_tai: b => { const s = .08 * sin(b * TAU); return { R: [.86, 1.9 + s, .5, 0, -PI / 2, .3, .4], L: [-.86, 1.9 - s, .5, 0, PI / 2, -.3, .4], roll: .12 * sin(b * PI / 2), y: .02 * bn(b), face: 'cuoi' }; },
+  chay: b => { const s = sin(b * TAU); return { R: [.62, 1.0 + .22 * s, .3 + .35 * s, .5, 0, -.2, .6], L: [-.62, 1.0 - .22 * s, .3 - .35 * s, .5, 0, .2, .6], y: .16 * bn(b * 2), legs: 1.6 * s, lean: .12, roll: .07 * s, face: 'cuoi' }; },
+  lac: b => { const s = sin(b * TAU * 2); return { R: [.78, 1.05 + .12 * s, .55, .3, 0, -.5], L: [-.78, 1.05 - .12 * s, .55, .3, 0, .5], spread: 1, no: .42 * s, roll: .13 * s, y: .03, face: 'cuoi' }; },
   rua_mui: b => ({ R: [.42 + .05 * sin(b * TAU), 1.72 + .05 * cos(b * TAU), .88, 0, -.5, .9, .7], point: 1, L: LREST, y: .02 * bn(b), face: 'hien' }),
   ky_tay: b => { const s = sin(b * TAU / 2); return { R: [-.2 + .22 * s, 1.14 + .04 * s, .82, PI / 2, -1.2, .4, .5], L: [-.66, 1.06, .72, PI / 2, .3, 0], y: .02 * bn(b), nod: .1, face: 'vui' }; },
   te_nuoc: b => ({ R: [.72, .98 + .34 * bn(b), .78, PI / 2 - .6, 0, -.3], spread: 1, y: .05 * bn(b), roll: .05 * sin(b * PI / 2), face: 'cuoi' }),
@@ -304,9 +310,9 @@ export const ACT = {
   doc_sach: b => ({ R: [.34, .98, .82, -.4, -PI / 2, 0, .4], y: .02 * bn(b), roll: .03 * sin(b * PI / 2), nod: .1, face: 'cuoi' }),
 };
 // nét mặt: [mắt, cỡ mắt, lông mày cao, lông mày nghiêng, miệng khép, mí sụp]
-export const FACE = { vui: ['open', 1, 0, 0, 'smile'], cuoi: ['joy', 1, .04, 0, 'open'], hien: ['open', .97, .02, .12, 'smile', .2], ngac_nhien: ['open', 1.12, .08, .1, 'o', -.15], lo: ['open', 1.04, .03, .4, 'sad'], buon: ['open', .92, 0, .5, 'sad', .35], chau: ['open', .96, -.02, -.32, 'sad', .22], ngu: ['nap', 1, .02, 0, 'smile'] };
+export const FACE = { vui: ['open', 1, .02, .13, 'smile'], cuoi: ['joy', 1, .05, .12, 'open'], hien: ['open', .97, .02, .12, 'smile', .2], ngac_nhien: ['open', 1.12, .08, .1, 'o', -.15], lo: ['open', 1.04, .03, .4, 'sad'], buon: ['open', .92, 0, .5, 'sad', .35], chau: ['open', .96, -.02, -.32, 'sad', .22], ngu: ['nap', 1, .02, 0, 'smile'] };
 
-const BUSY = /^(goi|rua_|ky_|te_nuoc|xoa|hung|lau|ngui|an$|chuoi|chai|nho|doc|rua|tham|dan$|thom|xem|om_tay|om_do|cam_|dua|xin|nay_bong|xep)/;      // hai tay đang làm việc: thân lắc ít để tay không lệch khỏi vòi nước, đạo cụ
+const BUSY = /^(lac|goi|rua_|ky_|te_nuoc|xoa|hung|lau|ngui|an$|chuoi|chai|nho|doc|rua|tham|dan$|thom|xem|om_tay|om_do|cam_|dua|xin|nay_bong|xep)/;      // hai tay đang làm việc: thân lắc ít để tay không lệch khỏi vòi nước, đạo cụ
 const V = (...a) => new THREE.Vector3(...a), tmp2 = V();
 // o: {mouth: khẩu hình | null, dirt, foam, face, turn, cry, gaze: [x, y] -1..1, alt: 1 thì đổi bên động tác}
 export function poseChar(c, act, b, u, o = {}) {
@@ -324,7 +330,7 @@ export function poseChar(c, act, b, u, o = {}) {
   c.tuft.rotation.set(-.9 * vy + .1 * sin(b * PI - .9), 0, .2 * sin(b * PI - .9) - lr * .8);
   if (c.bell) c.bell.rotation.set(-vy * 1.5, 0, .35 * sin(b * PI - .8) - lr);
   if (c.skirt) { c.skirt.rotation.set(-vy * .4, 0, lr * 1.1 - roll * .5); const w = 1 + max(-.08, min(.16, -vy * .9)); c.skirt.scale.set(w, 2 - w, w); }
-  c.tail.rotation.set(0, 0, .3 * sin(b * PI) + .15 * sin(b * TAU - 1));
+  c.tail.visible = !o.tran; c.tail.rotation.set(0, 0, .3 * sin(b * PI) + .15 * sin(b * TAU - 1));
   const Rh = p.R, Lh = p.L || [-p.R[0], p.R[1], p.R[2], p.R[3], -p.R[4], -p.R[5], p.R[6]];
   c.arms.forEach(a => {
     const h = a.q > 0 ? Rh : Lh, S = V(a.q * k.sh, 1.16, .05), low = h[1] < 1.05 ? 1 : max(0, 1 - (h[1] - 1.05) / .25), E = V(h[0] + (abs(h[0]) > .55 ? a.q * (k.sh - .4) * .8 : 0), h[1], h[2] + (k.push || 0) * low), d = tmp2.copy(E).sub(S), l = .475, len = min(d.length(), l * 1.96);
@@ -333,7 +339,7 @@ export function poseChar(c, act, b, u, o = {}) {
     const wr = V(0, -.13, 0).applyEuler(a.hand.rotation).multiplyScalar(hs).add(E), dv = wr.clone().sub(S), L = min(dv.length(), l * 1.99); dv.normalize();
     const pole = V(a.q * .8, -.75, -.35); pole.addScaledVector(dv, -pole.dot(dv)).normalize();
     const el = S.clone().addScaledVector(dv, L / 2).addScaledVector(pole, sqrt(max(0, l * l - L * L / 4)));
-    const mid = S.clone().add(wr).multiplyScalar(.5), bend = el.clone().sub(mid).multiplyScalar(1.7).add(mid), end = wr.clone().lerp(E, .35), curve = a.tube.shape(S, bend, end); if (a.cuff) { a.cuff.position.copy(curve.getPoint(.52)); a.cuff.quaternion.setFromUnitVectors(V(0, 0, 1), curve.getTangent(.52)); }
+    const mid = S.clone().add(wr).multiplyScalar(.5), bend = el.clone().sub(mid).multiplyScalar(1.7).add(mid), axis = V(0, 1, 0).applyEuler(a.hand.rotation), end = E.clone().addScaledVector(axis, -.015 * hs), c1 = S.clone().lerp(bend, .62), c2 = E.clone().addScaledVector(axis, -.3 * hs).lerp(bend, .22), curve = a.tube.shape(S, c1, c2, end, .078 * hs); if (a.cuff) { a.cuff.position.copy(curve.getPoint(.52)); a.cuff.quaternion.setFromUnitVectors(V(0, 0, 1), curve.getTangent(.52)); }
     a.hand.shape(Math.round((h[6] || 0) * 5) / 5, !!p.spread, !!(p.point && a.q > 0), !!(p.thumbUp && a.q < 0));
     a.hand.dirt.visible = o.dirt > .02; a.hand.dirt.scale.set(1, 1, max(.01, o.dirt || 0)); a.hand.dirt.children.forEach((m, i) => m.visible = i / 8 < (o.dirt || 0));
     a.hand.scrape.visible = a.q > 0 && !!o.scrape && !o.bang; a.hand.bandage.visible = a.q > 0 && !!o.bang;
@@ -341,9 +347,10 @@ export function poseChar(c, act, b, u, o = {}) {
   });
   c.cheekMud.visible = o.dirt > .5 && !c.lam;
   if (c.ao) {
-    c.ao.visible = !o.tran && !o.khan; c.khan.visible = c.mu.visible = !!o.khan; c.tuft.visible = !o.khan; c.legs.forEach(g => g.visible = !o.tran);
+    c.ao.visible = !o.tran && !o.khan; if (c.khan) c.khan.visible = !!o.khan; c.mu.visible = !!o.khan; if (c.da) c.arms.forEach(a => { a.tube.material = o.tran ? a.tran : a.mac; a.sh.material = o.tran ? a.tran[0] : a.vai; a.cuff.visible = !o.tran; }); c.tuft.visible = !o.khan; c.legs.forEach(g => g.visible = !o.tran);
     const n = Math.round(c.lam.length * Math.max(0, Math.min(1, o.lam || 0))); c.lam.forEach((m, i) => m.visible = i >= c.lam.length - n);
-    c.botDau.count = Math.round(c.botDau.foamN * Math.max(0, Math.min(1, o.dau || 0)));
+    c.botDau.count = Math.round(c.botDau.foamN * Math.max(0, Math.min(1, o.goi || 0)));
+    c.rau.count = Math.round(c.rau.foamN * Math.max(0, Math.min(1, o.rau || 0)));
   }
   // nét mặt
   const f = FACE[o.face || p.face]; if (!f) throw new Error('không có nét mặt: ' + o.face);

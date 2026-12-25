@@ -1,4 +1,4 @@
-# Tài liệu đăng YouTube: Sharing Is Caring Song with Baby Buffalo
+# Tài liệu đăng YouTube: Sharing Is Caring Song with Boo Boo & Friends
 
 Video: `sharing.mp4`
 
@@ -7,25 +7,25 @@ Video: `sharing.mp4`
 1. **Nên dùng.** (85 ký tự)
 
    ```text
-   Sharing Is Caring Song 🤝 Take Turns and Share! | Good Manners for Kids | Baby Buffalo
+   Sharing Is Caring Song 🤝 Take Turns and Share! | Good Manners for Kids | Boo Boo & Friends
    ```
 2. (63 ký tự)
 
    ```text
-   No, It's Mine! 🔴 Sharing Is Caring Song for Kids | Baby Buffalo
+   No, It's Mine! 🔴 Sharing Is Caring Song for Kids | Boo Boo & Friends
    ```
 3. (76 ký tự)
 
    ```text
-   One for You, One for Me 🍎 Sharing Is Caring Song for Toddlers | Baby Buffalo
+   One for You, One for Me 🍎 Sharing Is Caring Song for Toddlers | Boo Boo & Friends
    ```
 
 ## Mô tả (1937/5000 ký tự)
 
 ```text
-Sing the Sharing Is Caring Song with Baby Buffalo! Share, take turns and be a good friend. 🤝
+Sing the Sharing Is Caring Song with Boo Boo & Friends! Share, take turns and be a good friend. 🤝
 
-Baby Buffalo has a big red ball and doesn't want to share it. When new friend Lulu feels sad, Mommy shows them how to take turns. Then the friends share apples, build a tall block tower and dance with the whole family. A gentle sharing song for toddlers, preschoolers and kindergarten kids, with words on screen to sing along.
+Boo Boo has a big red ball and doesn't want to share it. When new friend Lulu feels sad, Mommy shows them how to take turns. Then the friends share apples, build a tall block tower and dance with the whole family. A gentle sharing song for toddlers, preschoolers and kindergarten kids, with words on screen to sing along.
 
 What kids learn:
 • Taking turns with a toy
@@ -34,10 +34,10 @@ What kids learn:
 • Saying thank you
 • A Your Turn break to practise offering with both hands
 
-Parents: after the song, pick one toy and practise together. Say "my turn", count to ten, then "your turn". Praise the waiting as much as the sharing. Subscribe to sing more with the Baby Buffalo family! 💛
+Parents: after the song, pick one toy and practise together. Say "my turn", count to ten, then "your turn". Praise the waiting as much as the sharing. Subscribe to sing more with Boo Boo & Friends! 💛
 
 Chapters:
-0:00 Baby Buffalo's red ball
+0:00 Boo Boo's red ball
 0:37 Share, share, take turns
 0:58 One apple for you
 1:38 Building blocks together
@@ -87,7 +87,7 @@ Bye-bye, friends, go share today!
 ## Tag (410/500 ký tự)
 
 ```text
-sharing is caring song, sharing is caring, sharing song for kids, sharing song for toddlers, take turns song, taking turns for kids, good manners song, friendship song for kids, social skills for toddlers, kindness song for kids, good habits song, preschool songs, kindergarten songs, toddler songs, kids songs, nursery rhymes, sing along songs for kids, family songs for kids, baby buffalo
+sharing is caring song, sharing is caring, sharing song for kids, sharing song for toddlers, take turns song, taking turns for kids, good manners song, friendship song for kids, social skills for toddlers, kindness song for kids, good habits song, preschool songs, kindergarten songs, toddler songs, kids songs, nursery rhymes, sing along songs for kids, family songs for kids, boo boo and friends
 ```
 
 ## Thumbnail

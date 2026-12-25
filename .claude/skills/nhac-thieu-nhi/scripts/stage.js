@@ -1,5 +1,6 @@
 // Đạo diễn: đọc timeline, đặt nhân vật, máy quay, ánh sáng, chữ. window.frame(T, t) trả ảnh JPEG của giây t.
 import { THREE, SET, PROP, ACT, CAST, FACE, makeChar, poseChar, makeGerm, viseme, bubble, ball, cyl, star, mat, grp, tex, rnd, ease, lerp } from '/world.js';
+import { logo } from '/logo.js';
 const { sin, cos, abs, max, min, sqrt, PI } = Math, W = 1920, H = 1080, TAU = PI * 2;
 const R3 = +(new URLSearchParams(location.search).get('scale') || .8);      // cỡ hình 3D so với 1920x1080; chữ luôn nét đủ
 const gl = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true });
@@ -74,6 +75,7 @@ function playthings(L, t, b) {
     } else if (v.nay) { const h = handAt(v.o, v.tay, co), r = .26 * co; o.position.set(h.x, lerp(r, h.y - .02, abs(Math.cos(b * PI))), h.z + .12); o.rotation.z = b * 1.6; }
     else o.position.copy(handAt(v.o, v.tay, co));
     o.position.y += v.dy || 0;
+    if (v.len) { const e = min(1, max(0, b - L.b0) / 1.4), q = ease(e); o.position.y += .3 * sin(e * PI); o.position.z += .16; o.scale.setScalar(co * (.05 + .95 * q)); o.rotation.y = (1 - q) * TAU + .3 * sin(b * PI / 2); o.rotation.z = .12 * sin(b * PI); if (v.tung) o.position.y += .26 * abs(sin(b * PI / 2)) * q; }   // đồ chơi vọt lên từ bọt
   });
   // tháp khối: thap: n hoặc [đầu, cuối]; khối mới rơi từ trên xuống
   const n = L.thap == null ? 0 : Array.isArray(L.thap) ? lerp(L.thap[0], L.thap[1], max(0, min(1, u * 1.25))) : L.thap;
@@ -96,8 +98,10 @@ function pose3d(L, t, b) {
   L.cast.forEach((who, i) => {
     const c = getChar(who), acts = L.seq ? [L.seq[Math.floor(max(0, b0) / 2) % L.seq.length]] : L.act; c.root.visible = true; let x = xs[i], act = acts[i % acts.length], y = set.y || 0, turn = L.turn?.[who] ?? (L.cast.length === 2 && !(L.bg === 'phong_tam' && L.bon !== false && !i) ? -Math.sign(x || -xs[1]) * .3 : -x * .05);
     if (L.vao === who) { const e = min(1, b0 / 3); if (e < 1) { x += (x >= 0 ? 1 : -1) * 4.2 * (1 - ease(e)); y += .16 * abs(sin(b0 * PI * 1.5)); turn = (x >= 0 ? -1 : 1) * .9 * (1 - e * .6); act = 'vay'; } }
+    if (L.di?.[who]) { const d = L.di[who], p = max(0, min(.999, u)) * (d.length - 1), n = Math.floor(p), v = d[n + 1] - d[n]; x = lerp(d[n], d[n + 1], ease(p - n)); turn = Math.sign(v) * .7 * min(1, 4 * min(p - n, 1 - p + n)); }   // chạy qua các điểm
+    const no = L.troi && !i ? min(1, max(0, b0) / 1.5) : 1, phong = .28 + .72 * ease(no) + .1 * sin(no * PI) * no; if (no < 1) y += .5 * (1 - ease(no)); c.root.scale.setScalar(c.k.s * phong);   // bật lên từ trong bọt, to dần
     c.root.position.set(x, y, L.z?.[who] ?? (L.cast.length > 3 && i % 2 ? -.5 : !i && c.k.s > 1 && L.bg === 'phong_tam' && L.bon !== false ? -.16 : 0));
-    poseChar(c, act, b, u, { mouth: singers.includes(who) ? sing : null, alt: L.cast.length > 2 ? i % 2 : 0, dirt: val(L.dirt, who, u), foam: val(L.foam, who, u), bot: val(L.bot, who, u), lam: val(L.lam, who, u), dau: val(L.dau, who, u), tran: !!L.tam && L.tam !== 'trong' && !i, khan: !!L.khan_quan && !i, face: typeof L.face === 'string' ? L.face : L.face?.[who], turn, cry: L.khoc === who, hands: L.tay_to, scrape: val(L.dau, who, u), bang: val(L.bang, who, u), gaze: L.your_turn ? [0, 0] : undefined });
+    poseChar(c, act, b, u, { mouth: singers.includes(who) ? sing : null, alt: L.cast.length > 2 ? i % 2 : 0, dirt: val(L.dirt, who, u), foam: val(L.foam, who, u), bot: val(L.bot, who, u), lam: val(L.lam, who, u), goi: val(L.goi, who, u), rau: val(L.rau, who, u), tran: !!L.tam && L.tam !== 'trong' && !i, khan: !!L.khan_quan && !i, face: typeof L.face === 'string' ? L.face : L.face?.[who], turn, cry: L.khoc === who, hands: L.tay_to, scrape: val(L.dau, who, u), bang: val(L.bang, who, u), gaze: L.your_turn ? [0, 0] : undefined });
     const hp = typeof L.hold === 'string' ? (i ? null : L.hold) : L.hold?.[who];
     if (hp) {
       if (!PROP[hp]) throw new Error(`không có đạo cụ: ${hp}`);
@@ -108,6 +112,7 @@ function pose3d(L, t, b) {
         if (c.brush) { c.mouthPt.getWorldPosition(o.position).add(new THREE.Vector3(c.brush[0] * c.k.s, c.brush[1] * c.k.s, .1 * c.k.s)); o.quaternion.setFromUnitVectors(new THREE.Vector3(1, 0, 0), hand.sub(o.position).normalize()); }
         else { o.position.copy(hand).add(new THREE.Vector3(0, .5 * c.k.s, .12)); o.rotation.set(0, 0, -PI / 2); }
       } else if (hp === 'khan') { const a = c.arms[0].hand.getWorldPosition(new THREE.Vector3()); h.getWorldPosition(o.position).add(a).multiplyScalar(.5); o.position.y -= .02; o.position.z += .1; o.scale.setScalar(.95 * c.k.s); o.rotation.set(-.15, .15 * sin(b * TAU), .12 * sin(b * TAU)); }
+      else if (hp === 'mut') { o.position.copy(h.localToWorld(new THREE.Vector3(0, .03, .13))); h.getWorldQuaternion(o.quaternion); o.scale.setScalar(.95 * c.k.s); }   // áp sát lòng bàn tay
       else { if (hp === 'chuoi_boc') h.getWorldPosition(o.position).add(new THREE.Vector3(0, .13 * c.k.s, .1)); else o.position.copy(h.localToWorld(new THREE.Vector3(0, .13, .12))); if (hp === 'banh') o.position.z += .06; o.scale.setScalar(.95 * c.k.s); o.rotation.set(hp === 'chuoi_boc' ? -.25 : 0, 0, hp === 'chuoi_boc' ? 0 : .5 + .1 * sin(b * PI)); }
     }
   });
@@ -125,7 +130,11 @@ function pose3d(L, t, b) {
   const fx = L.fx || [];
   // vòi sen xối nước lên đầu nhân vật đầu (câu có "sen": true)
   { const x = c0.root.position.x, top = 3.02 * c0.k.s; sen.visible = !!L.sen; sen.position.set(x + .06 * sin(b * PI / 2), top, .55); sen.rotation.z = .08 * sin(b * PI / 2);
-    giot.forEach((o, i) => { o.visible = !!L.sen; const v = (b * 1.1 + rnd(i + 90)) % 1, a = rnd(i + 91) * TAU, r = sqrt(rnd(i + 92)); o.position.set(x + cos(a) * r * (.25 + .7 * v), top - .12 - 2.3 * v * v - .2 * v, .55 + sin(a) * r * (.25 + .5 * v)); }); }
+    const te = fx.includes('te'), lac = fx.includes('lac'), S0 = c0.k.s;
+    giot.forEach((o, i) => { o.visible = !!L.sen || te || lac; o.scale.set(.022, .06, .022); const v = (b * (L.sen ? 1.1 : te ? .5 : 1) + rnd(i + 90) * (te ? .12 : 1)) % 1, a = rnd(i + 91) * TAU, r = sqrt(rnd(i + 92)), q = i % 2 ? 1 : -1;
+      if (L.sen) o.position.set(x + cos(a) * r * (.25 + .7 * v), top - .12 - 2.3 * v * v - .2 * v, .55 + sin(a) * r * (.25 + .5 * v));
+      else if (te) { o.position.set(x + q * (.75 + (.2 + 1.3 * r) * v) * S0, 1 + (3 + 2.6 * rnd(i + 93)) * v - 5.2 * v * v, .5 + .9 * sin(a) * v); o.scale.setScalar(.03 + .035 * rnd(i + 94)); }   // té nước theo nhịp
+      else { o.position.set(x + cos(a) * (.8 + 2.4 * v) * S0, (2 + sin(a) * (.5 + 1.3 * v)) * S0 - 1.2 * v * v, .5 + 2.2 * r * v); o.scale.setScalar(.03 + .035 * rnd(i + 94)); } }); }
   if (fx.includes('vun_banh')) { c0.mouthPt.getWorldPosition(vun.position); vun.visible = true; vun.children.forEach((o, i) => { const v = (b / 2 + rnd(i) * .15) % 1, a = rnd(i + 5) * TAU; o.position.set(cos(a) * (.2 + .9 * v), sin(a) * .5 * v - 1.1 * v * v, .12 + .2 * rnd(i + 9)); o.scale.setScalar((.03 + .03 * rnd(i + 2)) * max(.05, 1 - v)); }); } else vun.visible = false;   // vụn bánh bắn ra
   if (fx.includes('vun_bun')) { bunv.visible = true; c0.arms[0].hand.getWorldPosition(bunv.position); bunv.position.x = c0.root.position.x; bunv.children.forEach((o, i) => { const v = (b / 2 + rnd(i) * .12) % 1, s = i % 2 ? 1 : -1; o.position.set(s * (.35 + 1.4 * v * (.4 + rnd(i + 5))), 1.5 * v * (.3 + rnd(i + 8)) - 1.5 * v * v, .2 + .3 * rnd(i + 9)); o.scale.setScalar(.035 * (.6 + rnd(i + 2)) * max(.05, 1 - v)); }); } else bunv.visible = false;   // bùn bắn ra
   const tayP = () => c0.arms[1].hand.getWorldPosition(new THREE.Vector3());   // bàn tay phải của người đầu
@@ -138,11 +147,11 @@ function pose3d(L, t, b) {
   // máy quay
   const fi = L.focus ? L.cast.indexOf(L.focus) : -1; if (L.focus && fi < 0) throw new Error(`focus '${L.focus}' không có trong cast`);
   const one = fi >= 0 || L.cast.length === 1, k = one ? CAST[L.cast[max(0, fi)]] : { s: max(...L.cast.map(c => CAST[c].s)) }, cx = one ? xs[max(0, fi)] : (min(...xs) + max(...xs)) / 2, span = max(...xs) - min(...xs);
-  const C = { toan: [max(9.6, (span + 3.5) / .93), 1.42 * k.s, 1.0], trung: [max(7.1 * k.s, one ? 0 : (span + 2.7) / .93), 1.42 * k.s, .6], can: [5.6 * k.s, 1.62 * k.s, .3], tay: [4.6 * k.s, 1.4 * k.s, .8 * k.s], mat: [4 * k.s, 1.72 * k.s, .1] }[L.cam];
+  const C = { toan: [max(9.6, (span + 3.5) / .93), 1.42 * k.s, 1.0], trung: [max(7.1 * k.s, one ? 0 : (span + 2.7) / .93), 1.42 * k.s, .6], can: [5.6 * k.s, 1.62 * k.s, .3], tay: [4.6 * k.s, 1.4 * k.s, .8 * k.s], mat: [4 * k.s, 1.72 * k.s, .1], tren: [6.6 * k.s, 1.25 * k.s, 3.7], thap: [5.6 * k.s, 1.7 * k.s, -.75], cheo: [5.7 * k.s, 1.6 * k.s, .7], cheo2: [6.2 * k.s, 1.5 * k.s, .5] }[L.cam];
   if (!C) throw new Error(`không có cam: ${L.cam}`);
   // năm kiểu máy thay phiên nhau: tiến vào, lùi ra, lượn trái, lượn phải, hạ từ trên cao; cộng nhịp thở rất nhẹ
   const [d0, ly0, up] = C, e = ease(u), kind = L.i % 5, close = L.cam === 'tay' || L.cam === 'mat' ? .5 : 1, ly = ly0 + (L.card && !L.card_low ? .95 : 0), y0 = set.y || 0, q = (e - .5) * close;
-  const d = d0 * (1 + [-.09, .08, -.03, -.03, -.05][kind] * q), ang = [.015, -.015, .17, -.17, .03][kind] * q + .006 * sin(b * PI / 8), h = up + [0, .1, 0, 0, -.7][kind] * q + .02 * sin(b * PI / 4);
+  const goc = { cheo: .5, cheo2: -.5 }[L.cam] || 0, d = d0 * (1 + [-.09, .08, -.03, -.03, -.05][kind] * q), ang = goc + [.015, -.015, .17, -.17, .03][kind] * q + .006 * sin(b * PI / 8), h = up + [0, .1, 0, 0, -.7][kind] * q + .02 * sin(b * PI / 4);
   cam.position.set(cx + sin(ang) * d, ly + h + y0, cos(ang) * d); cam.lookAt(cx, ly - .045 * d0 + y0, 0); cam.rotateZ(.004 * sin(b * PI / 4));
   sun.target.position.set(cx, 1, 0); sun.position.set(cx + 4.5, 9, 7);
 }
@@ -162,10 +171,13 @@ function subtitle(L, t) {
   const draw = (w, i, x, pass) => { const on = t >= w[1], hot = on && t < w[2] + .08, p = hot ? sin(min(1, (t - w[1]) / max(.15, w[2] - w[1])) * PI) : 0; g.save(); g.translate(x + ws[i] / 2, y - 16 * p); g.scale(1 + .12 * p, 1 + .12 * p); g.font = F(size); g.textAlign = 'center'; g.lineJoin = 'round'; if (pass) { g.fillStyle = on ? PAL[L.kind] || '#ffd23f' : '#fff'; g.fillText(w[0], 0, 0); } else { g.lineWidth = size * .3; g.strokeStyle = '#3b2a6b'; g.strokeText(w[0], 0, 0); } g.restore(); };
   each((w, i, x) => draw(w, i, x, 0)); each((w, i, x) => draw(w, i, x, 1));
 }
+const LOGO = new Image(); LOGO.src = '/logo.png'; await LOGO.decode().catch(() => {});
 function overlay(T, L, t, b) {
-  g.textAlign = 'right'; g.textBaseline = 'alphabetic'; g.globalAlpha = .92; if (T.logo) text(T.logo, W - 48, 84, 44, '#fff', '#3b2a6b', 12); g.globalAlpha = 1;
+  const co = LOGO.width && T.logo === 'Boo Boo & Friends';
+  if (co) { const w = 285; g.imageSmoothingQuality = 'high'; g.drawImage(LOGO, 26, 18, w, w * LOGO.height / LOGO.width); }   // logo hình ở góc trái
+  else if (T.logo) { g.textAlign = 'right'; g.textBaseline = 'alphabetic'; g.globalAlpha = .92; text(T.logo, W - 48, 84, 44, '#fff', '#3b2a6b', 12); g.globalAlpha = 1; }
   if (L.buoc) { // số bước to để bé đếm theo
-    const p = min(1, (t - L.start) / .35), s = p < 1 ? 1 + .35 * sin(p * PI) : 1 + .03 * sin(b * PI); g.save(); g.translate(150, 150); g.scale(s * ease(p * 2), s * ease(p * 2));
+    const p = min(1, (t - L.start) / .35), s = p < 1 ? 1 + .35 * sin(p * PI) : 1 + .03 * sin(b * PI); g.save(); g.translate(co ? W - 150 : 150, 150); g.scale(s * ease(p * 2), s * ease(p * 2));
     g.beginPath(); g.arc(0, 0, 88, 0, TAU); g.fillStyle = '#fff'; g.fill(); g.beginPath(); g.arc(0, 0, 74, 0, TAU); g.fillStyle = ['#ff6f8d', '#ff9f43', '#3dbb6c', '#3aa0f2', '#9b6bf0', '#ff6f8d'][(L.buoc - 1) % 6]; g.fill();
     g.textAlign = 'center'; text(String(L.buoc), 0, 38, 112, '#fff'); g.restore();
   }
@@ -195,5 +207,18 @@ window.thumb = T => { // nhân vật to bên phải, chữ to bên trái
   cam.setViewOffset(W, H, c.dx ?? -330, c.dy ?? -70, W, H); draw(); cam.clearViewOffset(); g.drawImage(gl.domElement, 0, 0, W, H);
   g.textAlign = 'left'; g.textBaseline = 'alphabetic'; const ws = c.text.split('\n'); ws.forEach((s, k) => { let z = 300; g.font = F(z); z = min(z, z * 900 / g.measureText(s).width); const y = H / 2 + 100 + (k - (ws.length - 1) / 2) * 300; text(s, 80, y, z, '#fff', '#fff', z * .42); text(s, 80, y, z, k % 2 ? '#ff5f86' : '#ffc929', '#3b2a6b', z * .2); });
   return cv.toDataURL('image/jpeg', .95);
+};
+// đầu nhân vật tách nền: chụp trên nền đen rồi nền trắng, chỗ khác nhau là chỗ trong suốt
+window.logo = (who = 'nghe', act = 'vay') => {
+  pose3d({ words: [], kind: 'doan', start: 0, end: 4, i: 0, b0: 0, section: 'logo', bg: 'san_khau', cast: [who], act: [act], cam: 'mat', text: '', face: 'cuoi' }, 2, 2);
+  const an = scene.children.filter(o => o.visible && !o.isLight && o !== chars[who].root), nen = scene.background, c = chars[who]; an.forEach(o => o.visible = false);
+  c.root.position.set(0, 0, 0); c.root.rotation.set(0, .12, 0); poseChar(c, 'dung', 2, .5, { face: 'vui', mouth: null, gaze: [0, 0], turn: .1 });
+  const an2 = []; let p = c.head; while (p !== c.root) { p.parent.children.forEach(o => { if (o !== p && o.visible) { o.visible = false; an2.push(o); } }); p = p.parent; }
+  const k = c.k.s; cam.position.set(0, 1.95 * k, 5.4 * k); cam.lookAt(0, 1.95 * k, 0);
+  const chup = m => { scene.background = new THREE.Color(m); draw(); const o = document.createElement('canvas'); o.width = gl.domElement.width; o.height = gl.domElement.height; const q = o.getContext('2d', { willReadFrequently: true }); q.drawImage(gl.domElement, 0, 0); return [o, q, q.getImageData(0, 0, o.width, o.height)]; };
+  const [o, q, D] = chup('#000000'), T = chup('#ffffff')[2], w = o.width, h = o.height, bk = D.data, wh = T.data, nd = bk[1], nw = wh[1]; let l = w, t = h, r = 0, z = 0;
+  for (let i = 0; i < bk.length; i += 4) { const a = 1 - Math.max(0, Math.min(1, (wh[i + 1] - bk[i + 1]) / 215)); if (a > .02) for (let j = 0; j < 3; j++) bk[i + j] = Math.min(255, bk[i + j] / a); bk[i + 3] = a < .04 ? 0 : a * 255; if (a > .1) { const x = (i / 4) % w, y = i / 4 / w | 0; l = min(l, x); r = max(r, x); t = min(t, y); z = max(z, y); } }
+  q.putImageData(D, 0, 0); const f = document.createElement('canvas'); f.width = r - l + 1; f.height = z - t + 1; f.getContext('2d').drawImage(o, -l, -t);
+  an.concat(an2).forEach(o => o.visible = true); scene.background = nen; return logo(f.toDataURL('image/png'));
 };
 window.names = () => ({ act: Object.keys(ACT), face: Object.keys(FACE), prop: Object.keys(PROP), bg: Object.keys(SET), cast: Object.keys(CAST) });

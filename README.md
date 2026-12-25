@@ -1,12 +1,12 @@
 # yt-music-eng
 
-English sing-along videos for young children, starring the Baby Buffalo family. The 3D animation is drawn by code (three.js), the
+English sing-along videos for young children, starring Boo Boo & Friends. The 3D animation is drawn by code (three.js), the
 music and singing come from an open model (ACE-Step 1.5), and word-by-word karaoke timing is measured from the recording.
 
 ## Songs
 | Song | Files |
 |---|---|
-| Wash Your Hands with Baby Buffalo | [`songs/wash-hands`](songs/wash-hands) |
+| Wash Your Hands with Boo Boo & Friends | [`songs/wash-hands`](songs/wash-hands) |
 
 Each song folder holds `<song>.json` (lyrics and scenes), `<song>.mp3` (the song), `<song>.lrc` (word timings) and `out/` (video, three thumbnails, and `<song>_youtube.md` with the title, description and tags).
 

@@ -24,7 +24,7 @@ Dừng cho người dùng duyệt sau bước 1 và bước 4: sửa lời và �
 2. **Dự án.** Tạo `songs/<bài>/<bài>.json`, chép từ `assets/song.example.json` rồi sửa. Mỗi câu hát là một cảnh.
 3. **Bản nháp.** `python scripts/audio.py <bài>.json`: tổng hợp nhạc nền và giọng đọc theo nhịp, để có mốc giờ mà xem
    hình. Đây là giọng máy đọc, **không phải hát**, đừng gọi là bài hát hoàn chỉnh.
-4. **Ảnh tĩnh.** `node scripts/render.cjs <bài>.json --stills` và `--thumb`. **Mở xem** `out/*_stills_*.jpg`: sửa cho
+4. **Ảnh tĩnh.** `node scripts/render.cjs <bài>.json --stills` và `--thumb`. **Ảnh tĩnh giấu lỗi chuyển động:** cảnh có người chạy, vật nảy, vật hiện ra thì chụp thêm nhiều giây liền nhau bằng `--at 12,12.3,12.6` (ra `build/<bài>/at/`), và xem cổ tay ở cỡ gốc. **Mở xem** `out/*_stills_*.jpg`: sửa cho
    hết cảnh bị cắt đầu, vật đâm xuyên nhau, tay bị che, phụ đề đè động tác chính, và đúng nghĩa câu hát (hát tay bẩn thì tay phải bẩn).
 5. **Âm thanh thật: mặc định là bài hát.** `sing.py <bài>.json` (ACE-Step) với `STYLE` có sẵn: giọng nữ trẻ, trẻ em hát theo, ukulele,
    marimba. Đây là kiểu nhạc và giọng người dùng đã chọn, đừng đổi nếu họ không yêu cầu. Lệnh tạo 3 bản, tự chấm bằng nhận dạng
@@ -55,7 +55,7 @@ Dừng cho người dùng duyệt sau bước 1 và bước 4: sửa lời và �
 ## song.json
 | Trường | Ý nghĩa |
 |---|---|
-| `title`, `logo` | tên bài; chữ góc phải (tên kênh) |
+| `title`, `logo` | tên bài; tên kênh. `"Boo Boo & Friends"` thì hiện logo hình `assets/logo.png` ở **góc trái** (số bước `buoc` tự chuyển sang phải); tên khác thì hiện chữ ở góc phải. Vẽ lại logo: `render.cjs <bài>.json --logo` (mã ở `scripts/logo.js`). Xem ảnh tĩnh để đầu nhân vật không chui vào logo |
 | `bpm`, `key` | nhịp bản nháp. Có `audio` thì tự dò; dò sai thì ghi `bpm`, `offset` (giây của phách đầu) |
 | `voice`, `voice_rate`, `voice_pitch` | giọng đọc Edge TTS, mặc định `vi-VN-HoaiMyNeural` / `en-US-AnaNeural` (giọng bé); `"+0%"`, `"+0Hz"` là giọng gốc |
 | `music` | nhạc nền không lời cho giọng đọc theo nhịp, do `sing.py --instrumental` tạo |
@@ -70,23 +70,25 @@ Mỗi câu trong `lines`:
 | `text`, `beats` | lời; số phách chia hết cho 4, mặc định 8 |
 | `cast` | tối đa 5, từ trái sang phải. Ở `phong_tam`, người **đầu tiên** đứng tại chậu rửa |
 | `act` | một động tác, hoặc danh sách theo từng nhân vật |
-| `cam` | toan, trung, can, tay (nhìn bàn tay), mat. Thêm `focus` để máy nhắm vào một người |
+| `cam` | toan, trung, can, tay (nhìn bàn tay), mat, tren (từ trên xuống), thap (từ dưới lên), cheo / cheo2 (nghiêng phải / trái). Trong một bối cảnh kéo dài, đổi góc mỗi câu cho khỏi giống nhau. Thêm `focus` để máy nhắm vào một người |
 | `hat` | ai đang hát (mấp máy miệng). Mặc định người đầu, điệp khúc thì tất cả |
 | `dirt`, `foam` | bùn / bọt trên tay, 0-1; `[đầu, cuối]` để đổi dần trong câu; `{"nghe": ...}` cho riêng từng người |
 | `trung`, `trung_troi` | số vi trùng quanh tay người đầu (0-6); `true` thì bị nước cuốn đi |
 | `hold` | đồ cầm tay: tên, hoặc `{"nghe": "chuoi_boc"}` |
+| `di`, `z` | chạy qua các điểm ngang trong câu, vd rượt đuổi `{"nghe": [-1, -3, 3], "me": [2, -1, 1]}`; `z` cho người trước người sau khỏi đâm nhau |
+| `troi` | người đầu bật lên từ trong bọt của bồn |
 | `vao` | nhân vật này chạy từ ngoài vào ở đầu câu |
 | `buoc` | số bước to ở góc trái |
-| `fx` | bong_bong, phao_giay |
+| `fx` | bong_bong, phao_giay, te (té nước), lac (rũ nước) |
 | `face`, `khoc` | đè nét mặt; ai đang chảy nước mắt |
 | `bun`, `nuoc`, `bon`, `ban` | vũng bùn (dong_que), nước chảy (phong_tam), `false` để cất chậu rửa / cái bàn |
-| `tam` | ở `phong_tam`: `true` là người đầu tiên ngồi trong bồn (tự cởi áo), `"trong"` là bồn chưa có ai |\n| `lam`, `dau`, `sen`, `khan_quan` | bùn trên mặt và ngực 0-1; bọt gội đầu 0-1; vòi sen xối nước; người đầu quấn khăn trùm đầu |\n| `vat` | đồ chơi đi theo tay: `[{"do": "bong", "o": "nghe"}]` cầm hai tay (`tay`: 0\|1 thì một tay), `{"do", "tu", "den", "at": [u0, u1]}` chuyền cho bạn, `nay: true` nảy xuống đất |
+| `tam` | ở `phong_tam`: `true` là người đầu tiên ngồi trong bồn (tự cởi áo), `"trong"` là bồn chưa có ai |\n| `lam`, `goi`, `rau`, `sen`, `khan_quan` | bùn trên mặt và ngực 0-1; bọt gội đầu 0-1; râu bọt 0-1 (`nghe`, `bo`); vòi sen xối nước; người đầu quấn khăn trùm đầu |\n| `vat` | đồ chơi đi theo tay: `[{"do": "bong", "o": "nghe"}]` cầm hai tay (`tay`: 0\|1 thì một tay), `{"do", "tu", "den", "at": [u0, u1]}` chuyền cho bạn, `nay: true` nảy xuống đất |
 | `thap` | tháp khối gỗ: số khối hoặc `[đầu, cuối]` để xếp dần trong câu |
 | `bg`, `x`, `turn`, `card` | đè nền; vị trí ngang `[..]`; góc xoay `{ai: radian}`; chữ to (xuống dòng bằng `\n`) |
 
 - **bg:** dong_que phong_tam phong_bep phong_choi phong_ngu san_khau
-- **act:** dung nhay vay vo_tay nhay_cao nghich_bun nhin_tay doi voi khoan chi xoa_long xoa_mu xoa_ke xoa_cai hung_nuoc lau_khan khoe_tay ngui_tay an om buon ngu om_do cam_do dua xin nay_bong xep goi_dau rua_tai rua_mui ky_tay te_nuoc
-- **hold:** chuoi chuoi_boc tao xa_phong binh_xa_phong khan vit bong ban_chai khoi thuyen
+- **act:** dung nhay vay vo_tay nhay_cao nghich_bun nhin_tay doi voi khoan chi xoa_long xoa_mu xoa_ke xoa_cai hung_nuoc lau_khan khoe_tay ngui_tay an om buon ngu om_do cam_do dua xin nay_bong xep goi_dau rua_tai rua_mui ky_tay te_nuoc chay lac
+- **hold:** chuoi chuoi_boc tao xa_phong binh_xa_phong khan vit bong ban_chai khoi thuyen mut
 - **face:** vui cuoi hien ngac_nhien lo buon ngu
 
 Hầu hết bài mới cần thêm động tác, đạo cụ hoặc bối cảnh riêng: **làm thêm, đừng dùng tạm thứ sai nghĩa.** Viết `scenes.js`

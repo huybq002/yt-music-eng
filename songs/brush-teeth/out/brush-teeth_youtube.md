@@ -1,4 +1,4 @@
-# Tài liệu đăng YouTube: Brush Your Teeth with Baby Buffalo
+# Tài liệu đăng YouTube: Brush Your Teeth with Boo Boo & Friends
 
 Video: `brush-teeth.mp4`
 
@@ -7,23 +7,23 @@ Video: `brush-teeth.mp4`
 1. **Nên dùng.** (85 ký tự)
 
    ```text
-   Brush Your Teeth Song 🪥 Brush, Brush, Brush! | Healthy Habits for Kids | Baby Buffalo
+   Brush Your Teeth Song 🪥 Brush, Brush, Brush! | Healthy Habits for Kids | Boo Boo & Friends
    ```
 2. (66 ký tự)
 
    ```text
-   Oh No, Sugar Bugs! 🍪 Brush Your Teeth Song for Kids | Baby Buffalo
+   Oh No, Sugar Bugs! 🍪 Brush Your Teeth Song for Kids | Boo Boo & Friends
    ```
 3. (64 ký tự)
 
    ```text
-   Shiny Smile! ✨ Brush Your Teeth Song for Toddlers | Baby Buffalo
+   Shiny Smile! ✨ Brush Your Teeth Song for Toddlers | Boo Boo & Friends
    ```
 
 ## Mô tả (2210/5000 ký tự)
 
 ```text
-Sing along to the Brush Your Teeth Song with Baby Buffalo! Brush, brush, brush, and smile so bright! 🪥
+Sing along to the Brush Your Teeth Song with Boo Boo & Friends! Brush, brush, brush, and smile so bright! 🪥
 
 Baby Buffalo had a sweet cookie and wants a bedtime story. Wait! Mommy shows how to brush first, and then Baby Buffalo teaches Grandpa. Soon the whole family is brushing, smiling and saying goodnight. An easy toothbrushing song for toddlers, preschoolers and kindergarten kids, with words on screen to sing along.
 
@@ -32,9 +32,9 @@ What kids learn:
 • Brush the top teeth, the bottom teeth, round and round, and way in the back
 • Spit the toothpaste out
 • Numbers 1 to 5, one for each step
-• A Your Turn break to brush along with Baby Buffalo
+• A Your Turn break to brush along with Boo Boo & Friends
 
-Parents: brush twice a day with fluoride toothpaste for about two minutes, help until around age 7, and have your child spit, not rinse. Play the song while you go over every tooth together. Subscribe to sing more healthy habit songs with the Baby Buffalo family! 💛
+Parents: brush twice a day with fluoride toothpaste for about two minutes, help until around age 7, and have your child spit, not rinse. Play the song while you go over every tooth together. Subscribe to sing more healthy habit songs with Boo Boo & Friends! 💛
 
 Chapters:
 0:00 Cookie time
@@ -88,7 +88,7 @@ Night, night, friends, sweet dreams to you!
 ## Tag (438/500 ký tự)
 
 ```text
-brush your teeth song, brush your teeth, toothbrush song, tooth brushing song, brush your teeth song for kids, brushing teeth song for toddlers, how to brush your teeth for kids, healthy habits song, healthy habits for kids, good habits song, bedtime routine song, dental health for kids, brush brush brush, sugar bugs song, preschool songs, kindergarten songs, toddler songs, kids songs, nursery rhymes, baby buffalo
+brush your teeth song, brush your teeth, toothbrush song, tooth brushing song, brush your teeth song for kids, brushing teeth song for toddlers, how to brush your teeth for kids, healthy habits song, healthy habits for kids, good habits song, bedtime routine song, dental health for kids, brush brush brush, sugar bugs song, preschool songs, kindergarten songs, toddler songs, kids songs, nursery rhymes, boo boo and friends
 ```
 
 ## Thumbnail

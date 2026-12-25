@@ -1,31 +1,31 @@
-# Tài liệu đăng YouTube: Bath Time Song with Baby Buffalo
+# Tài liệu đăng YouTube: Bath Time Song with Boo Boo & Friends
 
 Video: `bath.mp4`
 
 ## Tiêu đề
 
-1. **Nên dùng.** (81 ký tự)
+1. **Nên dùng.** (86 ký tự)
 
    ```text
-   Bath Song 🛁 Splish Splash, Scrub-a-Dub! | Bath Time Songs for Kids | Baby Buffalo
+   Bath Song 🛁 Splish Splash, Scrub-a-Dub! | Bath Time Songs for Kids | Boo Boo & Friends
    ```
-2. (68 ký tự)
+2. (73 ký tự)
 
    ```text
-   No Bath for Me! 🐤 Bath Song for Toddlers | Kids Songs | Baby Buffalo
+   No Bath for Me! 🐤 Bath Song for Toddlers | Kids Songs | Boo Boo & Friends
    ```
-3. (80 ký tự)
+3. (85 ký tự)
 
    ```text
-   Bath Song with Yellow Duck, Blue Boat, Red Ball 🫧 Colors for Kids | Baby Buffalo
+   Bath Song with Yellow Duck, Blue Boat, Red Ball 🫧 Colors for Kids | Boo Boo & Friends
    ```
 
-## Mô tả (2100/5000 ký tự)
+## Mô tả (2372/5000 ký tự)
 
 ```text
-Splish, splash! Sing the Bath Song with Baby Buffalo and scrub all the mud away. 🛁
+Splish, splash! Sing the Bath Song with Boo Boo & Friends and scrub all the mud away. 🛁
 
-Baby Buffalo plays in the mud and says no to bath time, until Mommy shows him a tub full of bubbles. He washes his hair, ears, nose and arms, plays with a yellow duck, a blue boat and a red ball, rinses off and snuggles into a towel. A cheerful bath time song for toddlers, preschoolers and kindergarten kids, with words on screen to sing along.
+Boo Boo plays in the mud and says no to bath time, until Mommy shows him a tub full of bubbles. He makes a bubble beard, washes his hair, ears, nose and arms, plays with a yellow duck, a blue boat and a red ball, shakes off the water like a puppy and snuggles into a towel. Then, uh-oh, Daddy is muddy too! A cheerful bath time song for toddlers, preschoolers and kindergarten kids, with words on screen to sing along.
 
 What kids learn:
 • Washing hair, ears, nose and arms
@@ -34,14 +34,15 @@ What kids learn:
 • A Your Turn break to scrub along
 • Bath time can be fun, even when you say no at first
 
-Parents: sing it at your next bath and let your child point to each part before washing it. Check the water temperature first and never leave a child alone in or near the bath. Subscribe to sing more with the Baby Buffalo family! 💛
+Parents: sing it at your next bath and let your child point to each part before washing it. Check the water temperature first and never leave a child alone in or near the bath. Subscribe to sing more with Boo Boo & Friends! 💛
 
 Chapters:
-0:00 Muddy Baby Buffalo
-0:28 Splish, splash, bath time fun
-0:46 Wash my hair and ears
-1:03 Yellow duck, blue boat, red ball
-1:35 Rinse and towel time
+0:00 Muddy play time
+0:27 Splish, splash, bath time fun
+0:44 Wash my hair and ears
+0:57 Bubble beard and bath toys
+1:40 Shake, shake, towel time
+1:58 Uh-oh, Daddy is muddy!
 
 Lyrics:
 Splish, splash, mud is fun!
@@ -58,12 +59,15 @@ Clean and fresh from toes to hair!
 
 Wash, wash, wash my hair,
 Wash my ears, one and two,
-Wash my nose,
+Wash my nose, boop, boop, boop!
 Wash my arms, swish, swish, swoosh!
 
-Here's my duck, a yellow duck,
-Here's my boat, a blue, blue boat,
-Here's my ball, a big red ball,
+Bubble beard upon my chin,
+Bubble crown and a great big grin!
+
+Quack, quack, quack, the yellow duck,
+Toot, toot, toot, the big blue boat,
+Boing, boing, boing, the bright red ball,
 Yellow, blue and red all float!
 
 Splish, splash, bath time fun,
@@ -72,9 +76,11 @@ Bubbles here and bubbles there,
 Clean and fresh from toes to hair!
 
 Pour the water, one, two, three,
-Rinse the bubbles off of me!
+Shake, shake, shake the drops off me!
 Wrap me in a towel tight,
-Now I'm clean and snug in here!
+Now I'm clean and shiny bright!
+Uh-oh, Daddy! What is that?
+Mud on your nose and a big brown splat!
 
 Splish, splash, bath time fun,
 Scrub, scrub, till the mud is gone!
@@ -87,10 +93,10 @@ Bye-bye, friends, enjoy your bath!
 #BathSong #KidsSongs #NurseryRhymes
 ```
 
-## Tag (383/500 ký tự)
+## Tag (390/500 ký tự)
 
 ```text
-bath song, bath time song, bath song for kids, bath song for toddlers, splish splash song, scrub a dub song, bath time songs for kids, hygiene song for kids, good habits song, body parts song, colors song for toddlers, healthy habits for kids, preschool songs, toddler songs, kids songs, nursery rhymes, sing along songs for kids, kindergarten songs, baby buffalo
+bath song, bath time song, bath song for kids, bath song for toddlers, splish splash song, scrub a dub song, bath time songs for kids, hygiene song for kids, good habits song, body parts song, colors song for toddlers, healthy habits for kids, preschool songs, toddler songs, kids songs, nursery rhymes, sing along songs for kids, kindergarten songs, boo boo and friends
 ```
 
 ## Thumbnail
@@ -109,9 +115,9 @@ bath song, bath time song, bath song for kids, bath song for toddlers, splish sp
 
 ## Video ngắn (Shorts) cắt từ bài
 
-- 0:46 đến 1:03, gội đầu, rửa tai, mũi, tay và đoạn Your turn. Chữ mở đầu: "Wash, wash, wash my hair!"
-- 0:03 đến 0:28, nghịch bùn rồi không chịu tắm. Chữ mở đầu: "No bath for me!"
-- 1:03 đến 1:20, vịt vàng, thuyền xanh, bóng đỏ. Chữ mở đầu: "Yellow, blue and red!"
+- 0:44 đến 1:05, gội đầu, rửa tai, mũi, tay, Your turn rồi râu bọt. Chữ mở đầu: "Wash, wash, wash my hair!"
+- 0:02 đến 0:27, nghịch bùn, trốn tắm, Mẹ đuổi theo rồi bật lên từ bồn. Chữ mở đầu: "No bath for me!"
+- 1:58 đến 2:28, Bố cũng lấm bùn và cả nhà tắm cho Bố. Chữ mở đầu: "Uh-oh, Daddy!"
 
 ## Cài đặt khi đăng
 

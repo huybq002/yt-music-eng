@@ -1,4 +1,4 @@
-# Tài liệu đăng YouTube: Wash Your Hands with Baby Buffalo
+# Tài liệu đăng YouTube: Wash Your Hands with Boo Boo & Friends
 
 Video: `wash-hands.mp4`
 
@@ -7,23 +7,23 @@ Video: `wash-hands.mp4`
 1. **Nên dùng.** (84 ký tự)
 
    ```text
-   Wash Your Hands Song 🧼 Scrub, Scrub, Scrub! | Healthy Habits for Kids | Baby Buffalo
+   Wash Your Hands Song 🧼 Scrub, Scrub, Scrub! | Healthy Habits for Kids | Boo Boo & Friends
    ```
 2. (66 ký tự)
 
    ```text
-   Oh No, Muddy Hands! 🐃 Wash Your Hands Song for Kids | Baby Buffalo
+   Oh No, Muddy Hands! 🐃 Wash Your Hands Song for Kids | Boo Boo & Friends
    ```
 3. (65 ký tự)
 
    ```text
-   Bye-Bye Germs! 🫧 Wash Your Hands Song for Toddlers | Baby Buffalo
+   Bye-Bye Germs! 🫧 Wash Your Hands Song for Toddlers | Boo Boo & Friends
    ```
 
 ## Mô tả (2183/5000 ký tự)
 
 ```text
-Sing along to the Wash Your Hands Song with Baby Buffalo! Scrub, scrub, scrub, and bye-bye germs! 🧼
+Sing along to the Wash Your Hands Song with Boo Boo & Friends! Scrub, scrub, scrub, and bye-bye germs! 🧼
 
 Baby Buffalo played in the mud, and now it's time for a yummy banana. Wait! Mommy shows how to wash hands first, and then Baby Buffalo teaches Daddy. Soon the whole family is scrubbing, splashing and dancing together. An easy hand washing song for toddlers, preschoolers and kindergarten kids, with words on screen to sing along.
 
@@ -32,9 +32,9 @@ What kids learn:
 • How to wash: palms, backs of the hands, between the fingers, thumbs, rinse and dry
 • Body words in English: hands, palms, fingers, thumbs
 • Numbers 1 to 6, one for each step
-• A Your Turn break to scrub along with Baby Buffalo
+• A Your Turn break to scrub along with Boo Boo & Friends
 
-Parents and teachers: play the song at the sink before snack time and copy each move together. Subscribe to sing more healthy habit songs with the Baby Buffalo family! 💛
+Parents and teachers: play the song at the sink before snack time and copy each move together. Subscribe to sing more healthy habit songs with Boo Boo & Friends! 💛
 
 Chapters:
 0:00 Muddy hands
@@ -89,7 +89,7 @@ Bye-bye, friends, wash your hands!
 ## Tag (453/500 ký tự)
 
 ```text
-wash your hands song, wash your hands, hand washing song, hand washing song for kids, wash your hands song for kids, washing hands song for toddlers, how to wash your hands for kids, healthy habits song, healthy habits for kids, good habits song, germs song for kids, scrub scrub scrub, wash hands before eating, preschool songs, kindergarten songs, toddler songs, kids songs, nursery rhymes, sing along songs for kids, baby buffalo
+wash your hands song, wash your hands, hand washing song, hand washing song for kids, wash your hands song for kids, washing hands song for toddlers, how to wash your hands for kids, healthy habits song, healthy habits for kids, good habits song, germs song for kids, scrub scrub scrub, wash hands before eating, preschool songs, kindergarten songs, toddler songs, kids songs, nursery rhymes, sing along songs for kids, boo boo and friends
 ```
 
 ## Thumbnail

@@ -6,7 +6,7 @@ const { spawn, execFileSync } = require('child_process');
 const { createRequire } = require('module');
 let pw; for (const r of [require, createRequire(path.join(process.cwd(), 'x.js'))]) { try { pw = pw || r('playwright'); } catch (e) {} }
 if (!pw) { console.error('LỖI: thiếu Playwright. Chạy: npm install playwright && npx playwright install chromium'); process.exit(1); }
-const FPS = 30, file = process.argv.slice(2).find(a => !a.startsWith('--')), has = f => process.argv.includes(f);
+const FPS = 30, file = process.argv.slice(2).find(a => a.endsWith('.json')), has = f => process.argv.includes(f);
 if (!file) { console.error('Dùng: node render.cjs <song.json> [--stills|--thumb]'); process.exit(1); }
 (async () => {
   const dir = path.dirname(path.resolve(file)), name = path.basename(file, '.json'), build = path.join(dir, 'build', name), out = path.join(dir, 'out');
@@ -16,31 +16,37 @@ if (!file) { console.error('Dùng: node render.cjs <song.json> [--stills|--thumb
   fs.mkdirSync(out, { recursive: true });
   const all = [], launch = async () => { const b = await pw.chromium.launch({ ...(process.env.CHROME_PATH && { executablePath: process.env.CHROME_PATH }), args: process.env.GPU ? [] : ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }); all.push(b); return b; };   // mỗi luồng một trình duyệt: các trang chung trình duyệt phải xếp hàng chờ nhau
   const A = path.join(__dirname, '..', 'assets'), extra = path.join(dir, 'scenes.js'), hasExtra = fs.existsSync(extra);
-  const files = { '/three.js': path.join(A, 'three.module.min.js'), '/base.js': path.join(__dirname, 'base.js'), '/cast.js': path.join(__dirname, 'cast.js'), '/world.js': path.join(__dirname, 'world.js'), '/stage.js': path.join(__dirname, 'stage.js'), '/scenes.js': extra };
+  const files = { '/three.js': path.join(A, 'three.module.min.js'), '/base.js': path.join(__dirname, 'base.js'), '/cast.js': path.join(__dirname, 'cast.js'), '/world.js': path.join(__dirname, 'world.js'), '/stage.js': path.join(__dirname, 'stage.js'), '/logo.js': path.join(__dirname, 'logo.js'), '/logo.png': path.join(A, 'logo.png'), '/scenes.js': extra };
   for (const s of ['vietnamese', 'latin-ext', 'latin']) files[`/${s}.woff2`] = path.join(A, `baloo-2-${s}-800-normal.woff2`);
   const RANGE = { vietnamese: 'U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB', 'latin-ext': 'U+0100-0101,U+0104-010F,U+0112-0127,U+012A-0167', latin: 'U+0000-00FF,U+2000-206F' };
   const html = `<meta charset="utf-8"><style>${Object.entries(RANGE).map(([s, r]) => `@font-face{font-family:Baloo;font-weight:800;src:url(/${s}.woff2);unicode-range:${r}}`).join('')}</style><canvas></canvas>
     <script type="importmap">{"imports":{"three":"/three.js"}}</script><script type="module">${hasExtra ? "import '/scenes.js';" : ''}import '/stage.js';await document.fonts.load('800 40px Baloo','aăđếợưũ');window.ok=1</script>`;
   const page = async () => {
     const p = await (await launch()).newPage(), errs = []; p.on('pageerror', e => errs.push(e.message));
-    await p.route('**/*', r => { const u = new URL(r.request().url()).pathname; if (u === '/') return r.fulfill({ contentType: 'text/html', body: html }); return files[u] ? r.fulfill({ path: files[u], contentType: u.endsWith('.js') ? 'text/javascript' : 'font/woff2' }) : r.fulfill({ status: 404 }); });
+    await p.route('**/*', r => { const u = new URL(r.request().url()).pathname; if (u === '/') return r.fulfill({ contentType: 'text/html', body: html }); return files[u] && fs.existsSync(files[u]) ? r.fulfill({ path: files[u], contentType: u.endsWith('.js') ? 'text/javascript' : u.endsWith('.png') ? 'image/png' : 'font/woff2' }) : r.fulfill({ status: 404 }); });
     await p.goto('http://nghe.localhost/' + (process.env.SCALE3D ? '?scale=' + process.env.SCALE3D : ''));
     for (let i = 0; !(await p.evaluate(() => window.ok)); i++) { if (errs.length || i > 300) throw new Error('mã vẽ lỗi: ' + (errs.join('; ') || 'quá 30 giây')); await new Promise(r => setTimeout(r, 100)); }
     await p.evaluate(x => { window.T = x; }, T); return p;
   };
   const buf = u => Buffer.from(u.split(',')[1], 'base64');
   const shot = async (p, t) => buf(await p.evaluate(x => frame(T, x), t));
-  if (has('--thumb')) {
+  if (has('--logo')) {
+    fs.writeFileSync(path.join(A, 'logo.png'), buf(await (await page()).evaluate(() => window.logo()))); console.log('XONG:', path.join(A, 'logo.png'));
+  } else if (has('--thumb')) {
     const p = await page();
     for (const [i, t] of [song.thumbnail, ...(song.thumbnail_more || [])].entries()) {
       const f = path.join(out, `${name}_thumb${i ? '_' + (i + 1) : ''}.jpg`);
       execFileSync('ffmpeg', ['-y', '-v', 'error', '-i', '-', '-vf', 'scale=1280:720', '-q:v', '2', f], { input: buf(await p.evaluate(t => thumb({ ...T, thumbnail: t }), t)) });
       console.log('XONG:', f);
     }
+  } else if (has('--at')) {   // --at 12.5,13,13.5: chụp các giây này để soi chuyển động -> build/at/
+    const ts = process.argv[process.argv.indexOf('--at') + 1].split(',').map(Number), tmp = path.join(build, 'at'); fs.rmSync(tmp, { recursive: true, force: true }); fs.mkdirSync(tmp, { recursive: true });
+    const ps = await Promise.all([...Array(Math.min(3, os.cpus().length, ts.length)).keys()].map(page)); let ke = 0;
+    await Promise.all(ps.map(async p => { for (let i; (i = ke++) < ts.length;) fs.writeFileSync(path.join(tmp, String(i).padStart(4, '0') + '.jpg'), await shot(p, ts[i])); })); console.log('XONG:', tmp);
   } else if (has('--stills')) {
-    const p = await page(), tmp = path.join(build, 'stills'); fs.rmSync(tmp, { recursive: true, force: true }); fs.mkdirSync(tmp, { recursive: true });
+    const ps = await Promise.all([...Array(Math.min(3, os.cpus().length, T.lines.length)).keys()].map(page)), tmp = path.join(build, 'stills'); fs.rmSync(tmp, { recursive: true, force: true }); fs.mkdirSync(tmp, { recursive: true });
     for (const f of fs.readdirSync(out)) if (f.startsWith(name + '_stills_')) fs.rmSync(path.join(out, f));
-    for (const [i, L] of T.lines.entries()) fs.writeFileSync(path.join(tmp, String(i).padStart(4, '0') + '.jpg'), await shot(p, L.start + (L.end - L.start) * .6));
+    let ke = 0; await Promise.all(ps.map(async p => { for (let i; (i = ke++) < T.lines.length;) { const L = T.lines[i]; fs.writeFileSync(path.join(tmp, String(i).padStart(4, '0') + '.jpg'), await shot(p, L.start + (L.end - L.start) * .6)); } }));
     for (let k = 0; k * 18 < T.lines.length; k++) {
       const f = path.join(out, `${name}_stills_${k + 1}.jpg`);
       execFileSync('ffmpeg', ['-y', '-v', 'error', '-start_number', String(k * 18), '-i', path.join(tmp, '%04d.jpg'), '-vf', 'scale=640:360,tile=3x6', '-frames:v', '1', '-update', '1', f]);

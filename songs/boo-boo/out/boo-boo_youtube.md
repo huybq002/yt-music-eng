@@ -1,4 +1,4 @@
-# Tài liệu đăng YouTube: Boo Boo Song with Baby Buffalo
+# Tài liệu đăng YouTube: Boo Boo Song with Boo Boo & Friends
 
 Video: `boo-boo.mp4`
 
@@ -7,23 +7,23 @@ Video: `boo-boo.mp4`
 1. **Nên dùng.** (81 ký tự)
 
    ```text
-   Boo Boo Song 🩹 Wash, Pat, Bandage, Kiss! | Healthy Habits for Kids | Baby Buffalo
+   Boo Boo Song 🩹 Wash, Pat, Bandage, Kiss! | Healthy Habits for Kids | Boo Boo & Friends
    ```
 2. (59 ký tự)
 
    ```text
-   Ouch, Ouch, My Hand! 🐃 Boo Boo Song for Kids | Baby Buffalo
+   Ouch, Ouch, My Hand! 🐃 Boo Boo Song for Kids | Boo Boo & Friends
    ```
 3. (58 ký tự)
 
    ```text
-   All Better Now! 💕 Boo Boo Song for Toddlers | Baby Buffalo
+   All Better Now! 💕 Boo Boo Song for Toddlers | Boo Boo & Friends
    ```
 
 ## Mô tả (2067/5000 ký tự)
 
 ```text
-Sing the Boo Boo Song with Baby Buffalo! Wash, pat, bandage, kiss, and it's all better! 🩹
+Sing the Boo Boo Song with Boo Boo & Friends! Wash, pat, bandage, kiss, and it's all better! 🩹
 
 Baby Buffalo runs and jumps, then bump! A little scrape on the hand. Mommy shows how to take care of it, step by step. Later Daddy gets a boo boo too, and Baby Buffalo is the little helper. A gentle boo boo song for toddlers, preschoolers and kindergarten kids, with words on screen to sing along.
 
@@ -32,9 +32,9 @@ What kids learn:
 • Four steps for a small scrape: wash, pat dry, bandage, kiss
 • Wash your hands before you help
 • Being kind and helping family
-• A Your Turn break to copy each step with Baby Buffalo
+• A Your Turn break to copy each step with Boo Boo & Friends
 
-Parents: for a small graze, rinse it gently with clean water, pat it dry and cover it with a plaster or bandage. Get medical help if the bleeding will not stop, the cut is deep or gaping, or something is stuck in it. Subscribe to sing more with the Baby Buffalo family! 💛
+Parents: for a small graze, rinse it gently with clean water, pat it dry and cover it with a plaster or bandage. Get medical help if the bleeding will not stop, the cut is deep or gaping, or something is stuck in it. Subscribe to sing more with Boo Boo & Friends! 💛
 
 Chapters:
 0:00 Playtime
@@ -87,7 +87,7 @@ Bye-bye, friends, be safe and play!
 ## Tag (400/500 ký tự)
 
 ```text
-boo boo song, boo boo song for kids, boo boo song for toddlers, ouch song, i got a boo boo, getting hurt song, first aid song for kids, bandage song, healthy habits song, healthy habits for kids, safety songs for kids, good habits song, preschool songs, kindergarten songs, toddler songs, kids songs, nursery rhymes, sing along songs for kids, family songs for kids, baby buffalo
+boo boo song, boo boo song for kids, boo boo song for toddlers, ouch song, i got a boo boo, getting hurt song, first aid song for kids, bandage song, healthy habits song, healthy habits for kids, safety songs for kids, good habits song, preschool songs, kindergarten songs, toddler songs, kids songs, nursery rhymes, sing along songs for kids, family songs for kids, boo boo and friends
 ```
 
 ## Thumbnail
