@@ -20,7 +20,7 @@ Video: `picnic-train.mp4`
    Train Song with Animal Friends 🦆 All Aboard the Picnic Train | Boo Boo & Friends
    ```
 
-## Mô tả (2106/5000 ký tự)
+## Mô tả (2170/5000 ký tự)
 
 ```text
 All aboard! Sing this train song and ride the little picnic train with Boo Boo & Friends. 🚂
@@ -38,12 +38,12 @@ Parents: move your arms like train wheels and push along when the song asks. Aro
 
 Chapters:
 0:00 Chugga, chugga, choo choo
-0:18 Lulu at the farm
-0:35 Duck by the river
-0:51 Daddy in the orchard
-1:13 Push up the big hill
-1:33 Echo tunnel
-2:03 Picnic on top
+0:17 Lulu at the farm
+0:32 Duck by the river
+0:47 Daddy in the orchard
+1:18 Push up the big hill
+1:34 Echo tunnel
+2:02 Picnic on top
 
 Lyrics:
 Chugga, chugga, choo, choo, choo!
@@ -68,6 +68,8 @@ Now the train is full, all right!
 
 Chugga, chugga, choo, choo, choo!
 Little train is coming through!
+Round and round the wheels all go,
+Chugga fast and chugga slow!
 
 Uh-oh, look! A great big hill!
 Slow, slow, the train stands still.

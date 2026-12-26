@@ -6,7 +6,6 @@
  "bpm": 124,
  "key": "G",
  "logo": "Boo Boo & Friends",
- "short_intro": true,
  "sfx": true,
  "style": "cheerful train song for preschoolers, light brushed snare chugging rhythm, soft banjo and tuba bass, sparse arrangement, warm bright young female lead vocal loud and upfront, very clear diction, sings every word, a few kids joining on the chorus, simple catchy melody, clean mix",
  "thumbnail": {
@@ -121,7 +120,17 @@
       "nghe": 0,
       "lulu": 0,
       "bo": 0
-     }
+     },
+     "sfx": [
+      [
+       "ting",
+       0
+      ],
+      [
+       "ting",
+       2
+      ]
+     ]
     }
    ]
   },
@@ -384,46 +393,8 @@
       "nghe": 0,
       "lulu": 0,
       "bo": 0
-     }
-    },
-    {
-     "cast": [
-      "lulu",
-      "nghe",
-      "ong"
-     ],
-     "x": [
-      -1.6,
-      0.6,
-      2.8
-     ],
-     "act": [
-      "vay",
-      "vay",
-      "vay"
-     ],
-     "cam": "toan",
-     "heo": -3.9,
-     "gio": true,
-     "turn": {
-      "ong": 0,
-      "nghe": 0,
-      "lulu": 0,
-      "bo": 0
      },
-     "break": true,
-     "beats": 4,
-     "your_turn": "Say: All aboard!",
-     "sfx": [
-      [
-       "ting",
-       1
-      ],
-      [
-       "ting",
-       2
-      ]
-     ]
+     "card": "All aboard!"
     }
    ]
   },
@@ -817,6 +788,71 @@
       "lulu": 0,
       "bo": 0
      }
+    },
+    {
+     "text": "Round and round the wheels all go,",
+     "cast": [
+      "bo",
+      "lulu",
+      "nghe",
+      "ong"
+     ],
+     "x": [
+      -3.9,
+      -1.6,
+      0.6,
+      2.8
+     ],
+     "act": [
+      "vay",
+      "chugga",
+      "vay",
+      "coi"
+     ],
+     "cam": "toan",
+     "chay": 1.4,
+     "gio": true,
+     "vit": true,
+     "binh": true,
+     "turn": {
+      "ong": 0,
+      "nghe": 0,
+      "lulu": 0,
+      "bo": 0
+     }
+    },
+    {
+     "text": "Chugga fast and chugga slow!",
+     "cast": [
+      "bo",
+      "lulu",
+      "nghe",
+      "ong"
+     ],
+     "x": [
+      -3.9,
+      -1.6,
+      0.6,
+      2.8
+     ],
+     "act": [
+      "chugga",
+      "vo_tay",
+      "chugga",
+      "dung"
+     ],
+     "cam": "trung",
+     "chay": 1.4,
+     "gio": true,
+     "vit": true,
+     "binh": true,
+     "focus": "ong",
+     "turn": {
+      "ong": 0,
+      "nghe": 0,
+      "lulu": 0,
+      "bo": 0
+     }
     }
    ]
   },
@@ -935,50 +971,6 @@
      }
     },
     {
-     "cast": [
-      "lulu",
-      "nghe",
-      "bo"
-     ],
-     "x": [
-      -8.5,
-      -7.1,
-      -5.45
-     ],
-     "act": [
-      "day",
-      "day",
-      "day"
-     ],
-     "cam": "trung",
-     "turn": {
-      "lulu": 1.15,
-      "nghe": 1.15,
-      "bo": 1.15
-     },
-     "gio": true,
-     "binh": true,
-     "vit": true,
-     "ha": {
-      "lulu": -0.5,
-      "nghe": -0.5,
-      "bo": -0.45
-     },
-     "break": true,
-     "beats": 4,
-     "your_turn": "Push with me!",
-     "sfx": [
-      [
-       "ting",
-       1
-      ],
-      [
-       "ting",
-       2
-      ]
-     ]
-    },
-    {
      "text": "Push, push, to the top we go!",
      "cast": [
       "lulu",
@@ -1026,64 +1018,8 @@
       "lulu": -0.5,
       "nghe": -0.5,
       "bo": -0.45
-     }
-    },
-    {
-     "cast": [
-      "bo",
-      "lulu",
-      "nghe",
-      "ong"
-     ],
-     "x": [
-      -3.9,
-      -1.6,
-      0.6,
-      2.8
-     ],
-     "act": [
-      "nhay_cao",
-      "nhay_cao",
-      "nhay_cao",
-      "coi"
-     ],
-     "cam": "toan",
-     "fx": [
-      "phao_giay"
-     ],
-     "gio": true,
-     "vit": true,
-     "binh": true,
-     "turn": {
-      "ong": 0,
-      "nghe": 0,
-      "lulu": 0,
-      "bo": 0
      },
-     "ha": {
-      "bo": 0.21,
-      "lulu": 0.44,
-      "nghe": 0.66,
-      "ong": 0.88
-     },
-     "break": true,
-     "beats": 4,
-     "card": "Hooray!",
-     "card_low": true,
-     "sfx": [
-      [
-       "pop",
-       0
-      ],
-      [
-       "ting",
-       1
-      ],
-      [
-       "pop",
-       2
-      ]
-     ]
+     "card": "Push with me!"
     }
    ]
   },
@@ -1231,52 +1167,8 @@
       "nghe": 0,
       "lulu": 0,
       "bo": 0
-     }
-    },
-    {
-     "cast": [
-      "bo",
-      "lulu",
-      "nghe",
-      "ong"
-     ],
-     "x": [
-      -3.9,
-      -1.6,
-      0.6,
-      2.8
-     ],
-     "act": [
-      "coi",
-      "coi",
-      "coi",
-      "coi"
-     ],
-     "cam": "toan",
-     "chay": 1.4,
-     "vong": true,
-     "gio": true,
-     "vit": true,
-     "binh": true,
-     "turn": {
-      "ong": 0,
-      "nghe": 0,
-      "lulu": 0,
-      "bo": 0
      },
-     "break": true,
-     "beats": 4,
-     "your_turn": "Echo: choo, choo!",
-     "sfx": [
-      [
-       "ting",
-       1
-      ],
-      [
-       "ting",
-       2
-      ]
-     ]
+     "card": "Choo, choo!"
     }
    ]
   },
@@ -1658,36 +1550,32 @@
  },
  "shorts_video": [
   {
-   "tu": 20,
-   "den": 25,
+   "tu": 21,
+   "den": 24,
    "hook": "THE TRAIN\nIS STUCK!",
    "full": "FULL SONG\nPICNIC TRAIN",
    "title": "The Train Is Stuck! 🚂 Can You Help Push? #shorts",
    "desc": "A great big hill stops the little train. Push along with Lulu, Boo Boo and Daddy!",
    "doc": {
-    "20": {
-     "cx": 0.9,
-     "rong": 8
-    },
-    "25": {
+    "21": {
      "cx": 0.9,
      "rong": 8
     }
    }
   },
   {
-   "tu": 10,
-   "den": 13,
+   "tu": 9,
+   "den": 12,
    "hook": "WHO WANTS\nA RIDE?",
    "full": "FULL SONG\nPICNIC TRAIN",
    "title": "Quack! Who Wants a Train Ride? 🦆 #shorts",
    "desc": "The train stops by the river, and a little white duck is waiting. All aboard!",
    "doc": {
-    "10": {
+    "9": {
      "cx": -0.4,
      "rong": 8.8
     },
-    "12": {
+    "11": {
      "cx": -0.4,
      "rong": 8.8
     }
