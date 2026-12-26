@@ -40,6 +40,13 @@ function draw() {
 const sets = {}, chars = {}, held = {}, skies = {};
 const getSet = n => { if (!SET[n]) throw new Error(`không có bg: ${n}`); if (!sets[n]) { sets[n] = SET[n](); scene.add(sets[n].g); } return sets[n]; };
 const getChar = n => { if (!CAST[n]) throw new Error(`không có nhân vật: ${n}`); if (!chars[n]) { chars[n] = makeChar(n); scene.add(chars[n].root); } return chars[n]; };
+// đồ mặc thêm: L.mac = {ai: ['ung_vang', ...]}. PROP[tên](nhân vật, c) gắn vào c.head / c.torso / c.legs, trả danh sách vật (hoặc hàm bật/tắt)
+function wear(c, list = []) {
+  c.gear ||= {};
+  const tat = o => typeof o === 'function' ? o(false) : o.visible = false, bat = o => typeof o === 'function' ? o(true) : o.visible = true;
+  for (const n in c.gear) if (!list.includes(n)) c.gear[n].forEach(tat);
+  for (const n of list) { if (!PROP[n]) throw new Error(`không có đồ mặc: ${n}`); (c.gear[n] ||= PROP[n](c.k, c)).forEach(bat); }
+}
 const sky = (n, c) => skies[n] = skies[n] || tex(4, 256, (g, w, h) => { const q = g.createLinearGradient(0, 0, 0, h * .7); q.addColorStop(0, c[0]); q.addColorStop(1, c[1]); g.fillStyle = q; g.fillRect(0, 0, w, h); });
 const germs = [...Array(6).keys()].map(i => { const g = makeGerm(i); g.visible = false; scene.add(g); return g; });
 const bubs = [...Array(26).keys()].map(i => { const o = bubble([0, 0, 0], .07 + .16 * rnd(i) ** 2); scene.add(o); return o; });
@@ -103,6 +110,7 @@ function pose3d(L, t, b) {
     const no = L.troi && !i ? min(1, max(0, b0) / 1.5) : 1, phong = .28 + .72 * ease(no) + .1 * sin(no * PI) * no; if (no < 1) y += .5 * (1 - ease(no)); c.root.scale.setScalar(c.k.s * phong);   // bật lên từ trong bọt, to dần
     c.root.position.set(x, y + (L.ha?.[who] ?? 0), L.z?.[who] ?? (L.cast.length > 3 && i % 2 ? -.5 : !i && c.k.s > 1 && L.bg === 'phong_tam' && L.bon !== false ? -.16 : 0));
     poseChar(c, act, b, u, { mouth: singers.includes(who) ? sing : null, alt: L.cast.length > 2 ? i % 2 : 0, dirt: val(L.dirt, who, u), foam: val(L.foam, who, u), bot: val(L.bot, who, u), lam: val(L.lam, who, u), goi: val(L.goi, who, u), rau: val(L.rau, who, u), tran: !!L.tam && L.tam !== 'trong' && !i, khan: !!L.khan_quan && !i, face: typeof L.face === 'string' ? L.face : L.face?.[who], turn, cry: L.khoc === who, hands: L.tay_to, scrape: val(L.dau, who, u), bang: val(L.bang, who, u), gaze: L.your_turn ? [0, 0] : undefined });
+    if (c.gear || L.mac?.[who]) wear(c, L.mac?.[who]);
     const hp = typeof L.hold === 'string' ? (i ? null : L.hold) : L.hold?.[who];
     if (hp) {
       if (!PROP[hp]) throw new Error(`không có đạo cụ: ${hp}`);
@@ -113,6 +121,7 @@ function pose3d(L, t, b) {
         if (c.brush) { c.mouthPt.getWorldPosition(o.position).add(new THREE.Vector3(c.brush[0] * c.k.s, c.brush[1] * c.k.s, .1 * c.k.s)); o.quaternion.setFromUnitVectors(new THREE.Vector3(1, 0, 0), hand.sub(o.position).normalize()); }
         else { o.position.copy(hand).add(new THREE.Vector3(0, .5 * c.k.s, .12)); o.rotation.set(0, 0, -PI / 2); }
       } else if (hp === 'khan') { const a = c.arms[0].hand.getWorldPosition(new THREE.Vector3()); h.getWorldPosition(o.position).add(a).multiplyScalar(.5); o.position.y -= .02; o.position.z += .1; o.scale.setScalar(.95 * c.k.s); o.rotation.set(-.15, .15 * sin(b * TAU), .12 * sin(b * TAU)); }
+      else if (hp === 'du') { h.getWorldPosition(o.position); o.scale.setScalar(c.k.s); o.rotation.set(0, 0, -.2 + .06 * sin(b * PI / 2)); }   // ô cầm thẳng đứng
       else if (hp === 'mut') { o.position.copy(h.localToWorld(new THREE.Vector3(0, .03, .13))); h.getWorldQuaternion(o.quaternion); o.scale.setScalar(.95 * c.k.s); }   // áp sát lòng bàn tay
       else { if (hp === 'chuoi_boc') h.getWorldPosition(o.position).add(new THREE.Vector3(0, .13 * c.k.s, .1)); else o.position.copy(h.localToWorld(new THREE.Vector3(0, .13, .12))); if (hp === 'banh') o.position.z += .06; o.scale.setScalar(.95 * c.k.s * (/^(ca_rot|ca_chua|bong_cai|bap)$/.test(hp) ? 1.3 : 1)); o.rotation.set(hp === 'chuoi_boc' ? -.25 : 0, 0, hp === 'chuoi_boc' ? 0 : .5 + .1 * sin(b * PI)); }
       if (hp === 'ca_rot') { o.position.copy(h.localToWorld(new THREE.Vector3(0, .03, .13))); o.rotation.set(0, 0, PI - .45); }   // cắn đầu nhọn, lá quay xuống
@@ -152,8 +161,8 @@ function pose3d(L, t, b) {
   const C = { toan: [max(9.6, (span + 3.5) / .93), 1.42 * k.s, 1.0], trung: [max(7.1 * k.s, one ? 0 : (span + 2.7) / .93), 1.42 * k.s, .6], can: [5.6 * k.s, 1.62 * k.s, .3], tay: [4.6 * k.s, 1.4 * k.s, .8 * k.s], mat: [4 * k.s, 1.72 * k.s, .1], tren: [6.6 * k.s, 1.25 * k.s, 3.7], thap: [5.6 * k.s, 1.7 * k.s, -.75], cheo: [5.7 * k.s, 1.6 * k.s, .7], cheo2: [6.2 * k.s, 1.5 * k.s, .5] }[L.cam];
   if (!C) throw new Error(`không có cam: ${L.cam}`);
   // năm kiểu máy thay phiên nhau: tiến vào, lùi ra, lượn trái, lượn phải, hạ từ trên cao; cộng nhịp thở rất nhẹ
-  const [d0, ly0, up] = C, e = ease(u), kind = L.i % 5, close = L.cam === 'tay' || L.cam === 'mat' ? .5 : 1, ly = ly0 + (L.card && !L.card_low ? (L.card_mau ? .3 : .95) : 0), y0 = set.y || 0, q = (e - .5) * close;
-  const goc = { cheo: .5, cheo2: -.5 }[L.cam] || 0, d = d0 * (1 + [-.09, .08, -.03, -.03, -.05][kind] * q), ang = goc + [.015, -.015, .17, -.17, .03][kind] * q + .006 * sin(b * PI / 8), h = up + [0, .1, 0, 0, -.7][kind] * q + .02 * sin(b * PI / 4);
+  const [d0, ly0, up] = C, e = ease(u), kind = L.i % 5, close = L.cam === 'tay' || L.cam === 'mat' ? .5 : 1, ly = ly0 + (L.card && !L.card_low ? (L.card_mau ? .3 : .95) : 0) + ((L.xa || 1) - 1) * d0 * .268, y0 = set.y || 0, q = (e - .5) * close;
+  const goc = { cheo: .5, cheo2: -.5 }[L.cam] || 0, d = d0 * (1 + [-.09, .08, -.03, -.03, -.05][kind] * q) * (L.xa || 1), ang = goc + [.015, -.015, .17, -.17, .03][kind] * q + .006 * sin(b * PI / 8), h = up + [0, .1, 0, 0, -.7][kind] * q + .02 * sin(b * PI / 4);
   if (DOC) {   // khung dọc hẹp ngang: chọn khoảng cách theo bề ngang cần thấy (đè bằng L.doc = {cx, rong})
     const S = max(...L.cast.map(c => CAST[c].s)), gan = ['can', 'mat', 'tay'].includes(L.cam), rong = L.doc?.rong ?? (one ? (gan ? 2.5 : 3.0) * S : span + (gan ? 2.2 : 2.6) * S);
     const x = L.doc?.cx ?? cx, D = rong / (2 * Math.tan(cam.fov * PI / 360) * W / H) * (d / d0), giua = 1.45 * S;

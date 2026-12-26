@@ -1,0 +1,1510 @@
+{
+ "title": "Pitter Patter! Rainy Day Song with Boo Boo & Friends",
+ "lang": "en",
+ "bpm": 104,
+ "key": "D",
+ "logo": "Boo Boo & Friends",
+ "sfx": true,
+ "style": "gentle playful rainy day song for preschoolers, pizzicato strings, marimba raindrops, soft brushed drums, upright bass, ukulele, warm bright young female lead vocal loud and upfront, very clear diction, sings every word, a few kids joining on the chorus, simple catchy melody, clean mix",
+ "thumbnail": {
+  "text": "SPLASH!",
+  "bg": "san_mua",
+  "cast": [
+   "lulu",
+   "nghe"
+  ],
+  "x": [
+   -1.15,
+   1.15
+  ],
+  "act": [
+   "nhay_cao",
+   "nhay_cao"
+  ],
+  "cam": "toan",
+  "mac": {
+   "nghe": [
+    "ung_vang",
+    "ao_vang",
+    "mu_vang"
+   ],
+   "lulu": [
+    "ung_do",
+    "ao_do",
+    "mu_do"
+   ]
+  },
+  "mua": 1,
+  "ban": 2,
+  "why": "Hai bạn mặc áo mưa vàng đỏ nhảy giữa vũng nước: màu mạnh, nhìn là biết bài trời mưa. Hợp với tiêu đề 1."
+ },
+ "sections": [
+  {
+   "id": "mo",
+   "kind": "intro",
+   "bg": "cua_so",
+   "card": "Pitter Patter!",
+   "lines": [
+    {
+     "cast": [
+      "lulu",
+      "nghe"
+     ],
+     "x": [
+      -1.15,
+      1.15
+     ],
+     "act": [
+      "vay",
+      "vay"
+     ],
+     "cam": "toan",
+     "card_low": true,
+     "mua": 1
+    }
+   ]
+  },
+  {
+   "id": "cua",
+   "bg": "cua_so",
+   "lines": [
+    {
+     "text": "Tap, tap, tap! What's that I hear?",
+     "cast": [
+      "lulu",
+      "nghe"
+     ],
+     "x": [
+      -1.15,
+      1.15
+     ],
+     "act": [
+      "nghe_ngong",
+      "nghe_ngong"
+     ],
+     "cam": "trung",
+     "mua": 1,
+     "face": "ngac_nhien",
+     "sfx": [
+      [
+       "pop",
+       0
+      ],
+      [
+       "pop",
+       1
+      ],
+      [
+       "pop",
+       2
+      ]
+     ]
+    },
+    {
+     "text": "Little raindrops, rain is here!",
+     "cast": [
+      "lulu",
+      "nghe"
+     ],
+     "x": [
+      -1.15,
+      1.15
+     ],
+     "act": [
+      "chi",
+      "vo_tay"
+     ],
+     "cam": "toan",
+     "mua": 1
+    }
+   ]
+  },
+  {
+   "id": "dk",
+   "kind": "dk",
+   "bg": "san_mua",
+   "lines": [
+    {
+     "text": "Pitter, patter, pitter, pat,",
+     "cast": [
+      "lulu",
+      "nghe",
+      "me"
+     ],
+     "x": [
+      -2.1,
+      -0.1,
+      2.1
+     ],
+     "act": [
+      "go_nhip",
+      "go_nhip",
+      "che_du"
+     ],
+     "cam": "toan",
+     "bg": "san_mua",
+     "mac": {
+      "nghe": [
+       "ung_vang",
+       "ao_vang",
+       "mu_vang"
+      ],
+      "lulu": [
+       "ung_do",
+       "ao_do",
+       "mu_do"
+      ]
+     },
+     "xa": 1.18,
+     "hold": {
+      "me": "du"
+     },
+     "mua": 1
+    },
+    {
+     "text": "Rain is dripping on my hat!",
+     "cast": [
+      "lulu",
+      "nghe",
+      "me"
+     ],
+     "x": [
+      -2.1,
+      -0.1,
+      2.1
+     ],
+     "act": [
+      "so_mu",
+      "so_mu",
+      "che_du"
+     ],
+     "cam": "trung",
+     "bg": "san_mua",
+     "mac": {
+      "nghe": [
+       "ung_vang",
+       "ao_vang",
+       "mu_vang"
+      ],
+      "lulu": [
+       "ung_do",
+       "ao_do",
+       "mu_do"
+      ]
+     },
+     "xa": 1.12,
+     "hold": {
+      "me": "du"
+     },
+     "mua": 1,
+     "focus": "nghe"
+    },
+    {
+     "text": "Splishy, splashy, one, two, three,",
+     "cast": [
+      "lulu",
+      "nghe"
+     ],
+     "x": [
+      -1.15,
+      1.15
+     ],
+     "act": [
+      "giam",
+      "giam"
+     ],
+     "cam": "trung",
+     "bg": "san_mua",
+     "mac": {
+      "nghe": [
+       "ung_vang",
+       "ao_vang",
+       "mu_vang"
+      ],
+      "lulu": [
+       "ung_do",
+       "ao_do",
+       "mu_do"
+      ]
+     },
+     "ban": 1,
+     "sfx": [
+      [
+       "splash",
+       2
+      ],
+      [
+       "splash",
+       4
+      ],
+      [
+       "splash",
+       6
+      ]
+     ],
+     "mua": 1
+    },
+    {
+     "text": "Jump in puddles, jump with me!",
+     "cast": [
+      "lulu",
+      "nghe"
+     ],
+     "x": [
+      -1.15,
+      1.15
+     ],
+     "act": [
+      "nhay_cao",
+      "nhay_cao"
+     ],
+     "cam": "toan",
+     "bg": "san_mua",
+     "mac": {
+      "nghe": [
+       "ung_vang",
+       "ao_vang",
+       "mu_vang"
+      ],
+      "lulu": [
+       "ung_do",
+       "ao_do",
+       "mu_do"
+      ]
+     },
+     "ban": 2,
+     "sfx": [
+      [
+       "splash",
+       1
+      ],
+      [
+       "splash",
+       3
+      ],
+      [
+       "splash",
+       5
+      ]
+     ],
+     "mua": 1
+    }
+   ]
+  },
+  {
+   "id": "mac",
+   "bg": "hien",
+   "lines": [
+    {
+     "text": "Yellow boots go on my feet,",
+     "cast": [
+      "lulu",
+      "nghe"
+     ],
+     "x": [
+      -1.15,
+      1.15
+     ],
+     "act": [
+      "xem_chan",
+      "chi"
+     ],
+     "cam": "toan",
+     "mac": {
+      "nghe": [
+       "ung_vang"
+      ],
+      "lulu": [
+       "ung_do"
+      ]
+     },
+     "do": 1,
+     "mua": 0.6,
+     "focus": "nghe"
+    },
+    {
+     "text": "Stomp, stomp, stomping to the beat!",
+     "cast": [
+      "lulu",
+      "nghe"
+     ],
+     "x": [
+      -1.15,
+      1.15
+     ],
+     "act": [
+      "giam",
+      "giam"
+     ],
+     "cam": "toan",
+     "mac": {
+      "nghe": [
+       "ung_vang"
+      ],
+      "lulu": [
+       "ung_do"
+      ]
+     },
+     "mua": 0.6,
+     "sfx": [
+      [
+       "pop",
+       0
+      ],
+      [
+       "pop",
+       2
+      ],
+      [
+       "pop",
+       4
+      ],
+      [
+       "pop",
+       6
+      ]
+     ]
+    },
+    {
+     "text": "Shiny raincoat, zip it up,",
+     "cast": [
+      "lulu",
+      "nghe"
+     ],
+     "x": [
+      -1.15,
+      1.15
+     ],
+     "act": [
+      "keo_khoa",
+      "keo_khoa"
+     ],
+     "cam": "trung",
+     "mac": {
+      "nghe": [
+       "ung_vang",
+       "ao_vang"
+      ],
+      "lulu": [
+       "ung_do",
+       "ao_do"
+      ]
+     },
+     "do": 2,
+     "mua": 0.6
+    },
+    {
+     "text": "Zip, zip, zip! Now zip it up!",
+     "cast": [
+      "lulu",
+      "nghe"
+     ],
+     "x": [
+      -1.15,
+      1.15
+     ],
+     "act": [
+      "keo_khoa",
+      "keo_khoa"
+     ],
+     "cam": "can",
+     "mac": {
+      "nghe": [
+       "ung_vang",
+       "ao_vang"
+      ],
+      "lulu": [
+       "ung_do",
+       "ao_do"
+      ]
+     },
+     "mua": 0.6,
+     "focus": "lulu"
+    },
+    {
+     "text": "Floppy rain hat on my head,",
+     "cast": [
+      "lulu",
+      "nghe"
+     ],
+     "x": [
+      -1.15,
+      1.15
+     ],
+     "act": [
+      "so_mu",
+      "so_mu"
+     ],
+     "cam": "trung",
+     "mac": {
+      "nghe": [
+       "ung_vang",
+       "ao_vang",
+       "mu_vang"
+      ],
+      "lulu": [
+       "ung_do",
+       "ao_do",
+       "mu_do"
+      ]
+     },
+     "do": 3,
+     "mua": 0.6,
+     "focus": "nghe"
+    },
+    {
+     "text": "One is yellow, one is red!",
+     "cast": [
+      "lulu",
+      "nghe"
+     ],
+     "x": [
+      -1.15,
+      1.15
+     ],
+     "act": [
+      "vay",
+      "vay"
+     ],
+     "cam": "toan",
+     "mac": {
+      "nghe": [
+       "ung_vang",
+       "ao_vang",
+       "mu_vang"
+      ],
+      "lulu": [
+       "ung_do",
+       "ao_do",
+       "mu_do"
+      ]
+     },
+     "mua": 0.6,
+     "fx": [
+      "phao_giay"
+     ]
+    },
+    {
+     "cast": [
+      "lulu",
+      "nghe"
+     ],
+     "x": [
+      -1.15,
+      1.15
+     ],
+     "act": [
+      "giam",
+      "giam"
+     ],
+     "cam": "toan",
+     "mac": {
+      "nghe": [
+       "ung_vang",
+       "ao_vang",
+       "mu_vang"
+      ],
+      "lulu": [
+       "ung_do",
+       "ao_do",
+       "mu_do"
+      ]
+     },
+     "mua": 0.6,
+     "break": true,
+     "beats": 4,
+     "your_turn": "Stomp your feet!",
+     "sfx": [
+      [
+       "ting",
+       1
+      ],
+      [
+       "ting",
+       2
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dk2",
+   "kind": "dk",
+   "bg": "san_mua",
+   "lines": [
+    {
+     "text": "Pitter, patter, pitter, pat,",
+     "cast": [
+      "lulu",
+      "nghe",
+      "me"
+     ],
+     "x": [
+      -2.1,
+      -0.1,
+      2.1
+     ],
+     "act": [
+      "go_nhip",
+      "go_nhip",
+      "che_du"
+     ],
+     "cam": "toan",
+     "bg": "san_mua",
+     "mac": {
+      "nghe": [
+       "ung_vang",
+       "ao_vang",
+       "mu_vang"
+      ],
+      "lulu": [
+       "ung_do",
+       "ao_do",
+       "mu_do"
+      ]
+     },
+     "xa": 1.18,
+     "hold": {
+      "me": "du"
+     },
+     "mua": 1,
+     "goc": 1
+    },
+    {
+     "text": "Rain is dripping on my hat!",
+     "cast": [
+      "lulu",
+      "nghe",
+      "me"
+     ],
+     "x": [
+      -2.1,
+      -0.1,
+      2.1
+     ],
+     "act": [
+      "so_mu",
+      "so_mu",
+      "che_du"
+     ],
+     "cam": "trung",
+     "bg": "san_mua",
+     "mac": {
+      "nghe": [
+       "ung_vang",
+       "ao_vang",
+       "mu_vang"
+      ],
+      "lulu": [
+       "ung_do",
+       "ao_do",
+       "mu_do"
+      ]
+     },
+     "xa": 1.12,
+     "hold": {
+      "me": "du"
+     },
+     "mua": 1,
+     "goc": 1,
+     "focus": "nghe"
+    },
+    {
+     "text": "Splishy, splashy, one, two, three,",
+     "cast": [
+      "lulu",
+      "nghe"
+     ],
+     "x": [
+      -1.15,
+      1.15
+     ],
+     "act": [
+      "giam",
+      "giam"
+     ],
+     "cam": "trung",
+     "bg": "san_mua",
+     "mac": {
+      "nghe": [
+       "ung_vang",
+       "ao_vang",
+       "mu_vang"
+      ],
+      "lulu": [
+       "ung_do",
+       "ao_do",
+       "mu_do"
+      ]
+     },
+     "ban": 1,
+     "sfx": [
+      [
+       "splash",
+       2
+      ],
+      [
+       "splash",
+       4
+      ],
+      [
+       "splash",
+       6
+      ]
+     ],
+     "mua": 1,
+     "goc": 1
+    },
+    {
+     "text": "Jump in puddles, jump with me!",
+     "cast": [
+      "lulu",
+      "nghe"
+     ],
+     "x": [
+      -1.15,
+      1.15
+     ],
+     "act": [
+      "nhay_cao",
+      "nhay_cao"
+     ],
+     "cam": "toan",
+     "bg": "san_mua",
+     "mac": {
+      "nghe": [
+       "ung_vang",
+       "ao_vang",
+       "mu_vang"
+      ],
+      "lulu": [
+       "ung_do",
+       "ao_do",
+       "mu_do"
+      ]
+     },
+     "ban": 2,
+     "sfx": [
+      [
+       "splash",
+       1
+      ],
+      [
+       "splash",
+       3
+      ],
+      [
+       "splash",
+       5
+      ]
+     ],
+     "mua": 1,
+     "goc": 1
+    }
+   ]
+  },
+  {
+   "id": "ao",
+   "bg": "ao_ech",
+   "lines": [
+    {
+     "text": "Look! A froggy on a log,",
+     "cast": [
+      "lulu",
+      "nghe"
+     ],
+     "x": [
+      -2.2,
+      2.2
+     ],
+     "act": [
+      "chi",
+      "nghe_ngong"
+     ],
+     "cam": "toan",
+     "mac": {
+      "nghe": [
+       "ung_vang",
+       "ao_vang",
+       "mu_vang"
+      ],
+      "lulu": [
+       "ung_do",
+       "ao_do",
+       "mu_do"
+      ]
+     },
+     "mua": 0.5,
+     "ech": 1
+    },
+    {
+     "text": "Ribbit, ribbit, says the frog!",
+     "cast": [
+      "lulu",
+      "nghe"
+     ],
+     "x": [
+      -2.2,
+      2.2
+     ],
+     "act": [
+      "ech",
+      "ech"
+     ],
+     "cam": "trung",
+     "mac": {
+      "nghe": [
+       "ung_vang",
+       "ao_vang",
+       "mu_vang"
+      ],
+      "lulu": [
+       "ung_do",
+       "ao_do",
+       "mu_do"
+      ]
+     },
+     "mua": 0.5,
+     "ech": 2,
+     "sfx": [
+      [
+       "boing",
+       1
+      ],
+      [
+       "boing",
+       5
+      ]
+     ]
+    },
+    {
+     "text": "Slowly, slowly goes the snail,",
+     "cast": [
+      "lulu",
+      "nghe"
+     ],
+     "x": [
+      -2.2,
+      2.2
+     ],
+     "act": [
+      "nghe_ngong",
+      "chi"
+     ],
+     "cam": "toan",
+     "mac": {
+      "nghe": [
+       "ung_vang",
+       "ao_vang",
+       "mu_vang"
+      ],
+      "lulu": [
+       "ung_do",
+       "ao_do",
+       "mu_do"
+      ]
+     },
+     "mua": 0.4,
+     "oc": 1
+    },
+    {
+     "text": "Leaving just a silver trail!",
+     "cast": [
+      "lulu",
+      "nghe"
+     ],
+     "x": [
+      -2.2,
+      2.2
+     ],
+     "act": [
+      "vay",
+      "chi"
+     ],
+     "cam": "trung",
+     "mac": {
+      "nghe": [
+       "ung_vang",
+       "ao_vang",
+       "mu_vang"
+      ],
+      "lulu": [
+       "ung_do",
+       "ao_do",
+       "mu_do"
+      ]
+     },
+     "mua": 0.3,
+     "oc": 2,
+     "focus": "nghe"
+    }
+   ]
+  },
+  {
+   "id": "nang",
+   "bg": "tanh",
+   "lines": [
+    {
+     "text": "Shh! The rain has gone away,",
+     "cast": [
+      "lulu",
+      "nghe",
+      "me"
+     ],
+     "x": [
+      -2.1,
+      -0.1,
+      2.1
+     ],
+     "act": [
+      "suyt",
+      "suyt",
+      "suyt"
+     ],
+     "cam": "toan",
+     "mac": {
+      "nghe": [
+       "ung_vang",
+       "ao_vang",
+       "mu_vang"
+      ],
+      "lulu": [
+       "ung_do",
+       "ao_do",
+       "mu_do"
+      ]
+     },
+     "mua": 0.25,
+     "nang": 0,
+     "xa": 1.2
+    },
+    {
+     "text": "Here comes Mister Sun to play!",
+     "cast": [
+      "lulu",
+      "nghe",
+      "me"
+     ],
+     "x": [
+      -2.1,
+      -0.1,
+      2.1
+     ],
+     "act": [
+      "chi",
+      "vay",
+      "chi"
+     ],
+     "cam": "toan",
+     "mac": {
+      "nghe": [
+       "ung_vang",
+       "ao_vang",
+       "mu_vang"
+      ],
+      "lulu": [
+       "ung_do",
+       "ao_do",
+       "mu_do"
+      ]
+     },
+     "nang": 1,
+     "xa": 1.25,
+     "sfx": [
+      [
+       "ting",
+       0
+      ],
+      [
+       "ting",
+       4
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mau",
+   "bg": "cau_vong",
+   "lines": [
+    {
+     "text": "Look up high! What can you see?",
+     "cast": [
+      "lulu",
+      "nghe"
+     ],
+     "x": [
+      -1.6,
+      1.6
+     ],
+     "act": [
+      "nhin_xa",
+      "nhin_xa"
+     ],
+     "cam": "toan",
+     "mac": {
+      "nghe": [
+       "ung_vang",
+       "ao_vang",
+       "mu_vang"
+      ],
+      "lulu": [
+       "ung_do",
+       "ao_do",
+       "mu_do"
+      ]
+     },
+     "mau": 0
+    },
+    {
+     "text": "A rainbow shining down on me!",
+     "cast": [
+      "lulu",
+      "nghe",
+      "me"
+     ],
+     "x": [
+      -2.1,
+      -0.1,
+      2.1
+     ],
+     "act": [
+      "chi",
+      "chi",
+      "chi"
+     ],
+     "cam": "toan",
+     "mac": {
+      "nghe": [
+       "ung_vang",
+       "ao_vang",
+       "mu_vang"
+      ],
+      "lulu": [
+       "ung_do",
+       "ao_do",
+       "mu_do"
+      ]
+     },
+     "mau": 6,
+     "fx": [
+      "bong_bong"
+     ]
+    },
+    {
+     "text": "Red and orange, yellow too,",
+     "cast": [
+      "lulu",
+      "nghe"
+     ],
+     "x": [
+      -1.6,
+      1.6
+     ],
+     "act": [
+      "chi",
+      "vo_tay"
+     ],
+     "cam": "toan",
+     "mac": {
+      "nghe": [
+       "ung_vang",
+       "ao_vang",
+       "mu_vang"
+      ],
+      "lulu": [
+       "ung_do",
+       "ao_do",
+       "mu_do"
+      ]
+     },
+     "mau": 3,
+     "doc_mau": [
+      0,
+      3
+     ]
+    },
+    {
+     "text": "Green and blue and purple, ooh!",
+     "cast": [
+      "lulu",
+      "nghe"
+     ],
+     "x": [
+      -1.6,
+      1.6
+     ],
+     "act": [
+      "vo_tay",
+      "chi"
+     ],
+     "cam": "toan",
+     "mac": {
+      "nghe": [
+       "ung_vang",
+       "ao_vang",
+       "mu_vang"
+      ],
+      "lulu": [
+       "ung_do",
+       "ao_do",
+       "mu_do"
+      ]
+     },
+     "mau": 6,
+     "doc_mau": [
+      3,
+      6
+     ]
+    },
+    {
+     "text": "Name the colors, one by one,",
+     "cast": [
+      "lulu",
+      "nghe",
+      "me"
+     ],
+     "x": [
+      -2.1,
+      -0.1,
+      2.1
+     ],
+     "act": [
+      "dem_ngon",
+      "dem_ngon",
+      "vay"
+     ],
+     "cam": "trung",
+     "mac": {
+      "nghe": [
+       "ung_vang",
+       "ao_vang",
+       "mu_vang"
+      ],
+      "lulu": [
+       "ung_do",
+       "ao_do",
+       "mu_do"
+      ]
+     },
+     "mau": 6,
+     "dem_mau": 1
+    },
+    {
+     "text": "Rainbows love the rain and sun!",
+     "cast": [
+      "lulu",
+      "nghe",
+      "me"
+     ],
+     "x": [
+      -2.1,
+      -0.1,
+      2.1
+     ],
+     "act": [
+      "nhay",
+      "vay",
+      "nhay"
+     ],
+     "cam": "toan",
+     "mac": {
+      "nghe": [
+       "ung_vang",
+       "ao_vang",
+       "mu_vang"
+      ],
+      "lulu": [
+       "ung_do",
+       "ao_do",
+       "mu_do"
+      ]
+     },
+     "mau": 6,
+     "mua": 0.3,
+     "fx": [
+      "phao_giay"
+     ]
+    },
+    {
+     "cast": [
+      "lulu",
+      "nghe"
+     ],
+     "x": [
+      -1.6,
+      1.6
+     ],
+     "act": [
+      "nghe_ngong",
+      "nghe_ngong"
+     ],
+     "cam": "toan",
+     "mac": {
+      "nghe": [
+       "ung_vang",
+       "ao_vang",
+       "mu_vang"
+      ],
+      "lulu": [
+       "ung_do",
+       "ao_do",
+       "mu_do"
+      ]
+     },
+     "mau": 6,
+     "dem_mau": 1,
+     "break": true,
+     "beats": 4,
+     "your_turn": "Your favorite color?",
+     "sfx": [
+      [
+       "ting",
+       1
+      ],
+      [
+       "ting",
+       2
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dk3",
+   "kind": "dk",
+   "bg": "cau_vong",
+   "lines": [
+    {
+     "text": "Pitter, patter, pitter, pat,",
+     "cast": [
+      "lulu",
+      "nghe",
+      "me"
+     ],
+     "x": [
+      -2.1,
+      -0.1,
+      2.1
+     ],
+     "act": [
+      "go_nhip",
+      "go_nhip",
+      "vo_tay"
+     ],
+     "cam": "trung",
+     "mac": {
+      "nghe": [
+       "ung_vang",
+       "ao_vang",
+       "mu_vang"
+      ],
+      "lulu": [
+       "ung_do",
+       "ao_do",
+       "mu_do"
+      ]
+     },
+     "mau": 6,
+     "mua": 0.5
+    },
+    {
+     "text": "Rain is dripping on my hat!",
+     "cast": [
+      "lulu",
+      "nghe",
+      "me"
+     ],
+     "x": [
+      -2.1,
+      -0.1,
+      2.1
+     ],
+     "act": [
+      "so_mu",
+      "so_mu",
+      "vay"
+     ],
+     "cam": "toan",
+     "mac": {
+      "nghe": [
+       "ung_vang",
+       "ao_vang",
+       "mu_vang"
+      ],
+      "lulu": [
+       "ung_do",
+       "ao_do",
+       "mu_do"
+      ]
+     },
+     "mau": 6,
+     "mua": 0.5
+    },
+    {
+     "text": "Splishy, splashy, one, two, three,",
+     "cast": [
+      "lulu",
+      "nghe"
+     ],
+     "x": [
+      -1.15,
+      1.15
+     ],
+     "act": [
+      "giam",
+      "giam"
+     ],
+     "cam": "can",
+     "mac": {
+      "nghe": [
+       "ung_vang",
+       "ao_vang",
+       "mu_vang"
+      ],
+      "lulu": [
+       "ung_do",
+       "ao_do",
+       "mu_do"
+      ]
+     },
+     "mau": 6,
+     "mua": 0.4,
+     "ban": 1,
+     "focus": "lulu"
+    },
+    {
+     "text": "Jump in puddles, jump with me!",
+     "cast": [
+      "lulu",
+      "nghe",
+      "me"
+     ],
+     "x": [
+      -2.1,
+      -0.1,
+      2.1
+     ],
+     "act": [
+      "nhay_cao",
+      "nhay_cao",
+      "nhay"
+     ],
+     "cam": "toan",
+     "mac": {
+      "nghe": [
+       "ung_vang",
+       "ao_vang",
+       "mu_vang"
+      ],
+      "lulu": [
+       "ung_do",
+       "ao_do",
+       "mu_do"
+      ]
+     },
+     "mau": 6,
+     "mua": 0.4,
+     "ban": 2,
+     "fx": [
+      "bong_bong"
+     ],
+     "sfx": [
+      [
+       "splash",
+       1
+      ],
+      [
+       "splash",
+       3
+      ],
+      [
+       "splash",
+       5
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "chao",
+   "kind": "outro",
+   "bg": "cau_vong",
+   "lines": [
+    {
+     "cast": [
+      "lulu",
+      "nghe",
+      "me"
+     ],
+     "x": [
+      -2.1,
+      -0.1,
+      2.1
+     ],
+     "act": [
+      "vay",
+      "vay",
+      "vay"
+     ],
+     "cam": "toan",
+     "mac": {
+      "nghe": [
+       "ung_vang",
+       "ao_vang",
+       "mu_vang"
+      ],
+      "lulu": [
+       "ung_do",
+       "ao_do",
+       "mu_do"
+      ]
+     },
+     "mau": 6,
+     "card": "Bye-bye, rain!",
+     "card_low": true
+    }
+   ]
+  }
+ ],
+ "audio": "rainy-day.mp3",
+ "lrc": "rainy-day.lrc",
+ "thumbnail_more": [
+  {
+   "text": "BOOTS\nON!",
+   "bg": "hien",
+   "cast": [
+    "lulu",
+    "nghe"
+   ],
+   "x": [
+    -1.15,
+    1.15
+   ],
+   "act": [
+    "xem_chan",
+    "giam"
+   ],
+   "cam": "toan",
+   "mac": {
+    "nghe": [
+     "ung_vang",
+     "ao_vang",
+     "mu_vang"
+    ],
+    "lulu": [
+     "ung_do",
+     "ao_do",
+     "mu_do"
+    ]
+   },
+   "mua": 0.6,
+   "why": "Mặc đồ đi mưa trước cửa đỏ: chuyện sắp ra ngoài chơi. Hợp với tiêu đề 2."
+  },
+  {
+   "text": "COLORS!",
+   "bg": "cau_vong",
+   "cast": [
+    "lulu",
+    "nghe"
+   ],
+   "x": [
+    -1.15,
+    1.15
+   ],
+   "act": [
+    "chi",
+    "vay"
+   ],
+   "cam": "toan",
+   "mac": {
+    "nghe": [
+     "ung_vang",
+     "ao_vang",
+     "mu_vang"
+    ],
+    "lulu": [
+     "ung_do",
+     "ao_do",
+     "mu_do"
+    ]
+   },
+   "mau": 6,
+   "why": "Cầu vồng sáu màu trên trời xanh, khác hẳn hai tấm mưa xám. Hợp với tiêu đề 3."
+  }
+ ],
+ "publish": {
+  "main_keyword": "rain song",
+  "titles": [
+   "Rain Song for Kids 🌧️ Pitter Patter, Jump in Puddles! | Boo Boo & Friends",
+   "Rain Song: Boots On, Coat On! ☔ Rainy Day Songs for Toddlers | Boo Boo & Friends",
+   "Rain Song with Rainbow Colors 🌈 Splishy Splashy Fun | Boo Boo & Friends"
+  ],
+  "hook": "Pitter patter! Sing this rain song and jump in puddles with Boo Boo & Friends. 🌧️",
+  "summary": "Tap, tap, tap on the window: it is raining! Boo Boo and Lulu put on boots, raincoats and floppy hats, then run out with Mommy under a big umbrella. They splash in puddles, meet a frog on a log and a very slow snail, and when the sun comes back a rainbow fills the sky. Can you name its colors?",
+  "learn": [
+   "Rain clothes: boots, raincoat, hat",
+   "Colors of the rainbow",
+   "Counting one, two, three",
+   "Frog and snail on a rainy day",
+   "Stomp and jump along"
+  ],
+  "cta": "Parents: stomp and jump together with your little one. Splashing is for gentle rain: when you hear thunder, stay indoors. Subscribe for more songs with Boo Boo & Friends! 💛",
+  "chapters": {
+   "mo": "Raindrops on the window",
+   "mac": "Boots, raincoat and hat",
+   "ao": "Frog and snail",
+   "nang": "Sunshine and rainbow colors"
+  },
+  "tags": [
+   "rain song",
+   "rain song for kids",
+   "rainy day song",
+   "rain songs for toddlers",
+   "pitter patter rain song",
+   "puddle song",
+   "jumping in puddles",
+   "rainbow colors song",
+   "colors song for toddlers",
+   "get dressed song",
+   "weather song for kids",
+   "action songs for kids",
+   "preschool songs",
+   "toddler songs",
+   "boo boo and friends"
+  ],
+  "hashtags": [
+   "RainSong",
+   "RainyDay",
+   "BooBooAndFriends"
+  ],
+  "shorts": [
+   "Đoạn mặc đồ đi mưa: ủng, áo mưa, mũ. Chữ mở đầu: \"Get ready for rain!\"",
+   "Đoạn cầu vồng, gọi tên màu. Chữ mở đầu: \"Name the colors!\""
+  ]
+ },
+ "shorts_video": [
+  {
+   "tu": 7,
+   "den": 13,
+   "doc": {
+    "7": {
+     "cx": 0,
+     "rong": 4.6
+    }
+   },
+   "hook": "GET READY\nFOR RAIN!",
+   "full": "FULL SONG\nPITTER PATTER",
+   "title": "Boots, Coat, Hat! Get Ready for Rain ☔ #shorts",
+   "desc": "Yellow boots, shiny raincoat, floppy hat. Can you get ready with Boo Boo and Lulu?"
+  },
+  {
+   "tu": 24,
+   "den": 30,
+   "hook": "NAME THE\nCOLORS!",
+   "full": "FULL SONG\nPITTER PATTER",
+   "title": "Name the Rainbow Colors! 🌈 #shorts",
+   "desc": "Red, orange, yellow, green, blue and purple. What is your favorite color?"
+  }
+ ]
+}
