@@ -40,7 +40,15 @@ Dừng cho người dùng duyệt sau bước 1 và bước 4: sửa lời và �
      dùng cho bài có sẵn từ Gemini / Suno (`prompt.py` viết prompt).
    - Giọng đọc theo nhịp (chỉ khi được yêu cầu): `sing.py --instrumental` rồi `audio.py`. Edge TTS không có giấy phép thương mại rõ ràng.
 6. **Dựng.** `node scripts/render.cjs <bài>.json` → `out/<bài>.mp4` ở 2K; thêm `HD=1` trước lệnh thì ra 1080p, nhanh gần gấp đôi (chạy nền; máy 4 nhân không có card đồ họa mất khoảng 22 phút cho bài 2 phút 17; máy có card: đặt `GPU=1`). File gốc khoảng 137 MB (tải lên YouTube dùng file này); GitHub chặn trên 100 MB nên bản đưa lên repo nén lại: `ffmpeg -i vao.mp4 -vf scale=1920:-2:flags=lanczos -c:v libx264 -crf 25 -preset medium -c:a copy -movflags +faststart ra.mp4`.
-7. **Kiểm tra.** `python scripts/qa.py <bài>.json`. Sửa hết `LỖI`, xem contact sheet. Bạn không nghe được âm thanh, nên
+7. **Xem lại độ liền mạch (bắt buộc, quy tắc của người dùng).** Video không được khựng, đứt đoạn hay không nối tiếp. Kiểm hai lần:
+   sau `audio.py` (trước khi dựng, nó tự in `LỖI`) và sau khi dựng (`qa.py` tự chạy `lien_mach.py`). Còn lỗi thì **không gửi video**.
+   - Nhạc phải là một đoạn liền của một bản hát: **chỉ được bỏ bớt ở đầu và cuối.** Không cắt nối giữa bài, không dùng câu `break`,
+     `copy` (chúng chèn nhạc vào giữa). Máy hát thừa câu thì thêm câu đó vào json; hát sót hay hỏng thì tạo bản khác (`--seed`).
+   - "Bé làm theo" (`your_turn`) đặt vào đoạn nhạc không lời **có sẵn** trong bản hát, viết thành câu `"text": ""` và tự ghi mốc trong lrc.
+     Đoạn không lời dài thì chia thành nhiều cảnh dưới 8 giây, không cắt bỏ.
+   - Giữ `build/<bài>/takes/` đến khi kiểm xong: công cụ so tiếng video với bản hát gốc trong đó.
+   - Công cụ không nghe được như người: vẫn nhờ người dùng nghe, nhất là các chỗ chuyển đoạn.
+8. **Kiểm tra.** `python scripts/qa.py <bài>.json`. Sửa hết `LỖI`, xem contact sheet. Bạn không nghe được âm thanh, nên
    nhờ người dùng nghe thử và đừng khẳng định nhạc đã hay.
 **Góc nhìn của bé (bắt buộc, người dùng đã duyệt).** Trước khi dựng, đóng vai bé 2 tuổi xem ảnh stills và kiểm đủ 6 điểm:
 1. Mở đầu vào ngay: mặt to, có việc xảy ra trong giây đầu, hát sau khoảng 3 giây (`"short_intro": true`, thẻ tên `"card_low": true`).
@@ -51,7 +59,7 @@ Dừng cho người dùng duyệt sau bước 1 và bước 4: sửa lời và �
 6. Một lần "Your turn!" sau điệp khúc đầu: câu `{"text": "", "break": true, "beats": 8, "your_turn": "Your turn!", "seq": [...]}`
    (mượn đoạn nhạc dạo, không cần hát lại).
 
-8. **Tài liệu đăng (bắt buộc, quy tắc của người dùng).** Mỗi video dựng xong phải kèm tiêu đề, mô tả, tag, 3 thumbnail để video dễ lan rộng: đọc
+9. **Tài liệu đăng (bắt buộc, quy tắc của người dùng).** Mỗi video dựng xong phải kèm tiêu đề, mô tả, tag, 3 thumbnail để video dễ lan rộng: đọc
    `references/dang-video.md`, viết khối `publish`, chạy `publish.py`, gửi `out/<bài>_youtube.md` cùng video. Không chờ được nhắc.
 
 **Tuyển tập:** `python scripts/compile.py out.mp4 a.mp4 b.mp4 ...` ghép không nén lại và in sẵn mốc chương.
@@ -118,6 +126,7 @@ CAST.em = { ...CAST.nghe, skin: '#ffd23f', dark: '#e8b820', light: '#fff6cf', s:
 `SET.ten = () => ({ g: nhóm, sky: [màu trên, màu dưới], tick(b, L) {} })`, xem mẫu trong `world.js`.
 
 ## Ngưỡng tự kiểm
+- Liền mạch: `lien_mach.py` 0 lỗi (không nối nhạc giữa bài, không khung hình đứng), cảnh không đổi khi đang hát.
 - Lời đầu tiên trước giây thứ 8; mỗi cảnh dưới 8 giây; đổi cỡ cảnh hoặc nền sau mỗi câu.
 - Một câu điệp khúc lặp ít nhất 3 lần, kèm một động tác bé làm theo được.
 - Từ 3 nền trở lên. Hình minh họa đúng từng câu, xem ảnh tắt tiếng vẫn hiểu chuyện. Câu dưới 10 tiếng.

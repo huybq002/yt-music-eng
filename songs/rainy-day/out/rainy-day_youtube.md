@@ -20,7 +20,7 @@ Video: `rainy-day.mp4`
    Rain Song with Rainbow Colors 🌈 Splishy Splashy Fun | Boo Boo & Friends
    ```
 
-## Mô tả (1859/5000 ký tự)
+## Mô tả (2030/5000 ký tự)
 
 ```text
 Pitter patter! Sing this rain song and jump in puddles with Boo Boo & Friends. 🌧️
@@ -39,8 +39,9 @@ Parents: stomp and jump together with your little one. Splashing is for gentle r
 Chapters:
 0:00 Raindrops on the window
 0:26 Boots, raincoat and hat
-0:55 Frog and snail
-1:06 Sunshine and rainbow colors
+0:54 Stomp and splash
+1:16 Frog and snail
+1:26 Sunshine and rainbow colors
 
 Lyrics:
 Tap, tap, tap! What's that I hear?
@@ -58,6 +59,8 @@ Zip, zip, zip! Now zip it up!
 Floppy rain hat on my head,
 One is yellow, one is red!
 
+Pitter, patter, pitter, pat,
+Rain is dripping on my hat!
 Pitter, patter, pitter, pat,
 Rain is dripping on my hat!
 Splishy, splashy, one, two, three,
@@ -82,6 +85,9 @@ Pitter, patter, pitter, pat,
 Rain is dripping on my hat!
 Splishy, splashy, one, two, three,
 Jump in puddles, jump with me!
+Pitter, patter, pitter, pat,
+Rain is dripping on my hat!
+Splishy, splashy, one, two, three!
 
 #RainSong #RainyDay #BooBooAndFriends
 ```

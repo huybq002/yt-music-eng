@@ -4,6 +4,7 @@ import json, re, subprocess, sys
 from collections import Counter
 
 from common import BRANDS, build_dir, load
+from lien_mach import kiem
 from publish import write
 
 f, song, lines = load(sys.argv[1])
@@ -58,6 +59,9 @@ if "black_start" in log:
     err.append("có khung hình đen")
 if T["draft_voice"]:
     warn.append("tiếng là giọng đọc máy trên nhạc tổng hợp (bản nháp). Thay bằng bài hát thật trước khi đăng")
+e, w = kiem(f)                                    # khựng, đứt đoạn: nhạc bị nối giữa bài, phách vấp, hình đứng
+err += e
+warn += w
 _, perr = write(f, song)   # tài liệu đăng là phần bắt buộc của mỗi video
 err += ["tài liệu đăng: " + e for e in perr]
 tmp = build / "contact"

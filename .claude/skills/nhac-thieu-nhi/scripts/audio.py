@@ -78,6 +78,8 @@ def beat_times(x, bpm):
         out.append(round(i * .01 + n / 2 / SR, 3))
         i = back[i]
     out = out[::-1]
+    n = np.arange(len(out))                                  # làm mượt: hồi quy 17 phách quanh mỗi phách, không thì nhân vật nhún vấp
+    out = [round(float(np.polyval(np.polyfit(n[a:z], out[a:z], 1), i)), 3) for i in range(len(out)) for a, z in [(max(0, i - 8), min(len(out), i + 9))]]
     step = float(np.median(np.diff(out)))
     while out[0] - step > 0:
         out.insert(0, round(out[0] - step, 3))
@@ -505,6 +507,12 @@ def main(path):
         {"title": song["title"], "logo": song.get("logo", ""), "bpm": bpm, "offset": off, "dur": round(total, 3),
          "beats": beats, "draft_voice": not (song.get("audio") or song.get("music")), "lines": lines}, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"XONG: {len(lines)} câu, {total:.1f} giây, {bpm} BPM")
+    from lien_mach import kiem                              # báo khựng, đứt đoạn ngay, trước khi tốn công dựng hình
+    err, warn = kiem(path)
+    for x in warn:
+        print("CẢNH BÁO:", x)
+    for x in err:
+        print("LỖI:", x)
 
 
 if __name__ == "__main__":
